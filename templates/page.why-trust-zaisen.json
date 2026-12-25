@@ -1,21 +1,155 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "zs_trust_page": {
       "type": "zs-trust-page",
       "settings": {
-        "instagram_url": "https://www.instagram.com/",
-        "facebook_url": "https://www.facebook.com/profile.php?id=61596764302010",
-        "pinterest_url": "https://www.pinterest.com/zaisenstore/"
-      }
+        "page_label": "Why Trust ZAISEN?",
+        "hero_eyebrow": "GET TO KNOW ZAISEN",
+        "hero_line_one": "You're not buying a piece of wood.",
+        "hero_line_two": "You're buying a piece of art.",
+        "hero_intro": "See our Etsy feedback, explore our official shop and speak with our team before you place an order.",
+        "etsy_url": "https://www.etsy.com/shop/ZaisenStore",
+        "etsy_button": "Read Etsy feedback",
+        "shop_url": "/collections/all",
+        "shop_button": "Visit the official shop",
+        "contact_url": "/pages/contact",
+        "contact_button": "Speak with our team",
+        "verify_eyebrow": "BEFORE YOU ORDER",
+        "verify_heading": "Check us before you buy.",
+        "verify_intro": "A few simple ways to get to know our work, explore the store and ask us anything before ordering.",
+        "contact_eyebrow": "HERE WHEN YOU NEED US",
+        "contact_heading": "Questions? Talk to us directly.",
+        "contact_intro": "Ask us about materials, dimensions, product details, shipping or an existing order. You can call, message us on WhatsApp or send us an email.",
+        "phone_number": "+1 (303) 943-8555",
+        "phone_label": "CALL OR WHATSAPP",
+        "call_label": "Call ZAISEN",
+        "whatsapp_label": "Message on WhatsApp",
+        "email_address": "contact@zaisenstore.com",
+        "email_label": "EMAIL US",
+        "about_eyebrow": "MORE ABOUT ZAISEN",
+        "about_heading": "Handcrafted wood, honest service.",
+        "about_text": "Our wooden home décor and gifts are made in our workshop in Saddar, Rawalpindi, Pakistan. Each piece has its own natural wood grain, and we aim to make shopping with ZAISEN clear and straightforward from the first question to delivery.",
+        "about_links_label": "More about ZAISEN",
+        "story_url": "/pages/our-story",
+        "story_label": "Read our story",
+        "shipping_url": "/policies/shipping-policy",
+        "shipping_label": "Shipping details",
+        "returns_url": "/policies/refund-policy",
+        "returns_label": "Returns & refunds",
+        "craft_eyebrow": "THE ZAISEN DIFFERENCE",
+        "craft_heading": "Material, hand and care.",
+        "workshop_eyebrow": "WHERE OUR WORK BEGINS",
+        "workshop_heading": "Made in our own workshop.",
+        "workshop_text": "Our wooden pieces are shaped, refined and prepared by our team. This is where the work happens before your order begins its journey to the UK.",
+        "workshop_label": "PRODUCTION WORKSHOP",
+        "workshop_location": "Saddar, Rawalpindi, Pakistan",
+        "closing_note": "From our hands to your home."
+      },
+      "blocks": {
+        "fact_prep": {
+          "type": "fact",
+          "settings": {
+            "value": "1–2 days",
+            "label": "Order preparation before dispatch"
+          }
+        },
+        "fact_delivery": {
+          "type": "fact",
+          "settings": {
+            "value": "6–7 days",
+            "label": "Estimated delivery to the UK"
+          }
+        },
+        "fact_standard": {
+          "type": "fact",
+          "settings": {
+            "value": "£4.99",
+            "label": "Standard UK delivery"
+          }
+        },
+        "fact_free": {
+          "type": "fact",
+          "settings": {
+            "value": "£30+",
+            "label": "Free standard delivery"
+          }
+        },
+        "proof_etsy": {
+          "type": "proof_link",
+          "settings": {
+            "number": "01",
+            "title": "Etsy feedback",
+            "description": "Read buyer feedback directly on our public Etsy shop.",
+            "cta": "View feedback",
+            "url": "https://www.etsy.com/shop/ZaisenStore",
+            "external": true
+          }
+        },
+        "proof_shop": {
+          "type": "proof_link",
+          "settings": {
+            "number": "02",
+            "title": "Official shop",
+            "description": "Browse our collections, product details and store policies.",
+            "cta": "Visit the shop",
+            "url": "/collections/all",
+            "external": false
+          }
+        },
+        "proof_contact": {
+          "type": "proof_link",
+          "settings": {
+            "number": "03",
+            "title": "Speak with our team",
+            "description": "Ask about materials, dimensions, delivery or an order before you buy.",
+            "cta": "Contact us",
+            "url": "/pages/contact",
+            "external": false
+          }
+        },
+        "craft_wood": {
+          "type": "craft_step",
+          "settings": {
+            "number": "01",
+            "image": "shopify://shop_images/Rustic_Woodgrain_Still_Life.jpg",
+            "title": "Natural wood",
+            "lede": "Material with its own character.",
+            "detail": "Wood grain, tone and texture give each piece a natural individuality. Product descriptions provide the details for each design."
+          }
+        },
+        "craft_hand": {
+          "type": "craft_step",
+          "settings": {
+            "number": "02",
+            "image": "shopify://shop_images/Craftsman_Refining_a_Wooden_Horse.jpg",
+            "title": "Handcrafted",
+            "lede": "Shaped and finished by skilled hands.",
+            "detail": "Careful shaping, refining and finishing bring the design together, with attention given to the details that make each piece feel complete."
+          }
+        },
+        "craft_care": {
+          "type": "craft_step",
+          "settings": {
+            "number": "03",
+            "image": "shopify://shop_images/Artisan_Bowl_Finishing_in_a_Sunlit_Workshop.jpg",
+            "title": "Made with care",
+            "lede": "Checked and prepared for its journey.",
+            "detail": "We check and pack each order with care before dispatch, helping your wooden piece travel safely from our workshop to your home."
+          }
+        }
+      },
+      "block_order": [
+        "fact_prep",
+        "fact_delivery",
+        "fact_standard",
+        "fact_free",
+        "proof_etsy",
+        "proof_shop",
+        "proof_contact",
+        "craft_wood",
+        "craft_hand",
+        "craft_care"
+      ]
     }
   },
   "order": [
