@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "zs_premium_contact": {
@@ -30,8 +21,8 @@
         "muted_color": "#80736A",
         "accent_color": "#D8B56A",
         "deep_wood": "#2B1D17",
-        "contact_phone": "(303) 943-8555",
-        "phone_link": "+13039438555",
+        "contact_phone": "",
+        "phone_link": "",
         "editorial_font": "poppins_n4"
       }
     },
@@ -46,7 +37,7 @@
         "country_heading": "Estimated delivery by country",
         "country_intro": "Shipping estimates and free-delivery thresholds for your country",
         "free_label": "FREE",
-        "shipping_note": "Free standard shipping applies at an eligible order subtotal of $60 USD for the US, UK, Germany, France, UAE and Canada, or $100 USD for Australia. Shipping charges and eligibility are confirmed at checkout. Allow 1–2 business days for processing; delivery estimates are not guarantees.",
+        "shipping_note": "UK Standard Delivery is £4.99, or FREE on orders of £30.00+. Estimated delivery: 5–6 business days.",
         "shipping_policy_label": "Shipping Policy",
         "contact_eyebrow": "PERSONAL SUPPORT",
         "contact_heading": "Need a hand?",
@@ -75,59 +66,11 @@
             "delivery_time": "5–6 business days"
           }
         },
-        "shf_country_us": {
-          "type": "country",
-          "settings": {
-            "flag": "🇺🇸",
-            "country_name": "United States",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_de": {
-          "type": "country",
-          "settings": {
-            "flag": "🇩🇪",
-            "country_name": "Germany",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_ca": {
-          "type": "country",
-          "settings": {
-            "flag": "🇨🇦",
-            "country_name": "Canada",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_au": {
-          "type": "country",
-          "settings": {
-            "flag": "🇦🇺",
-            "country_name": "Australia",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_ae": {
-          "type": "country",
-          "settings": {
-            "flag": "🇦🇪",
-            "country_name": "United Arab Emirates",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_fr": {
-          "type": "country",
-          "settings": {
-            "flag": "🇫🇷",
-            "country_name": "France",
-            "delivery_time": "8–9 business days"
-          }
-        },
         "shf_faq_shipping": {
           "type": "faq",
           "settings": {
             "question": "When do I qualify for free shipping?",
-            "answer": "ZAISEN ships to seven countries: the US, UK, Germany, France, UAE, Canada and Australia. Free shipping begins at $60 USD for orders to the US, UK, Germany, France, UAE and Canada, and at $100 USD for Australia, based on eligible order subtotal after discounts. Orders are prepared in 1–2 business days. Estimated transit after dispatch is 5–6 business days to the UK and 8–9 business days elsewhere. Final shipping charges are confirmed at checkout; delivery estimates are not guaranteed.",
+            "answer": "For the UK, Standard Delivery is £4.99 and is FREE on orders of £30.00 or more. Estimated delivery is 5–6 business days. The final delivery option and charge are shown at checkout.",
             "show_refund_link": false
           }
         },
@@ -166,13 +109,7 @@
       },
       "block_order": [
         "shf_country_uk",
-        "shf_country_us",
-        "shf_country_de",
-        "shf_country_ca",
-        "shf_country_au",
-        "shf_country_ae",
-        "shf_country_fr",
-                "shf_faq_shipping",
+        "shf_faq_shipping",
         "shf_faq_handcrafted",
         "shf_faq_wood",
         "shf_faq_choose",
