@@ -10,6 +10,7 @@
 {% unless product_resource == blank %}
   {% if request.page_type == 'product' %}
     {% render 'zs-delivery-estimate' %}
+    {% render 'zs-cod-whatsapp' %}
   {% endif %}
   {% render 'variant-main-picker', product_resource: product_resource, section: section, product: product %}
 {% endunless %}
