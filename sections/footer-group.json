@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "footer",
   "name": "t:names.footer",
@@ -25,14 +16,15 @@
         "newsletter_success": "Thank you for subscribing to ZAISEN.",
         "payment_heading": "Secure Payments",
         "payment_text": "Checkout securely with the available payment options.",
-        "instagram_url": "https://www.instagram.com/zaisenstore/",
-        "facebook_url": "https://www.facebook.com/profile.php?id=61593712630202",
+        "instagram_url": "https://www.instagram.com/",
+        "facebook_url": "https://www.facebook.com/profile.php?id=61596764302010",
         "pinterest_url": "https://www.pinterest.com/zaisenstore/",
         "etsy_url": "https://www.etsy.com/shop/ZAISEN",
         "background": "#2b1d17",
         "text_color": "#f7f3ee",
         "muted_color": "#d3c6b8",
-        "accent_color": "#d8b56a"
+        "accent_color": "#d8b56a",
+        "care_menu": "policies-support"
       }
     }
   },
