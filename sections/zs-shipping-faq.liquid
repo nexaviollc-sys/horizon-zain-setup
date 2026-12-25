@@ -1,5 +1,5 @@
 
-{% comment %}ZAISEN Canada checkout: USD $9.99 below $60, free from $60; Australia unchanged at $100.{% endcomment %}
+{% comment %}ZAISEN UK shipping: Standard Delivery £4.99; free from £30.00; estimated delivery 5–6 business days.{% endcomment %}
 {%- comment -%}
   ZAISEN Shipping & FAQ — country estimates match the published shipping policy (October 2026).
   Native details accordions: keyboard accessible, no extra JavaScript.
@@ -57,7 +57,7 @@
       assign zs_shf_faq1 = 'Bestellungen nach'
       assign zs_shf_faq2 = 'werden vor dem Versand in 1–2 Werktagen vorbereitet. Die geschätzte Lieferzeit nach Versand beträgt'
       assign zs_shf_faq3 = 'Kostenloser Versand ab'
-      assign zs_shf_faq4 = 'für berechtigte Bestellungen. Bei Bestellungen unter diesem Betrag können an der Kasse Versandkosten anfallen. Lieferzeiten sind unverbindliche Schätzungen und können sich durch Zoll, Feiertage oder Transportunternehmen ändern.'
+      assign zs_shf_faq4 = 'Standardversand kostet £4.99 bei Bestellungen unter £30.00. Kostenloser Versand gilt ab £30.00. Die geschätzte Lieferzeit nach Versand beträgt 5–6 Werktage; Zoll, Feiertage und Transportunternehmen können die Zustellung verzögern.'
       assign zs_shf_faqother = 'Bestellungen werden normalerweise in 1–2 Werktagen vorbereitet. Versandverfügbarkeit, Kosten und Lieferzeit hängen vom ausgewählten Zielland ab und werden an der Kasse bestätigt. Kostenloser Versand gilt nicht für jedes Land und jede Bestellung.'
     when 'fr'
       case localization.country.iso_code
@@ -93,7 +93,7 @@
       assign zs_shf_faq1 = 'Les commandes expédiées vers'
       assign zs_shf_faq2 = 'sont préparées en 1 à 2 jours ouvrés avant le départ. Le délai de livraison estimé après expédition est de'
       assign zs_shf_faq3 = 'La livraison gratuite commence à'
-      assign zs_shf_faq4 = 'pour les commandes admissibles. Des frais peuvent s’appliquer aux commandes inférieures à ce seuil et seront affichés lors du paiement. Les délais sont indicatifs et peuvent être affectés par les douanes, les jours fériés et les transporteurs.'
+      assign zs_shf_faq4 = 'La livraison standard coûte £4.99 pour les commandes inférieures à £30.00. La livraison est gratuite à partir de £30.00. Le délai estimé après expédition est de 5–6 jours ouvrés; les douanes, jours fériés et transporteurs peuvent retarder la livraison.'
       assign zs_shf_faqother = 'Les commandes sont généralement préparées en 1 à 2 jours ouvrés. Les destinations, tarifs et délais disponibles dépendent du pays sélectionné et sont confirmés lors du paiement. La livraison gratuite ne s’applique pas à tous les pays ou à toutes les commandes.'
     when 'ar'
       case localization.country.iso_code
@@ -129,7 +129,7 @@
       assign zs_shf_faq1 = 'الطلبات المشحونة إلى'
       assign zs_shf_faq2 = 'تُحضَّر خلال يوم إلى يومي عمل قبل الإرسال. مدة التوصيل التقديرية بعد الإرسال هي'
       assign zs_shf_faq3 = 'يبدأ الشحن المجاني من'
-      assign zs_shf_faq4 = 'للطلبات المؤهلة. قد تُفرض رسوم شحن على الطلبات الأقل من ذلك وتظهر عند الدفع. المدد تقديرية وقد تتأثر بالجمارك والعطلات أو تأخير شركات النقل.'
+      assign zs_shf_faq4 = 'تكلفة الشحن القياسي £4.99 للطلبات الأقل من £30.00. يصبح الشحن مجانيًا للطلبات من £30.00. مدة التوصيل التقديرية بعد الإرسال 5–6 أيام عمل، وقد تتأثر بالجمارك والعطلات وتأخير شركات النقل.'
       assign zs_shf_faqother = 'تُحضَّر الطلبات عادةً خلال يوم إلى يومي عمل. يعتمد توفر الشحن وأسعاره ومدده على الوجهة المختارة ويُؤكد عند الدفع. الشحن المجاني غير مضمون لكل دولة أو طلب.'
     else
       assign zs_shf_dest = 'Selected destination'
@@ -144,7 +144,7 @@
       assign zs_shf_faq1 = 'Orders shipped to'
       assign zs_shf_faq2 = 'are prepared in 1–2 business days before dispatch. Estimated shipping after dispatch is'
       assign zs_shf_faq3 = 'Free shipping starts from'
-      assign zs_shf_faq4 = 'for qualifying orders. Orders below that amount may have shipping charges shown at checkout. Delivery estimates are not guaranteed and may be affected by customs, holidays or carrier delays.'
+      assign zs_shf_faq4 = 'Standard Delivery is £4.99 for orders below £30.00. Free shipping starts at £30.00. Estimated delivery after dispatch is 5–6 business days; customs, holidays and carrier delays may affect arrival.'
       assign zs_shf_faqother = 'Orders are typically prepared in 1–2 business days before dispatch. Shipping availability, rates and estimated delivery times depend on your selected destination and are confirmed at checkout. Free shipping is not guaranteed for every country or order.'
   endcase
   assign contact_href = s.contact_link
