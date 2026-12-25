@@ -40,7 +40,7 @@
         {%- if section.settings.intro != blank -%}
           <p class="zs-product-faq__intro">{{ section.settings.intro | escape }}</p>
         {%- endif -%}
-        <a class="zs-product-faq__contact-link" href="mailto:support@zaisenstore.com">
+        <a class="zs-product-faq__contact-link" href="mailto:contact@zaisenstore.com">
           {{ section.settings.help_heading | default: 'Contact ZAISEN' | escape }}
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>
         </a>
@@ -59,9 +59,9 @@
                 <div class="zs-product-faq__answer rte">
                   {%- case block.settings.answer_kind -%}
                     {%- when 'delivery' -%}
-                      <p>Shipping times are estimates, not guaranteed delivery dates. We normally prepare orders in <strong>1–2 business days</strong> before dispatch. {% if zs_faq_transit != blank %}For <strong>{{ zs_faq_destination | escape }}</strong>, estimated transit after dispatch is <strong>{{ zs_faq_transit }}</strong>.{% else %}Shipping times depend on your selected destination and will be confirmed at checkout.{% endif %} Customs, holidays and carrier delays may affect delivery. We ship by air cargo and provide a tracking number once your parcel enters your destination country.</p>
+                      <p>Standard Delivery is <strong>£4.99</strong>, or <strong>FREE on orders of £30.00 or more</strong>. Estimated delivery to the United Kingdom is <strong>5–6 business days after dispatch</strong>. Orders are prepared in <strong>1–2 business days</strong> before dispatch. Delivery times are estimates and may be affected by customs, holidays or carrier delays. The final shipping option and charge are shown at checkout.</p>
                     {%- when 'returns' -%}
-                      <p><strong>Yes.</strong> Contact us within <strong>14 days after delivery</strong> for an eligible return or refund request. If a piece arrives damaged, broken or not as described, email <a href="mailto:support@zaisenstore.com">support@zaisenstore.com</a> with your order number and clear photos. {% if shop.refund_policy != blank %}See our <a href="{{ shop.refund_policy.url }}">Refund Policy</a> for full details and exclusions.{% endif %}</p>
+                      <p><strong>Yes.</strong> Contact us within <strong>14 days after delivery</strong> for an eligible return or refund request. If a piece arrives damaged, broken or not as described, email <a href="mailto:contact@zaisenstore.com">contact@zaisenstore.com</a> with your order number and clear photos. {% if shop.refund_policy != blank %}See our <a href="{{ shop.refund_policy.url }}">Refund Policy</a> for full details and exclusions.{% endif %}</p>
                     {%- else -%}
                       {{ block.settings.answer }}
                   {%- endcase -%}
