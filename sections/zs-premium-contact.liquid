@@ -126,6 +126,11 @@
       {% endif %}
       <h1 class="zs-contact__title">{{ s.heading }}</h1>
       <div class="zs-contact__lead">{{ s.subheading }}</div>
+      <div class="zs-contact__help-notes" aria-label="ZAISEN business and workshop information">
+        <p><span aria-hidden="true"></span><strong>Business registration:</strong> ZAISEN is a business registered in Colorado, USA.</p>
+        <p><span aria-hidden="true"></span><strong>Made-to-order workshop:</strong> Saddar, Rawalpindi, Pakistan.</p>
+        <p><span aria-hidden="true"></span>Our handcrafted wooden products are made to order.</p>
+      </div>
 
       <div class="zs-contact__channels" aria-label="{{ zs_c_channels | escape }}">
         {% if contact_email != blank %}
