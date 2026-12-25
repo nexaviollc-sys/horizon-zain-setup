@@ -572,7 +572,7 @@
           "settings": {
             "question": "Will ZAISEN provide a tracking number?",
             "answer_kind": "custom",
-            "answer": "<p>Absolutely. Once your order is dispatched, we email the tracking number and tracking link to the address you used at checkout. It can take a little time for the first carrier scan to appear. If you need help, email <a href=\"mailto:support@zaisenstore.com\">support@zaisenstore.com</a> with your order number.</p>"
+            "answer": "<p>Absolutely. Once your order is dispatched, we email the tracking number and tracking link to the address you used at checkout. It can take a little time for the first carrier scan to appear. If you need help, email <a href=\"mailto:contact@zaisenstore.com\">contact@zaisenstore.com</a> with your order number.</p>"
           }
         },
         "faq_refunds": {
@@ -580,7 +580,7 @@
           "settings": {
             "question": "Does ZAISEN accept returns or refunds?",
             "answer_kind": "returns",
-            "answer": "<p>Yes. Eligible return and refund requests can be made within 14 days after delivery. If your item arrives damaged, broken, or not as described, contact <a href=\"mailto:support@zaisenstore.com\">support@zaisenstore.com</a> with your order number and clear photos. We’ll help review your request under our <a href=\"/policies/refund-policy\">Refund Policy</a>.</p>"
+            "answer": "<p>Yes. Eligible return and refund requests can be made within 14 days after delivery. If your item arrives damaged, broken, or not as described, contact <a href=\"mailto:contact@zaisenstore.com\">contact@zaisenstore.com</a> with your order number and clear photos. We’ll help review your request under our <a href=\"/policies/refund-policy\">Refund Policy</a>.</p>"
           }
         },
         "faq_other_platforms": {
@@ -588,7 +588,7 @@
           "settings": {
             "question": "Is ZAISEN available on other trusted platforms?",
             "answer_kind": "custom",
-            "answer": "<p>Yes. Alongside <a href=\"/\">zaisenstore.com</a>, you can shop our official <a href=\"https://www.etsy.com/shop/ZAISEN\" target=\"_blank\" rel=\"noopener noreferrer\">ZAISEN Etsy store</a>, where customers can also see our reviews. Follow us on <a href=\"https://www.pinterest.com/zaisenstore/\" target=\"_blank\" rel=\"noopener noreferrer\">Pinterest</a> and <a href=\"https://www.facebook.com/profile.php?id=61593712630202\" target=\"_blank\" rel=\"noopener noreferrer\">Facebook</a> for brand updates.</p>"
+            "answer": "<p>Yes. Alongside <a href=\"/\">zaisenstore.com</a>, you can shop our official <a href=\"https://www.etsy.com/shop/ZAISEN\" target=\"_blank\" rel=\"noopener noreferrer\">ZAISEN Etsy store</a>, where customers can also see our reviews. Follow us on <a href=\"https://www.pinterest.com/zaisenstore/\" target=\"_blank\" rel=\"noopener noreferrer\">Pinterest</a> and <a href=\"https://www.facebook.com/profile.php?id=61596764302010\" target=\"_blank\" rel=\"noopener noreferrer\">Facebook</a> for brand updates.</p>"
           }
         }
       },
