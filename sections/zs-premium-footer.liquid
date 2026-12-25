@@ -11,8 +11,8 @@
   assign contact_href = contact_page.url | default: '/pages/contact'
   assign story_href = story_page.url | default: '/pages/our-story'
   assign signup_id = 'ZsFooterSignup-' | append: section.id
-  assign zs_pf_instagram = s.instagram_url | default: 'https://www.instagram.com/zaisenstore/'
-  assign zs_pf_facebook = s.facebook_url | default: 'https://www.facebook.com/profile.php?id=61593712630202'
+  assign zs_pf_instagram = s.instagram_url | default: 'https://www.instagram.com/'
+  assign zs_pf_facebook = s.facebook_url | default: 'https://www.facebook.com/profile.php?id=61596764302010'
   assign zs_pf_pinterest = s.pinterest_url | default: 'https://www.pinterest.com/zaisenstore/'
   assign zs_pf_etsy = s.etsy_url | default: 'https://www.etsy.com/shop/ZAISEN'
   case localization.language.iso_code
@@ -431,14 +431,5 @@ footer .zs-pf a:focus-visible,footer .zs-pf button:focus-visible,footer .zs-pf s
     {"type":"url","id":"instagram_url","label":"Instagram profile"},
     {"type":"url","id":"facebook_url","label":"Facebook page"},
     {"type":"url","id":"pinterest_url","label":"Pinterest profile"},
-    {"type":"url","id":"etsy_url","label":"Etsy shop"},
-    {"type":"url","id":"youtube_url","label":"YouTube channel"},
-    {"type":"header","content":"Colors"},
-    {"type":"color","id":"background","label":"Background","default":"#2B1D17"},
-    {"type":"color","id":"text_color","label":"Main text","default":"#F7F3EE"},
-    {"type":"color","id":"muted_color","label":"Secondary text","default":"#D3C6B8"},
-    {"type":"color","id":"accent_color","label":"Gold accent","default":"#D8B56A"}
-  ],
-  "presets": [{"name":"ZAISEN Premium Footer"}]
-}
-{% endschema %}
+    {"type":"url","id":"etsy_url","label":"Etsy sh
+[truncated 514 characters]
