@@ -1,18 +1,431 @@
 /*
  * ------------------------------------------------------------
- * IMPORTANT: This template is managed through the ZAISEN GitHub branch.
- * The complete text-first Our Story experience is rendered by
- * sections/zs-our-story.liquid. Old workshop photo blocks and
- * duplicated shipping FAQ were intentionally retired from this
- * template; uploaded images themselves remain untouched.
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
 {
   "sections": {
-    "zs_our_story_page": {
-      "type": "zs-our-story",
-      "settings": {}
+    "hero": {
+      "type": "zs-story-hero",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "text": "Our own workshop"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "text": "Made by hand"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "text": "Tracked delivery to the UK"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ],
+      "settings": {
+        "eyebrow": "The people behind ZAISEN",
+        "heading": "Not just sold.",
+        "heading_muted": "Made by our hands.",
+        "image": "shopify://shop_images/zs-home-zaisen-wooden-wall-art-clocks-collection.webp",
+        "image_alt": "Handcrafted ZAISEN wooden wall clocks and wall art",
+        "ratio": "21x9",
+        "caption": "Featured pieces from the ZAISEN collection. Some product photography may have digitally styled backgrounds.",
+        "text": "<p>We are ZAISEN, a small team creating handcrafted wooden pieces in our workshop in Saddar, Rawalpindi, Pakistan. Everything is made to order, and each piece is prepared with care.</p><p>Our work begins with real material, time, tools and human hands. We want you to know the people and process behind your purchase.</p>",
+        "padding_top": 72,
+        "padding_bottom": 96
+      }
+    },
+    "workshop": {
+      "type": "zs-story-workshop",
+      "settings": {
+        "label": "01 / Our beginnings",
+        "heading": "Where our",
+        "heading_muted": "story begins.",
+        "meta_label": "Where your pieces begin",
+        "meta_title": "Our own woodworking workshop",
+        "meta_location": "Saddar, Rawalpindi, Pakistan",
+        "meta_text": "<p>This is where our wooden designs are shaped, refined and finished by our team. We do not source finished products from wholesale warehouses.</p>",
+        "link_label": "Questions about our workshop? Contact us",
+        "link_url": "/pages/contact",
+        "image": "shopify://shop_images/Artisan_Bowl_Finishing_in_a_Sunlit_Workshop.jpg",
+        "image_alt": "A wooden bowl being finished by hand in a sunlit workshop",
+        "ratio": "3x2",
+        "text": "<p>ZAISEN grew from a simple belief: beautiful home objects should have a story you can understand. We love the warmth of natural wood, the care of traditional handwork and the small differences that make a handmade piece feel personal.</p><p>Our workshop is a real place where wooden products are shaped, assembled and finished by our team. We are not a catalogue storefront forwarding orders to an unknown supplier, and we do not buy ready-made wooden décor from local warehouses to pass off as our own craftsmanship.</p><p>We are a growing business, not a giant factory. That means we pay attention to the parts of a product that are easy to overlook: the edge of a bowl, the final sanding of a carved detail, how the wood feels in your hands and how safely the finished piece is packed.</p>",
+        "note": "ZAISEN is a business registered in Colorado, USA.",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "commitment": {
+      "type": "zs-story-text",
+      "settings": {
+        "label": "Our commitment to craftsmanship",
+        "heading": "Crafted by us.",
+        "heading_muted": "Never simply resold.",
+        "text": "<p>We believe the story behind a wooden piece matters as much as the piece itself. Our team works in our own workshop, shaping and finishing the wooden products we offer.</p>",
+        "text_2": "<p>From careful carving and sanding to final finishing and packaging, we take responsibility for the details. Our promise is simple: genuine craftsmanship, honest product information and a team you can contact whenever you need help.</p>",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "process": {
+      "type": "zs-story-process",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Choosing the wood",
+            "text": "We begin with the material and the shape we want to create. Natural grain and variation are part of the appeal; no two pieces of real wood have exactly the same character."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Shaping by hand",
+            "text": "Our team works the material into the intended design using workshop tools and hands-on craftsmanship. Whether a piece is decorative or practical, form and proportion matter."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Detailing and finishing",
+            "text": "Carving, refining edges, sanding, fitting components and finishing the surface give each item its final feel. Some designs also need parts such as clock movements or lamp hardware."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Checking and packing",
+            "text": "Before dispatch, we check the finished product against its order and prepare it for the journey. Handmade wood deserves careful protection, especially when it travels internationally."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "label": "02 / The process",
+        "heading": "From wood to something",
+        "heading_muted": "worth keeping.",
+        "text": "<p>There is no magic button that makes a handcrafted piece. It takes a series of careful decisions, and we think you deserve to know what they are.</p>",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "gallery": {
+      "type": "zs-story-gallery",
+      "blocks": {
+        "img_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rustic_Woodgrain_Still_Life.jpg",
+            "alt": "Natural wood grain in a still life of finished wooden pieces",
+            "caption": "Grain"
+          }
+        },
+        "img_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Craftsman_Refining_a_Wooden_Horse.jpg",
+            "alt": "A craftsman refining a carved wooden horse",
+            "caption": "Carved form"
+          }
+        },
+        "img_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/zs-home-zaisen-wooden-home-decor-collection.webp",
+            "alt": "Wooden home décor pieces from the ZAISEN collection",
+            "caption": "Finished surface"
+          }
+        }
+      },
+      "block_order": [
+        "img_1",
+        "img_2",
+        "img_3"
+      ],
+      "settings": {
+        "label": "A closer look at the wood",
+        "heading": "The details make the difference.",
+        "text": "<p>These are finished wooden items from our own product collection. Their grain, texture and sculpted form show the material character we value. They are product photographs, not images of our production workshop.</p>",
+        "ratio": "4x5",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "photography": {
+      "type": "zs-story-text",
+      "settings": {
+        "label": "03 / Honest product photography",
+        "heading": "What you see",
+        "heading_muted": "should make sense.",
+        "text": "<p>Our product listings feature the actual wooden product designs we sell. Some photographs are digitally refined, including AI-assisted adjustments to backgrounds, lighting or presentation, to create a consistent ZAISEN look. We want our store to look good, but that is never a substitute for clear product information.</p>",
+        "text_2": "<p>Because our items are handmade from natural wood, subtle differences in grain, tone, carving and finish can occur. Screens and lighting can also change how colours appear. Those variations are normal. An incorrect item, a genuine defect or a product materially different from its listing is another matter, and we want you to tell us.</p>",
+        "button_label": "Have a product question? Contact us",
+        "button_url": "/pages/contact",
+        "button_style": "link",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "collections": {
+      "type": "zs-story-text",
+      "settings": {
+        "label": "04 / What we make",
+        "heading": "Wooden pieces for",
+        "heading_muted": "the spaces you love.",
+        "text": "<p>Our collections bring natural warmth into everyday life: wall art and clocks, serving trays and bowls, tea and drinkware sets, home décor, sculptures, lighting and gifts.</p><p>Some pieces are meant to be useful every day. Others simply make a shelf, wall or table feel more like home. We care about both. Our aim is to make objects you enjoy giving, using and living with, not disposable trends.</p>",
+        "button_label": "Explore our wooden collections",
+        "button_url": "/collections/all",
+        "button_style": "solid",
+        "image": "shopify://shop_images/zs-home-kitchen_dining.webp",
+        "image_alt": "Wooden kitchen and dining pieces from ZAISEN",
+        "layout": "image_left",
+        "ratio": "1x1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "delivery": {
+      "type": "zs-story-delivery",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Your order reaches us",
+            "text": "We review the items and delivery details. Order preparation usually takes 1–2 business days."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "We pack it with care",
+            "text": "The wooden piece is checked and packaged to help protect it in transit."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "We arrange dispatch",
+            "text": "We dispatch your international order by air cargo."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "You follow its journey",
+            "text": "Once your parcel enters your destination country, we provide a tracking number so you can follow its delivery."
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "£30+",
+            "text": "Standard delivery is £4.99. Free on UK orders of £30.00 or more."
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "1–2 business days",
+            "text": "Order preparation before dispatch."
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "5–6 business days",
+            "text": "Estimated UK delivery after dispatch."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ],
+      "settings": {
+        "label": "05 / From our hands to your home",
+        "heading": "Made here.",
+        "heading_muted": "Delivered internationally.",
+        "text": "<p>We may be a small workshop, but our customers live around the world. We ship international orders by air cargo and provide a tracking number once your parcel enters your destination country.</p>",
+        "uk_title": "UK delivery",
+        "uk_text": "<p>We currently ship to the United Kingdom only. Delivery times are estimates, not guaranteed arrival dates.</p>",
+        "country_name": "United Kingdom",
+        "country_time": "5–6 business days after dispatch",
+        "fine_print": "<p>Customs checks, carrier conditions, weather and holidays can affect UK delivery. Any applicable charges not collected at checkout may be payable by the customer. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> for full details.</p>",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "support": {
+      "type": "zs-story-support",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Tell us what happened",
+            "text": "Email contact@zaisenstore.com with your order number and a short explanation."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Show us the issue",
+            "text": "Include clear photographs or a short video of the product. If transit damage occurred, photographs of the packaging help."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "We review it fairly",
+            "text": "Depending on the circumstances and our published policy, a solution may include a replacement, repair, partial refund or full refund."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "label": "06 / Your peace of mind",
+        "heading": "What if something",
+        "heading_muted": "isn’t right?",
+        "text": "<p>Buying handmade décor from an online store can feel personal, especially when the parcel is coming from another country. You should feel comfortable asking questions before you order, and confident that we will listen if a genuine problem occurs.</p>",
+        "sub_heading": "14 days from delivery to report an eligible issue",
+        "sub_text": "<p>If your wooden piece arrives damaged, defective, incorrect or with another genuine product issue, including a material mismatch with its description, please contact us within <strong>14 days of receiving your order</strong>.</p>",
+        "fine_print": "<p>Natural variations in wood grain, tone and handmade detail are not automatically defects. Change-of-mind returns are not offered unless required by law. We do not promise automatic refunds for every claim, and your mandatory consumer rights remain unaffected. Read our <a href=\"/policies/refund-policy\">Refund Policy</a>.</p>",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "faq": {
+      "type": "zs-story-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Are ZAISEN products really handmade?",
+            "answer": "<p>Yes. Our wooden products are created through hands-on craftsmanship at our workshop in Pakistan. Our team shapes, details, finishes and prepares the pieces we offer. We do not buy finished wooden décor from local wholesale warehouses and resell it under the ZAISEN name.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where are ZAISEN wooden products made?",
+            "answer": "<p>Our workshop and production location is Saddar, Rawalpindi, Pakistan. Our handcrafted wooden products are made to order.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Are your product photographs real or AI-generated?",
+            "answer": "<p>Our listings represent the actual wooden product designs we sell. Some images may be digitally polished or styled using AI-assisted editing to create consistent backgrounds and presentation. We aim to represent each design accurately, but natural wood grain, colour and small handmade details can vary from piece to piece. Check each listing for dimensions and materials.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "What are the UK delivery rates and estimated times?",
+            "answer": "<p>Standard Delivery is £4.99 and is free on orders of £30.00 or more. Order preparation usually takes 1–2 business days, with estimated delivery in 5–6 business days after dispatch. <a href=\"/policies/shipping-policy\">Read our Shipping Policy</a>.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Which shipping company delivers ZAISEN orders?",
+            "answer": "<p>We ship international orders by air cargo. We provide a tracking number once your parcel enters your destination country so you can follow its delivery.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "What if my product arrives damaged or doesn’t match its description?",
+            "answer": "<p>Contact us within 14 days of delivery if your product arrives damaged, defective, incorrect or materially different from its description. Send your order number, a description of the problem and clear photographs or video. We review eligible cases under our <a href=\"/policies/refund-policy\">Refund Policy</a>. A suitable outcome may include a repair, replacement, partial refund or full refund, depending on the circumstances. Natural wood variations are not automatically defects.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return an order simply because I changed my mind?",
+            "answer": "<p>We do not offer discretionary change-of-mind returns unless applicable law requires otherwise. The 14-day period for reporting genuine product issues begins when your order arrives. Your mandatory consumer rights remain unaffected.</p>"
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "How can I contact ZAISEN before placing an order?",
+            "answer": "<p>We welcome questions about materials, dimensions, finishes, shipping or existing orders. Email <a href=\"mailto:contact@zaisenstore.com\">contact@zaisenstore.com</a> or use our <a href=\"/pages/contact\">Contact page</a>. Response times may vary.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8"
+      ],
+      "settings": {
+        "label": "07 / Good to know",
+        "heading": "Your questions,",
+        "heading_muted": "answered honestly.",
+        "text": "<p>A little clarity goes a long way. We want you to know who makes your order, where it comes from and how we will help if something goes wrong.</p>",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "contact": {
+      "type": "zs-story-contact",
+      "settings": {
+        "label": "Still wondering?",
+        "heading": "Talk to the people behind your piece.",
+        "text": "<p>We are happy to help you choose, answer questions about shipping or explain a product before you order.</p>",
+        "button_label": "Contact ZAISEN",
+        "button_url": "/pages/contact",
+        "email": "contact@zaisenstore.com",
+        "padding_top": 96,
+        "padding_bottom": 120
+      }
     }
   },
-  "order": ["zs_our_story_page"]
+  "order": [
+    "hero",
+    "workshop",
+    "commitment",
+    "process",
+    "gallery",
+    "photography",
+    "collections",
+    "delivery",
+    "support",
+    "faq",
+    "contact"
+  ]
 }

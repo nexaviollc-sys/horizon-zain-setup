@@ -1,0 +1,50 @@
+{{ 'zs-story.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="zs-s zs-contact"
+  id="zs-contact-{{ section.id }}"
+  style="--zs-pt: {{ section.settings.padding_top }}px; --zs-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="zs-wrap">
+
+    <div class="zs-grid">
+      <p class="zs-label zs-a">{{ section.settings.label }}</p>
+      <h2 class="zs-h2 zs-b">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="zs-grid">
+      <div class="zs-prose zs-b-n">
+        {{ section.settings.text }}
+        {%- if section.settings.button_label != blank and section.settings.button_url != blank -%}
+          <a class="zs-btn" href="{{ section.settings.button_url }}">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.email != blank -%}
+          <p class="zs-small" style="margin-top: 24px;">
+            Or write to <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZS Story / Contact",
+  "tag": "section",
+  "class": "zs-story-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Still wondering?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Talk to the people behind your piece." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Contact ZAISEN" },
+    { "type": "url", "id": "button_url", "label": "Button URL" },
+    { "type": "text", "id": "email", "label": "Email", "default": "contact@zaisenstore.com" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Bottom", "default": 120 }
+  ],
+  "presets": [ { "name": "ZS Story / Contact" } ]
+}
+{% endschema %}

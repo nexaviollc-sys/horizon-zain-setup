@@ -1,0 +1,87 @@
+{{ 'zs-story.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="zs-s zs-gallery-section"
+  id="zs-gallery-{{ section.id }}"
+  style="--zs-pt: {{ section.settings.padding_top }}px; --zs-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="zs-wrap">
+
+    <div class="zs-grid">
+      <p class="zs-label zs-a">{{ section.settings.label }}</p>
+      <div class="zs-b">
+        <h2 class="zs-h3">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="zs-prose" style="margin-top: 20px;">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="zs-gallery">
+        {%- for block in section.blocks -%}
+          {%- assign img = block.settings.image -%}
+          <li {{ block.shopify_attributes }}>
+            <figure>
+              {%- if img -%}
+                <div class="zs-media zs-r-{{ section.settings.ratio }}">
+                  <img
+                    src="{{ img | image_url: width: 1000 }}"
+                    srcset="{{ img | image_url: width: 500 }} 500w, {{ img | image_url: width: 800 }} 800w, {{ img | image_url: width: 1200 }} 1200w"
+                    sizes="(min-width: 1440px) 440px, (min-width: 750px) 33vw, calc(100vw - 40px)"
+                    alt="{{ block.settings.alt | escape }}"
+                    loading="lazy"
+                  >
+                </div>
+              {%- endif -%}
+              {%- if block.settings.caption != blank -%}
+                <figcaption class="zs-cap">{{ block.settings.caption }}</figcaption>
+              {%- endif -%}
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZS Story / Gallery",
+  "tag": "section",
+  "class": "zs-story-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "A closer look at the wood" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The details make the difference." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "4x5", "label": "4:5 portrait" },
+        { "value": "1x1", "label": "1:1 square" },
+        { "value": "4x3", "label": "4:3 landscape" }
+      ],
+      "default": "4x5"
+    },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Bottom", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "limit": 3,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "ZS Story / Gallery" } ]
+}
+{% endschema %}

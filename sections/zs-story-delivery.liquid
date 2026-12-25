@@ -1,0 +1,109 @@
+{{ 'zs-story.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="zs-s zs-delivery"
+  id="zs-delivery-{{ section.id }}"
+  style="--zs-pt: {{ section.settings.padding_top }}px; --zs-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="zs-wrap">
+
+    <div class="zs-grid">
+      <p class="zs-label zs-a">{{ section.settings.label }}</p>
+      <div class="zs-b">
+        <h2 class="zs-h2">
+          {{- section.settings.heading -}}
+          {%- if section.settings.heading_muted != blank -%}
+            <span>{{ section.settings.heading_muted }}</span>
+          {%- endif -%}
+        </h2>
+        {%- if section.settings.text != blank -%}
+          <div class="zs-prose zs-lead" style="margin-top: 32px;">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <ol class="zs-steps">
+      {%- assign n = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          {%- assign n = n | plus: 1 -%}
+          <li class="zs-step" {{ block.shopify_attributes }}>
+            <span class="zs-num">{{ n | prepend: '0' }}</span>
+            <h3 class="zs-h4">{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ol>
+
+    <ul class="zs-stats">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <li class="zs-stat" {{ block.shopify_attributes }}>
+            <span class="zs-stat__value">{{ block.settings.value }}</span>
+            <p>{{ block.settings.text }}</p>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    <div class="zs-grid">
+      <h3 class="zs-h4 zs-a">{{ section.settings.uk_title }}</h3>
+      <div class="zs-prose zs-b-w">
+        {{ section.settings.uk_text }}
+        {%- if section.settings.country_name != blank -%}
+          <div class="zs-country">
+            <span>{{ section.settings.country_name }}</span>
+            <span>{{ section.settings.country_time }}</span>
+          </div>
+        {%- endif -%}
+        <div class="zs-small">{{ section.settings.fine_print }}</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZS Story / Delivery",
+  "tag": "section",
+  "class": "zs-story-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "05 / From our hands to your home" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made here." },
+    { "type": "text", "id": "heading_muted", "label": "Heading, second line (muted)", "default": "Delivered internationally." },
+    { "type": "richtext", "id": "text", "label": "Introduction" },
+    { "type": "header", "content": "Destination note" },
+    { "type": "text", "id": "uk_title", "label": "Title", "default": "UK delivery" },
+    { "type": "richtext", "id": "uk_text", "label": "Text" },
+    { "type": "text", "id": "country_name", "label": "Country", "default": "United Kingdom" },
+    { "type": "text", "id": "country_time", "label": "Delivery estimate", "default": "5–6 business days after dispatch" },
+    { "type": "richtext", "id": "fine_print", "label": "Small print" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Bottom", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Your order reaches us" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Key figure",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Figure", "default": "1–2 business days" },
+        { "type": "text", "id": "text", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "ZS Story / Delivery" } ]
+}
+{% endschema %}
