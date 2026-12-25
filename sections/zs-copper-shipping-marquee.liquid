@@ -43,7 +43,7 @@
   endif
 
   assign zs_display_currency = localization.country.currency.iso_code
-  assign zs_threshold_fallback = 'LOCAL MINIMUM AT CHECKOUT'
+  assign zs_threshold_fallback = 'SHIPPING DETAILS AT CHECKOUT'
   if zs_country == 'GB' and zs_display_currency == 'GBP'
     assign zs_threshold_fallback = '£30+'
   elsif zs_display_currency == 'USD'
@@ -59,7 +59,7 @@
     {{ zs_craft_message | escape }}.
     {{ zs_shipping_message | strip | escape }}
     {% if zs_threshold > 0 %}
-      <span data-zs-usd-amount-cents="{{ zs_threshold | times: 100 }}" data-zs-currency-kind="minimum" data-zs-currency-suffix="+" data-zs-currency-fallback="{{ zs_threshold_fallback | escape }}">{{ zs_threshold_fallback | escape }}</span>.
+      {{ zs_threshold_fallback | escape }}.
     {% else %}.
     {% endif %}
     {{ zs_quality_message | escape }}. {{ zs_returns_message | escape }}.
@@ -73,7 +73,7 @@
           <span class="zs-copper-marquee__text">
              {% if zs_threshold > 0 %}
                FREE SHIPPING TO {{ zs_country_label | escape }} ON ORDERS
-               <span data-zs-usd-amount-cents="{{ zs_threshold | times: 100 }}" data-zs-currency-kind="minimum" data-zs-currency-suffix="+" data-zs-currency-fallback="{{ zs_threshold_fallback | escape }}">{{ zs_threshold_fallback | escape }}</span>
+               {{ zs_threshold_fallback | escape }}
              {% else %}
                {{ zs_shipping_message | strip | escape }}
              {% endif %}

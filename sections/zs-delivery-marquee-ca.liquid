@@ -47,7 +47,7 @@
         <div class="zsm__group"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
           {% if zs_marquee_minimum > 0 %}
             <span class="zsm__message">FREE SHIPPING TO {{ zs_marquee_country | escape }} ON ORDERS
-              <span data-zs-usd-amount-cents="{{ zs_marquee_minimum | times: 100 }}" data-zs-currency-kind="minimum" data-zs-currency-suffix="+" data-zs-currency-fallback="MINIMUM AT CHECKOUT">{% if localization.country.currency.iso_code == 'USD' %}&#36;{{ zs_marquee_minimum }}+{% else %}MINIMUM AT CHECKOUT{% endif %}</span>
+              <span>{% if localization.country.iso_code == 'GB' and localization.country.currency.iso_code == 'GBP' %}£30+{% elsif localization.country.currency.iso_code == 'USD' %}&#36;{{ zs_marquee_minimum }}+{% else %}See shipping details at checkout{% endif %}</span>
             </span><span class="zsm__separator" aria-hidden="true">✦</span>
           {% elsif zs_marquee_shipping_message != blank %}
             <span class="zsm__message">{{ zs_marquee_shipping_message | strip | escape }}</span><span class="zsm__separator" aria-hidden="true">✦</span>
@@ -99,3 +99,4 @@
   "presets":[{"name":"ZAISEN Delivery Marquee"}]
 }
 {% endschema %}
+

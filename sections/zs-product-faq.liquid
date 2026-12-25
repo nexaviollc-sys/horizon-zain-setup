@@ -10,7 +10,7 @@
   case zs_faq_country
     when 'GB'
       assign zs_faq_destination = 'the United Kingdom'
-      assign zs_faq_transit = '5–6 business days'
+      assign zs_faq_transit = '6–7 days'
     when 'US'
       assign zs_faq_destination = 'the United States'
       assign zs_faq_transit = '8–9 business days'
@@ -59,7 +59,7 @@
                 <div class="zs-product-faq__answer rte">
                   {%- case block.settings.answer_kind -%}
                     {%- when 'delivery' -%}
-                      <p>Standard Delivery is <strong>£4.99</strong>, or <strong>FREE on orders of £30.00 or more</strong>. Estimated delivery to the United Kingdom is <strong>5–6 business days after dispatch</strong>. Orders are prepared in <strong>1–2 business days</strong> before dispatch. Delivery times are estimates and may be affected by customs, holidays or carrier delays. The final shipping option and charge are shown at checkout.</p>
+                      <p>Standard Delivery is <strong>£4.99 for orders below £30.00</strong>, and <strong>FREE from £30.00</strong>. Expected delivery to the United Kingdom is <strong>within 6–7 days</strong>. Orders are prepared in <strong>1–2 business days</strong> before dispatch. Delivery times are estimates and may be affected by customs, holidays or carrier delays. The final shipping option and charge are shown at checkout.</p>
                     {%- when 'returns' -%}
                       <p><strong>Yes.</strong> Contact us within <strong>14 days after delivery</strong> for an eligible return or refund request. If a piece arrives damaged, broken or not as described, email <a href="mailto:contact@zaisenstore.com">contact@zaisenstore.com</a> with your order number and clear photos. {% if shop.refund_policy != blank %}See our <a href="{{ shop.refund_policy.url }}">Refund Policy</a> for full details and exclusions.{% endif %}</p>
                     {%- else -%}

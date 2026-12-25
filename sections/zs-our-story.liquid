@@ -104,7 +104,7 @@
 {%- capture zs_sB035 -%}{%- case request.locale.iso_code -%}{%- when 'de' -%}Lieferung ins Vereinigte Königreich{%- when 'fr' -%}Livraison au Royaume-Uni{%- when 'ar' -%}التوصيل إلى المملكة المتحدة{%- else -%}UK delivery{%- endcase -%}{%- endcapture -%}
 {%- capture zs_sB036 -%}{%- case request.locale.iso_code -%}{%- when 'de' -%}Wir liefern derzeit ausschließlich in das Vereinigte Königreich. Die Lieferzeiten sind Schätzungen und keine garantierten Ankunftsdaten.{%- when 'fr' -%}Nous livrons actuellement uniquement au Royaume-Uni. Les délais sont estimatifs et ne constituent pas une date d’arrivée garantie.{%- when 'ar' -%}نشحن حاليًا إلى المملكة المتحدة فقط. مواعيد التوصيل تقديرية وليست مواعيد وصول مضمونة.{%- else -%}We currently ship to the United Kingdom only. Delivery times are estimates, not guaranteed arrival dates.{%- endcase -%}{%- endcapture -%}
 {%- capture zs_sB037 -%}{%- case request.locale.iso_code -%}{%- when 'de' -%}Vereinigtes Königreich{%- when 'fr' -%}Royaume-Uni{%- when 'ar' -%}المملكة المتحدة{%- else -%}United Kingdom{%- endcase -%}{%- endcapture -%}
-{%- capture zs_sB038 -%}{%- case request.locale.iso_code -%}{%- when 'de' -%}5–6 Werktage nach Versand{%- when 'fr' -%}5 à 6 jours ouvrés après expédition{%- when 'ar' -%}5–6 أيام عمل بعد الإرسال{%- else -%}5–6 business days after dispatch{%- endcase -%}{%- endcapture -%}
+{%- capture zs_sB038 -%}{%- case request.locale.iso_code -%}{%- when 'de' -%}5–6 Werktage nach Versand{%- when 'fr' -%}5 à 6 jours ouvrés après expédition{%- when 'ar' -%}5–6 أيام عمل بعد الإرسال{%- else -%}Expected delivery within 6–7 days{%- endcase -%}{%- endcapture -%}
 {%- capture zs_sB046 -%}{%- case request.locale.iso_code -%}{%- when 'de' -%}Zollverfahren, lokale Abgaben oder Steuern, Transportbedingungen, Wetter und Feiertage können die Lieferung beeinflussen. Nicht an der Kasse erhobene Gebühren können vom Kunden zu tragen sein. Lesen Sie unsere{%- when 'fr' -%}Les formalités douanières, taxes locales, conditions des transporteurs, intempéries et jours fériés peuvent retarder la livraison. Les frais non perçus lors du paiement peuvent rester à la charge du client. Consultez notre{%- when 'ar' -%}قد تؤثر الجمارك والرسوم أو الضرائب المحلية وظروف شركات النقل والطقس والعطلات في التوصيل. قد يُطلب من العميل دفع الرسوم التي لم تُحصّل عند الدفع. راجع{%- else -%}Customs checks, carrier conditions, weather and holidays can affect UK delivery. Any applicable charges not collected at checkout may be payable by the customer. See our{%- endcase -%}{%- endcapture -%}
 {%- capture zs_sB047 -%}{%- case request.locale.iso_code -%}{%- when 'de' -%}Versandrichtlinie{%- when 'fr' -%}politique de livraison{%- when 'ar' -%}سياسة الشحن{%- else -%}Shipping Policy{%- endcase -%}{%- endcapture -%}
 {%- capture zs_sB048 -%}{%- case request.locale.iso_code -%}{%- when 'de' -%}für vollständige Angaben.{%- when 'fr' -%}pour tous les détails.{%- when 'ar' -%}للاطلاع على التفاصيل الكاملة.{%- else -%}for full details.{%- endcase -%}{%- endcapture -%}
@@ -364,8 +364,8 @@
       {%- liquid
         assign zs_story_country = 'United Kingdom'
         assign zs_story_free_min = 30
-        assign zs_story_transit = '5–6 BUSINESS DAYS'
-        assign zs_story_transit_display = '5–6 BUSINESS DAYS'
+        assign zs_story_transit = '6–7 DAYS'
+        assign zs_story_transit_display = '6–7 DAYS'
         case request.locale.iso_code
           when 'de'
             assign zs_story_prep = '1–2 WERKTAGE'
@@ -385,7 +385,7 @@
           else
             assign zs_story_prep = '1–2 BUSINESS DAYS'
             assign zs_story_free_label = 'Standard Delivery £4.99 · FREE on UK orders of £30.00 or more'
-            assign zs_story_transit_label = 'Estimated UK delivery after dispatch'
+            assign zs_story_transit_label = 'Expected UK delivery'
         endcase
       -%}
       <div class="zs-about__shipping-summary">
@@ -433,7 +433,7 @@
         {%- when 'de' -%}Für das Vereinigte Königreich kostet der Standardversand £4.99 und ist ab einem Bestellwert von £30.00 kostenlos. Die Vorbereitung dauert üblicherweise 1–2 Werktage; die geschätzte Lieferung erfolgt 5–6 Werktage nach Versand.
         {%- when 'fr' -%}Au Royaume-Uni, la livraison standard coûte £4.99 et est gratuite pour les commandes de £30.00 ou plus. La préparation prend généralement 1 à 2 jours ouvrés, puis la livraison est estimée à 5 à 6 jours ouvrés après expédition.
         {%- when 'ar' -%}للمملكة المتحدة، تبلغ رسوم التوصيل القياسي £4.99 ويكون مجانيًا للطلبات بقيمة £30.00 أو أكثر. تستغرق معالجة الطلب عادةً من يوم إلى يومي عمل، ويُقدّر التوصيل بـ5–6 أيام عمل بعد الإرسال.
-        {%- else -%}For the UK, Standard Delivery is £4.99 and is FREE on orders of £30.00 or more. Order preparation usually takes 1–2 business days, with estimated delivery in 5–6 business days after dispatch.
+        {%- else -%}For the UK, Standard Delivery is £4.99 and is FREE on orders of £30.00 or more. Order preparation usually takes 1–2 business days, with expected delivery within 6–7 days.
       {%- endcase -%}
     {%- endcapture -%}
 

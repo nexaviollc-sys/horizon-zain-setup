@@ -252,8 +252,8 @@
         "stat_3": {
           "type": "stat",
           "settings": {
-            "value": "5–6 business days",
-            "text": "Estimated UK delivery after dispatch."
+            "value": "6–7 days",
+            "text": "Expected UK delivery."
           }
         }
       },
@@ -274,7 +274,7 @@
         "uk_title": "UK delivery",
         "uk_text": "<p>We currently ship to the United Kingdom only. Delivery times are estimates, not guaranteed arrival dates.</p>",
         "country_name": "United Kingdom",
-        "country_time": "5–6 business days after dispatch",
+        "country_time": "within 6–7 days",
         "fine_print": "<p>Customs checks, carrier conditions, weather and holidays can affect UK delivery. Any applicable charges not collected at checkout may be payable by the customer. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> for full details.</p>",
         "padding_top": 96,
         "padding_bottom": 96
@@ -350,7 +350,7 @@
           "type": "question",
           "settings": {
             "question": "What are the UK delivery rates and estimated times?",
-            "answer": "<p>Standard Delivery is £4.99 and is free on orders of £30.00 or more. Order preparation usually takes 1–2 business days, with estimated delivery in 5–6 business days after dispatch. <a href=\"/policies/shipping-policy\">Read our Shipping Policy</a>.</p>"
+            "answer": "<p>Standard Delivery is £4.99 for orders below £30.00 and is free from £30.00. Order preparation usually takes 1–2 business days. Expected delivery is within 6–7 days. <a href=\"/policies/shipping-policy\">Read our Shipping Policy</a>.</p>"
           }
         },
         "q_5": {

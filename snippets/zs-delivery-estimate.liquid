@@ -60,7 +60,7 @@
       {% when 'de' %}Kostenloser Versand nach {{ localization.country.name | escape }} ab dem landesspezifischen Mindestwert. Endgültige Versandkosten an der Kasse.
       {% when 'fr' %}Livraison gratuite vers {{ localization.country.name | escape }} dès le seuil de votre marché. Frais définitifs à la caisse.
       {% when 'ar' %}الشحن المجاني إلى {{ localization.country.name | escape }} للطلبات التي تتجاوز الحد الأدنى المحلي. يتم تأكيد الشحن عند الدفع.
-      {% else %}Free shipping to {{ localization.country.name | escape }} when your order meets the local market minimum. Final shipping confirmed at checkout.
+      {% else %}Free shipping to the UK on orders of £30.00 or more. Standard Delivery is £4.99 for orders below £30.00. Final shipping charge is confirmed at checkout.
     {% endcase %}
   {% endcapture %}
   {% capture zs_support %}
@@ -113,7 +113,7 @@
       {% when 'de' %}Nach {{ zs_country_short | escape }} · ab Mindestbestellwert
       {% when 'fr' %}Vers {{ zs_country_short | escape }} · dès le seuil minimum
       {% when 'ar' %}إلى {{ zs_country_short | escape }} · للطلبات المؤهلة
-      {% else %}To UK · £4.99 standard delivery
+      {% else %}To UK · £4.99 below £30
     {% endcase %}
   {% endcapture %}
   {% capture zs_returns_short %}
@@ -181,7 +181,7 @@
           </svg>
         </span>
         <span class="zs-product-benefits__copy">
-          <span class="zs-product-benefits__title">{{ zs_free_shipping_short | strip }} <span class="zs-product-benefits__market-amount" data-zs-usd-amount-cents="{{ zs_shipping_threshold_usd | times: 100 }}" data-zs-currency-kind="minimum" data-zs-currency-suffix="+" data-zs-currency-fallback=" ">{% if localization.country.currency.iso_code == 'USD' %}&#36;{{ zs_shipping_threshold_usd }}+{% endif %}</span></span>
+          <span class="zs-product-benefits__title">{{ zs_free_shipping_short | strip }} <span class="zs-product-benefits__market-amount">£30+</span></span>
           <span class="zs-product-benefits__subtitle">{{ zs_shipping_sub | strip }}</span>
           <span class="zs-product-benefits__sr-only">{{ zs_shipping_country | strip }}</span>
         </span>
@@ -400,3 +400,4 @@
     }
   </style>
 {% endif %}
+
