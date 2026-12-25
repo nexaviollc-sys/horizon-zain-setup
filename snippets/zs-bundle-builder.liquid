@@ -94,14 +94,19 @@
   assign zs_main_variant = product.selected_or_first_available_variant
   assign zs_country = localization.country.iso_code | upcase
   assign zs_bundle_shipping_supported = false
-  assign zs_shipping_threshold_usd = 0
+  assign zs_shipping_threshold_amount = 0
+  assign zs_shipping_threshold_currency = 'USD'
   case zs_country
-    when 'US', 'GB', 'DE', 'FR', 'AE', 'CA'
+    when 'GB'
       assign zs_bundle_shipping_supported = true
-      assign zs_shipping_threshold_usd = 60
+      assign zs_shipping_threshold_amount = 30
+      assign zs_shipping_threshold_currency = 'GBP'
+    when 'US', 'DE', 'FR', 'AE', 'CA'
+      assign zs_bundle_shipping_supported = true
+      assign zs_shipping_threshold_amount = 60
     when 'AU'
       assign zs_bundle_shipping_supported = true
-      assign zs_shipping_threshold_usd = 100
+      assign zs_shipping_threshold_amount = 100
   endcase
   case localization.language.iso_code
     when 'de'
@@ -218,7 +223,8 @@
     data-locale="{{ request.locale.iso_code | escape }}"
     data-country="{{ zs_country }}"
     data-free-shipping="{{ zs_bundle_shipping_supported }}"
-    data-shipping-threshold-cents="{{ zs_shipping_threshold_usd | times: 100 }}"
+    data-shipping-threshold-cents="{{ zs_shipping_threshold_amount | times: 100 }}"
+    data-shipping-threshold-currency="{{ zs_shipping_threshold_currency | escape }}"
     data-country-name="{{ localization.country.name | escape }}"
     data-cart-path="{{ routes.root_url }}cart/"
   >

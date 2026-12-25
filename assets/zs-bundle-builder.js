@@ -449,14 +449,15 @@
 
     updateShipping(totalCents) {
       const supported = this.dataset.freeShipping === 'true';
-      const thresholdUSD = Number(this.dataset.shippingThresholdCents) || 0;
+      const thresholdCents = Number(this.dataset.shippingThresholdCents) || 0;
       const currency = this.currency;
       const marketRate = Number(window.Shopify?.currency?.rate);
+      const directUkGbp = this.dataset.country === 'GB' && currency === 'GBP' && this.dataset.shippingThresholdCurrency === 'GBP';
       // Shopify's own storefront rate can help estimate progress in local currencies.
       // Avoid assuming that $60 USD and €60 are equivalent if the rate isn't available.
-      const thresholdLocal = currency === 'USD' ? thresholdUSD :
+      const thresholdLocal = (currency === 'USD' || directUkGbp) ? thresholdCents :
         Number.isFinite(marketRate) && marketRate > 0 && marketRate < 5000
-          ? thresholdUSD * marketRate : null;
+          ? thresholdCents * marketRate : null;
       const normalEligible = supported && thresholdLocal != null &&
         thresholdLocal > 0 && totalCents >= thresholdLocal;
       const unlocked = normalEligible;
@@ -469,7 +470,7 @@
       const formattedThreshold = thresholdLocal != null && thresholdLocal > 0
         ? this.shippingMinimumLabel(thresholdLocal) : null;
       const thresholdDescription = formattedThreshold
-        ? (currency === 'USD' ? formattedThreshold : this.t.estimated + formattedThreshold)
+        ? ((currency === 'USD' || directUkGbp) ? formattedThreshold : this.t.estimated + formattedThreshold)
         : null;
       this.promo?.classList.toggle('is-unlocked', unlocked);
       if (check) {
