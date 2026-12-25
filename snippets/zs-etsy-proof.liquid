@@ -49,6 +49,18 @@
       <small>{{ zs_ep_small_copy | escape }}</small>
     </span>
     <span class="zs-etsy-proof__compact-end" aria-hidden="true">↗</span>
+  {%- elsif zs_ep_variant == 'story' -%}
+    <span class="zs-etsy-proof__story-main">
+      <span class="zs-etsy-proof__story-eyebrow">{{ zs_ep_eyebrow | escape }}</span>
+      <strong class="zs-etsy-proof__story-title">{{ zs_ep_title | escape }}</strong>
+      <span class="zs-etsy-proof__story-copy">{{ zs_ep_copy | escape }}</span>
+      <span class="zs-etsy-proof__story-action">{{ zs_ep_action | escape }} <span aria-hidden="true">↗</span></span>
+    </span>
+    <span class="zs-etsy-proof__story-side" aria-hidden="true">
+      <span class="zs-etsy-proof__story-etsy">Etsy</span>
+      <span class="zs-etsy-proof__story-stars">★★★★★</span>
+      <span class="zs-etsy-proof__story-note">CUSTOMER REVIEW</span>
+    </span>
   {%- else -%}
     <span class="zs-etsy-proof__header">
       <span class="zs-etsy-proof__eyebrow">{{ zs_ep_eyebrow | escape }}</span>

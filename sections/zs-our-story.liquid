@@ -533,7 +533,7 @@
     </section>
 
     <div class="zs-about__etsy-review" aria-label="ZAISEN customer feedback on Etsy">
-      {% render 'zs-etsy-proof', variant: 'standard' %}
+      {% render 'zs-etsy-proof', variant: 'story' %}
     </div>
 
     <footer class="zs-about__closing">
@@ -1342,6 +1342,23 @@
     #zs-about-{{ section.id }} .zs-about__shipping-steps { grid-template-columns: 1fr 1fr; }
     #zs-about-{{ section.id }} .zs-about__principle { border-radius: 3px; }
   }
+  #zs-about-{{ section.id }} .zs-about__etsy-review { max-width: 1120px; margin: clamp(58px, 7vw, 92px) auto clamp(68px, 8vw, 108px); padding-inline: clamp(18px, 3vw, 38px); }
+  #zs-about-{{ section.id }} .zs-about__etsy-review .zs-etsy-proof--story { display: grid; grid-template-columns: minmax(0, 1fr) 250px; align-items: stretch; min-height: 278px; padding: 0; overflow: hidden; border: 1px solid var(--stroke); border-radius: 18px; background: linear-gradient(125deg, #FFFFFF 0%, #FAF8F4 62%, #F2EEE7 100%) !important; box-shadow: 0 18px 46px rgba(40,34,29,.075); }
+  #zs-about-{{ section.id }} .zs-about__etsy-review .zs-etsy-proof--story::before { top: 28px; bottom: 28px; width: 3px; background: var(--gold); opacity: .95; }
+  #zs-about-{{ section.id }} .zs-about__etsy-review .zs-etsy-proof--story:hover { border-color: color-mix(in srgb, var(--gold) 68%, var(--stroke)); box-shadow: 0 22px 54px rgba(40,34,29,.11); transform: translateY(-3px); }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-main { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(30px, 4.2vw, 52px) clamp(30px, 4.8vw, 60px); min-width: 0; }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-eyebrow { color: var(--walnut); font: 750 10px/1.4 var(--font-body--family, Arial, sans-serif); letter-spacing: .17em; text-transform: uppercase; }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-title { display: block; margin-top: 16px; max-width: 17ch; color: var(--ink) !important; font: 500 clamp(27px, 3vw, 38px)/1.13 var(--font-heading--family, Georgia, serif); letter-spacing: -.035em; }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-copy { display: block; max-width: 48ch; margin-top: 12px; color: var(--muted) !important; font: 400 15px/1.75 var(--font-body--family, Arial, sans-serif); }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-action { display: inline-flex; align-items: center; gap: 18px; margin-top: 26px; padding: 13px 17px 13px 19px; border: 1px solid var(--walnut); border-radius: 7px; background: var(--walnut); color: #FFFFFF !important; font: 650 13px/1.25 var(--font-body--family, Arial, sans-serif); transition: background .2s ease, border-color .2s ease; }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-action > span { display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid rgba(255,255,255,.34); border-radius: 50%; font-size: 13px; }
+  #zs-about-{{ section.id }} .zs-etsy-proof--story:hover .zs-etsy-proof__story-action { background: #2B211B; border-color: #2B211B; }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; padding: 30px 22px; background: linear-gradient(155deg, #F1ECE3 0%, #E9E1D5 100%); border-inline-start: 1px solid rgba(182,154,106,.25); text-align: center; }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-etsy { color: var(--walnut); font: italic 600 47px/.95 Georgia, serif; letter-spacing: -.055em; }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-stars { color: #A7834C; font: 500 20px/1 Arial, sans-serif; letter-spacing: .16em; white-space: nowrap; }
+  #zs-about-{{ section.id }} .zs-etsy-proof__story-note { color: #746758; font: 750 9px/1.4 var(--font-body--family, Arial, sans-serif); letter-spacing: .16em; }
+  @media (max-width: 700px) { #zs-about-{{ section.id }} .zs-about__etsy-review { margin: 48px auto 64px; padding-inline: 18px; } #zs-about-{{ section.id }} .zs-about__etsy-review .zs-etsy-proof--story { grid-template-columns: 1fr; min-height: 0; border-radius: 14px; } #zs-about-{{ section.id }} .zs-etsy-proof__story-main { padding: 29px 25px 27px; } #zs-about-{{ section.id }} .zs-etsy-proof__story-title { margin-top: 13px; font-size: clamp(26px, 7vw, 32px); } #zs-about-{{ section.id }} .zs-etsy-proof__story-copy { font-size: 13px; } #zs-about-{{ section.id }} .zs-etsy-proof__story-action { margin-top: 21px; } #zs-about-{{ section.id }} .zs-etsy-proof__story-side { flex-direction: row; justify-content: space-between; gap: 12px; padding: 18px 24px; border-inline-start: 0; border-top: 1px solid rgba(182,154,106,.25); } #zs-about-{{ section.id }} .zs-etsy-proof__story-etsy { font-size: 33px; } #zs-about-{{ section.id }} .zs-etsy-proof__story-stars { font-size: 16px; } #zs-about-{{ section.id }} .zs-etsy-proof__story-note { font-size: 8px; } }
+  @media (max-width: 390px) { #zs-about-{{ section.id }} .zs-about__etsy-review { padding-inline: 14px; } #zs-about-{{ section.id }} .zs-etsy-proof__story-main { padding: 25px 21px 23px; } #zs-about-{{ section.id }} .zs-etsy-proof__story-side { padding-inline: 18px; } #zs-about-{{ section.id }} .zs-etsy-proof__story-note { letter-spacing: .1em; } }
 </style>
 
 {% schema %}
