@@ -125,8 +125,8 @@
                   assign zs_shipping_standard_label = ''
                   case localization.country.iso_code
                     when 'GB'
-                      assign zs_shipping_usd = 60
-                      assign zs_shipping_standard_label = '$6.99'
+                      assign zs_shipping_usd = 30
+                      assign zs_shipping_standard_label = '£4.99'
                     when 'US', 'DE', 'FR', 'CA'
                       assign zs_shipping_usd = 60
                       assign zs_shipping_standard_label = '$9.99'
@@ -141,14 +141,11 @@
                     Non-USD destinations use the shared client-side Shopify market
                     currency formatter. Avoid flashing a misleading USD shipping rate.
                   endcomment
-                  unless localization.country.currency.iso_code == 'USD' and cart.currency.iso_code == 'USD'
+                  unless localization.country.iso_code == 'GB' and cart.currency.iso_code == 'GBP'
                     assign zs_shipping_standard_label = ''
                   endunless
                   assign zs_free_shipping = false
                   assign zs_shipping_usd_cents = zs_shipping_usd | times: 100
-                  if zs_shipping_usd > 0 and cart.currency.iso_code == 'USD' and cart.total_price >= zs_shipping_usd_cents
-                    assign zs_free_shipping = true
-                  endif
                   comment
                     Preserve all cart/bundle discount applications. A product
                     discount does not prove a free shipping rate; checkout
@@ -167,7 +164,7 @@
                     </span>
                     <strong>{{ cart.original_total_price | money }}</strong>
                   </div>
-                  <div class="zs-cart-breakdown__row zs-cart-breakdown__row--shipping{% if zs_free_shipping %} is-free{% endif %}" data-zs-shipping-summary>
+                  <div class="zs-cart-breakdown__row zs-cart-breakdown__row--shipping{% if localization.country.iso_code == 'GB' and cart.currency.iso_code == 'GBP' and cart.total_price >= 3000 %} is-free{% endif %}" data-zs-shipping-summary>
                     <span class="zs-cart-breakdown__label">
                       {% case request.locale.iso_code %}
                         {% when 'de' %}Versand nach {{ localization.country.name | escape }}
@@ -177,7 +174,7 @@
                       {% endcase %}
                     </span>
                     <strong data-zs-shipping-status>
-                      {% if zs_free_shipping %}
+                      {% if localization.country.iso_code == 'GB' and cart.currency.iso_code == 'GBP' and cart.total_price >= 3000 %}
                         {% case request.locale.iso_code %}
                           {% when 'de' %}Vorauss. kostenlos
                           {% when 'fr' %}Gratuite (est.)
