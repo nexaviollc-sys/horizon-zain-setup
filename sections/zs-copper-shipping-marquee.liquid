@@ -14,7 +14,7 @@
       assign zs_threshold = 60
     when 'GB'
       assign zs_country_label = 'UK'
-      assign zs_threshold = 60
+      assign zs_threshold = 30
     when 'DE'
       assign zs_country_label = 'GERMANY'
       assign zs_threshold = 60
@@ -45,7 +45,7 @@
   assign zs_display_currency = localization.country.currency.iso_code
   assign zs_threshold_fallback = 'LOCAL MINIMUM AT CHECKOUT'
   if zs_country == 'GB' and zs_display_currency == 'GBP'
-    assign zs_threshold_fallback = '£47+'
+    assign zs_threshold_fallback = '£30+'
   elsif zs_display_currency == 'USD'
     assign zs_threshold_fallback = zs_threshold | prepend: '$' | append: '+'
   endif
