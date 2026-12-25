@@ -1,422 +1,615 @@
-{% liquid
-  assign phone_display = section.settings.phone_number | default: '+1 (303) 943-8555'
-  assign phone_link = phone_display | remove: ' ' | remove: '(' | remove: ')' | remove: '-'
-  assign whatsapp_number = phone_link | remove: '+'
-  assign email_address = section.settings.email_address | default: 'contact@zaisenstore.com'
-%}
-
-<section class="ztp" id="ztp-{{ section.id }}">
-  <div class="ztp__wrap">
-    <nav class="ztp__breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ routes.root_url }}">ZAISEN</a>
-      <span aria-hidden="true">/</span>
-      <span>{{ section.settings.page_label | escape }}</span>
-    </nav>
-
-    <header class="ztp__hero">
-      <div class="ztp__hero-copy">
-        <p class="ztp__eyebrow">{{ section.settings.hero_eyebrow | escape }}</p>
-        <h1>
-          <span>{{ section.settings.hero_line_one | escape }}</span>
-          <span>{{ section.settings.hero_line_two | escape }}</span>
+<div class="zt" data-zt-page>
+<!-- ==================== 00 GLOBAL STYLES ==================== -->
+<!-- ZAISEN / Why Trust page: GLOBAL STYLES. Paste this FIRST. -->
+<!-- ==================== 01 HERO ==================== -->
+<!-- ZAISEN / Why Trust: 01 HERO -->
+<section class="zt zt-hero" data-zt-hero>
+  <div class="zt-wrap">
+    <div class="zt-grid zt-hero__grid">
+      <div class="zt-hero__copy">
+        <p class="zt-eyebrow" data-zt-reveal>Get to know ZAISEN</p>
+        <h1 class="zt-hero__h1" data-zt-reveal style="--d:80ms">
+          <span>You're not buying a piece of wood.</span>
+          <span>You're buying a piece of art.</span>
         </h1>
-        <p class="ztp__intro">{{ section.settings.hero_intro | escape }}</p>
-        <div class="ztp__hero-actions">
-          {% if section.settings.etsy_url != blank %}
-            <a class="ztp__button" href="{{ section.settings.etsy_url }}" target="_blank" rel="noopener noreferrer">
-              {{ section.settings.etsy_button | escape }}
-              <span aria-hidden="true">↗</span>
-            </a>
-          {% endif %}
-          <a class="ztp__text-link" href="{{ section.settings.shop_url }}">
-            {{ section.settings.shop_button | escape }}
-          </a>
-          <a class="ztp__text-link" href="{{ section.settings.contact_url }}">
-            {{ section.settings.contact_button | escape }}
-          </a>
+        <p class="zt-body" data-zt-reveal style="--d:160ms">See our Etsy feedback, explore our official shop and speak with our team before you place an order.</p>
+        <div class="zt-hero__actions" data-zt-reveal style="--d:240ms">
+          <a class="zt-btn" href="https://www.etsy.com/shop/ZaisenStore" target="_blank" rel="noopener">Read Etsy feedback</a>
+          <a class="zt-link" href="/collections/all">Visit the official shop</a>
+          <a class="zt-link" href="/pages/contact">Speak with our team</a>
         </div>
       </div>
 
-      <div class="ztp__stage" aria-hidden="true">
-        {% for block in section.blocks %}
-          {% if block.type == 'craft_step' and block.settings.image != blank %}
-            <figure class="ztp__plane">
-              {{ block.settings.image | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 900px) 42vw, 88vw', loading: 'eager', alt: '' }}
-              <figcaption>{{ block.settings.number | escape }} {{ block.settings.title | escape }}</figcaption>
-            </figure>
-          {% endif %}
-        {% endfor %}
-      </div>
-    </header>
-
-    <ul class="ztp__facts" role="list">
-      {% for block in section.blocks %}
-        {% if block.type == 'fact' %}
-          <li class="ztp__fact" {{ block.shopify_attributes }}>
-            <span class="ztp__fact-value">{{ block.settings.value | escape }}</span>
-            <span class="ztp__fact-label">{{ block.settings.label | escape }}</span>
-          </li>
-        {% endif %}
-      {% endfor %}
-    </ul>
-
-    <section class="ztp__verify" aria-labelledby="ztp-verify-{{ section.id }}">
-      <header class="ztp__verify-head">
-        <p class="ztp__eyebrow">{{ section.settings.verify_eyebrow | escape }}</p>
-        <h2 id="ztp-verify-{{ section.id }}">{{ section.settings.verify_heading | escape }}</h2>
-        <p>{{ section.settings.verify_intro | escape }}</p>
-      </header>
-
-      <div class="ztp__verify-list">
-        {% for block in section.blocks %}
-          {% if block.type == 'proof_link' %}
-            <a class="ztp__verify-row" href="{{ block.settings.url }}" {% if block.settings.external %}target="_blank" rel="noopener noreferrer"{% endif %} {{ block.shopify_attributes }}>
-              <span class="ztp__verify-number">{{ block.settings.number | escape }}</span>
-              <span class="ztp__verify-copy">
-                <strong>{{ block.settings.title | escape }}</strong>
-                <span>{{ block.settings.description | escape }}</span>
-              </span>
-              <span class="ztp__verify-cta">{{ block.settings.cta | escape }}</span>
-            </a>
-          {% endif %}
-        {% endfor %}
-      </div>
-    </section>
-
-    <section class="ztp__team" id="ztp-contact-{{ section.id }}" aria-labelledby="ztp-contact-heading-{{ section.id }}">
-      <div class="ztp__team-intro">
-        <p class="ztp__eyebrow">{{ section.settings.contact_eyebrow | escape }}</p>
-        <h2 id="ztp-contact-heading-{{ section.id }}">{{ section.settings.contact_heading | escape }}</h2>
-        <p>{{ section.settings.contact_intro | escape }}</p>
-      </div>
-
-      <div class="ztp__contact-card">
-        <p class="ztp__contact-label">{{ section.settings.phone_label | escape }}</p>
-        <strong class="ztp__phone" dir="ltr">{{ phone_display | escape }}</strong>
-        <div class="ztp__contact-actions">
-          <a href="tel:{{ phone_link | escape }}">{{ section.settings.call_label | escape }}</a>
-          <a href="https://wa.me/{{ whatsapp_number | escape }}" target="_blank" rel="noopener noreferrer">{{ section.settings.whatsapp_label | escape }}</a>
-        </div>
-        <div class="ztp__email">
-          <span>{{ section.settings.email_label | escape }}</span>
-          <a href="mailto:{{ email_address | escape }}" dir="ltr">{{ email_address | escape }}</a>
+      <div class="zt-hero__stage" aria-hidden="false">
+        <div class="zt-stage" data-zt-stage>
+          <figure class="zt-plane zt-plane--1">
+            <img src="{{ section.settings.image_wood | image_url: width: 1200 }}" width="1200" height="480" alt="Natural wood grain, still life" loading="eager">
+            <figcaption>01 Pure wood</figcaption>
+          </figure>
+          <figure class="zt-plane zt-plane--2">
+            <img src="{{ section.settings.image_craftsman | image_url: width: 1200 }}" width="1200" height="480" alt="Craftsman refining a wooden horse" loading="eager">
+            <figcaption>02 Handcrafted</figcaption>
+          </figure>
+          <figure class="zt-plane zt-plane--3">
+            <img src="{{ section.settings.image_artisan | image_url: width: 1200 }}" width="1200" height="481" alt="Artisan finishing a wooden bowl in the workshop" loading="eager">
+            <figcaption>03 Made with care</figcaption>
+          </figure>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="ztp__about" aria-labelledby="ztp-about-heading-{{ section.id }}">
-      <div class="ztp__about-copy">
-        <p class="ztp__eyebrow">{{ section.settings.about_eyebrow | escape }}</p>
-        <h2 id="ztp-about-heading-{{ section.id }}">{{ section.settings.about_heading | escape }}</h2>
-        <p>{{ section.settings.about_text | escape }}</p>
-      </div>
-      <nav class="ztp__about-links" aria-label="{{ section.settings.about_links_label | escape }}">
-        <a href="{{ section.settings.story_url }}">{{ section.settings.story_label | escape }} <span aria-hidden="true">↗</span></a>
-        <a href="{{ section.settings.shipping_url }}">{{ section.settings.shipping_label | escape }} <span aria-hidden="true">↗</span></a>
-        <a href="{{ section.settings.returns_url }}">{{ section.settings.returns_label | escape }} <span aria-hidden="true">↗</span></a>
-      </nav>
-    </section>
-
-    <section class="ztp__craft" aria-labelledby="ztp-craft-heading-{{ section.id }}">
-      <header class="ztp__craft-head">
-        <p class="ztp__eyebrow">{{ section.settings.craft_eyebrow | escape }}</p>
-        <h2 id="ztp-craft-heading-{{ section.id }}">{{ section.settings.craft_heading | escape }}</h2>
-      </header>
-
-      {% for block in section.blocks %}
-        {% if block.type == 'craft_step' %}
-          <article class="ztp__craft-row" {{ block.shopify_attributes }}>
-            <span class="ztp__craft-number">{{ block.settings.number | escape }}</span>
-            <div class="ztp__craft-copy">
-              <h3>{{ block.settings.title | escape }}</h3>
-              <p class="ztp__craft-lede">{{ block.settings.lede | escape }}</p>
-              <p class="ztp__craft-detail">{{ block.settings.detail | escape }}</p>
-            </div>
-            {% if block.settings.image != blank %}
-              <figure class="ztp__craft-image">
-                {{ block.settings.image | image_url: width: 1400 | image_tag: widths: '600, 900, 1200, 1400', sizes: '(min-width: 900px) 62vw, 100vw', loading: 'lazy', alt: block.settings.image.alt | default: block.settings.title }}
-              </figure>
-            {% endif %}
-          </article>
-        {% endif %}
-      {% endfor %}
-    </section>
-
-    <section class="ztp__workshop" aria-labelledby="ztp-workshop-heading-{{ section.id }}">
-      <div class="ztp__workshop-copy">
-        <p class="ztp__eyebrow">{{ section.settings.workshop_eyebrow | escape }}</p>
-        <h2 id="ztp-workshop-heading-{{ section.id }}">{{ section.settings.workshop_heading | escape }}</h2>
-        <p>{{ section.settings.workshop_text | escape }}</p>
-      </div>
-      <div class="ztp__workshop-location">
-        <span>{{ section.settings.workshop_label | escape }}</span>
-        <strong>{{ section.settings.workshop_location | escape }}</strong>
-      </div>
-    </section>
-
-    <p class="ztp__closing">{{ section.settings.closing_note | escape }}</p>
+    <ul class="zt-grid zt-ledger" data-zt-reveal>
+<li class="zt-ledger__item"><p class="zt-ledger__value">1&ndash;2 days</p><p class="zt-ledger__label">Order preparation before dispatch</p></li>
+<li class="zt-ledger__item"><p class="zt-ledger__value">6&ndash;7 days</p><p class="zt-ledger__label">Estimated delivery to the UK</p></li>
+<li class="zt-ledger__item"><p class="zt-ledger__value">&pound;4.99</p><p class="zt-ledger__label">Standard UK delivery</p></li>
+<li class="zt-ledger__item"><p class="zt-ledger__value">FREE</p><p class="zt-ledger__label">Standard delivery on orders of &pound;30 or more</p></li>
+</ul>
   </div>
 </section>
 
+<!-- ==================== 02 CHECK US BEFORE YOU BUY ==================== -->
+<!-- ZAISEN / Why Trust: 02 VERIFY (three ways to check us) -->
+<section class="zt zt-verify">
+  <div class="zt-wrap">
+    <div class="zt-grid">
+      <header class="zt-verify__head" data-zt-reveal>
+        <p class="zt-eyebrow">Before you order</p>
+        <h2 class="zt-h2">Check us before you buy.</h2>
+        <p class="zt-body">Three places to confirm who we are and how we work. Use all of them.</p>
+      </header>
+
+      <div class="zt-verify__list">
+        <a class="zt-row" href="https://www.etsy.com/shop/ZaisenStore" target="_blank" rel="noopener" data-zt-reveal>
+          <span class="zt-row__no">01</span>
+          <span>
+            <span class="zt-row__title" style="display:block">Etsy feedback</span>
+            <span class="zt-row__text" style="display:block">Read what buyers have written about their orders on our Etsy shop.</span>
+          </span>
+          <span class="zt-row__cta">View feedback</span>
+        </a>
+        <a class="zt-row" href="/collections/all" data-zt-reveal style="--d:90ms">
+          <span class="zt-row__no">02</span>
+          <span>
+            <span class="zt-row__title" style="display:block">Official shop</span>
+            <span class="zt-row__text" style="display:block">Browse every collection, product detail and policy at zaisenstore.com.</span>
+          </span>
+          <span class="zt-row__cta">Visit the shop</span>
+        </a>
+        <a class="zt-row" href="/pages/contact" data-zt-reveal style="--d:180ms">
+          <span class="zt-row__no">03</span>
+          <span>
+            <span class="zt-row__title" style="display:block">Our team</span>
+            <span class="zt-row__text" style="display:block">Ask about materials, dimensions, shipping or an order before you commit.</span>
+          </span>
+          <span class="zt-row__cta">Contact us</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 03 A REAL TEAM ==================== -->
+<!-- ZAISEN / Why Trust: 03 TEAM (a real team, here to help) -->
+<section class="zt zt-team">
+  <div class="zt-wrap">
+    <div class="zt-grid">
+      <p class="zt-eyebrow zt-team__eyebrow" data-zt-reveal>A real team, here to help</p>
+
+      <div class="zt-team__main" data-zt-reveal style="--d:80ms">
+        <h2 class="zt-team__statement">Questions about materials, dimensions, additional product details, shipping or an order? Contact us directly.</h2>
+        <div class="zt-team__actions">
+          <a class="zt-btn zt-btn--light" href="/pages/contact">Contact the team</a>
+          <a class="zt-link" href="/policies/shipping-policy">Read the shipping policy</a>
+          <a class="zt-link" href="https://wa.me/13039438555" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+        </div>
+      </div>
+
+      <aside class="zt-team__side" data-zt-reveal style="--d:200ms">
+<p class="zt-eyebrow zt-team__side-title">What to expect</p>
+<div class="zt-team__item"><span class="zt-team__item-k">Order preparation</span><span class="zt-team__item-v">1&ndash;2 business days</span></div>
+<div class="zt-team__item"><span class="zt-team__item-k">UK delivery</span><span class="zt-team__item-v">Air cargo, then DPD</span></div>
+<div class="zt-team__item"><span class="zt-team__item-k">Call or WhatsApp</span><span class="zt-team__item-v"><a href="tel:+13039438555">+1 (303) 943-8555</a></span></div>
+<div class="zt-team__item"><span class="zt-team__item-k">Email our team</span><span class="zt-team__item-v zt-team__email"><a href="mailto:contact@zaisenstore.com">contact@zaisenstore.com</a></span></div>
+</aside>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 04 MORE ABOUT ZAISEN ==================== -->
+<!-- ZAISEN / Why Trust: 04 ABOUT (more about ZAISEN) -->
+<section class="zt zt-about">
+  <div class="zt-wrap">
+    <div class="zt-grid">
+      <div class="zt-about__copy" data-zt-reveal>
+        <p class="zt-eyebrow">More about ZAISEN</p>
+        <h2 class="zt-h2">Handcrafted wood, honest service.</h2>
+        <p class="zt-body">ZAISEN makes handcrafted wooden home d&eacute;cor and gifts in our workshop in Saddar, Rawalpindi, Pakistan. Every piece has its own natural wood grain. We provide clear product information and support before and after your order.</p>
+      </div>
+
+      <nav class="zt-about__links" aria-label="More about ZAISEN" data-zt-reveal style="--d:140ms">
+        <p class="zt-eyebrow zt-about__links-title">Continue reading</p>
+        <div class="zt-about__list">
+          <a class="zt-about__link" href="/pages/our-story"><span>Read our story</span></a>
+          <a class="zt-about__link" href="/policies/shipping-policy"><span>Shipping details</span></a>
+          <a class="zt-about__link" href="/policies/refund-policy"><span>Returns &amp; refunds</span></a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 05 MATERIAL, HAND AND CARE ==================== -->
+<!-- ZAISEN / Why Trust: 05 CRAFT (material, hand and care) -->
+<section class="zt zt-craft">
+  <div class="zt-wrap">
+    <header class="zt-grid zt-craft__head" data-zt-reveal>
+      <p class="zt-eyebrow">The ZAISEN difference</p>
+      <h2 class="zt-h2">Material, hand and care.</h2>
+    </header>
+
+    <article class="zt-grid zt-craft__row" data-zt-reveal>
+      <p class="zt-craft__no">01</p>
+      <div class="zt-craft__text">
+        <h3 class="zt-craft__title">Pure wood</h3>
+        <p class="zt-craft__lede">Made from natural wood.</p>
+        <p class="zt-craft__detail">Natural wood is the primary material in our collections. Each piece may have its own grain, colour and texture.</p>
+      </div>
+      <figure class="zt-craft__fig">
+        <div class="zt-tilt zt-craft__frame" data-zt-tilt="5">
+          <img src="{{ section.settings.image_wood | image_url: width: 1200 }}" width="1200" height="600" alt="Natural wood grain, still life" loading="lazy">
+        </div>
+      </figure>
+    </article>
+
+    <article class="zt-grid zt-craft__row" data-zt-reveal>
+      <p class="zt-craft__no">02</p>
+      <div class="zt-craft__text">
+        <h3 class="zt-craft__title">Handcrafted</h3>
+        <p class="zt-craft__lede">Carefully made by skilled hands.</p>
+        <p class="zt-craft__detail">Careful shaping, finishing and attention to detail give each piece its own character.</p>
+      </div>
+      <figure class="zt-craft__fig">
+        <div class="zt-tilt zt-craft__frame" data-zt-tilt="5">
+          <img src="{{ section.settings.image_craftsman | image_url: width: 1200 }}" width="1200" height="600" alt="Craftsman refining a wooden horse" loading="lazy">
+        </div>
+      </figure>
+    </article>
+
+    <article class="zt-grid zt-craft__row" data-zt-reveal style="border-bottom:1px solid var(--zt-line)">
+      <p class="zt-craft__no">03</p>
+      <div class="zt-craft__text">
+        <h3 class="zt-craft__title">Made with care</h3>
+        <p class="zt-craft__lede">Attention to the little details.</p>
+        <p class="zt-craft__detail">Clear product information and support before and after your order.</p>
+      </div>
+      <figure class="zt-craft__fig">
+        <div class="zt-tilt zt-craft__frame" data-zt-tilt="5">
+          <img src="{{ section.settings.image_artisan | image_url: width: 1200 }}" width="1200" height="600" alt="Artisan finishing a wooden bowl in a sunlit workshop" loading="lazy">
+        </div>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== 06 OUR LOCATIONS ==================== -->
+<!-- ZAISEN / Why Trust: 06 LOCATIONS -->
+<section class="zt zt-loc">
+  <div class="zt-wrap">
+    <div class="zt-grid">
+      <header class="zt-loc__head" data-zt-reveal>
+        <p class="zt-eyebrow">Where we are</p>
+        <h2 class="zt-h2">Our locations</h2>
+      </header>
+
+      <div class="zt-loc__item zt-loc__item--a" data-zt-reveal style="--d:80ms">
+        <p class="zt-loc__no">01</p>
+        <h3 class="zt-loc__title">Production workshop</h3>
+        <p class="zt-loc__place">Saddar area, near Islamabad, Pakistan</p>
+      </div>
+
+      <div class="zt-loc__item zt-loc__item--b" data-zt-reveal style="--d:180ms"><p class="zt-loc__no">02</p><h3 class="zt-loc__title">Where we deliver</h3><p class="zt-loc__place">United Kingdom</p></div>
+
+      <p class="zt-loc__note" data-zt-reveal style="--d:260ms">Our workshop is where each order is prepared. It is not a walk-in retail shop. We currently deliver to customers in the United Kingdom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 99 INTERACTIONS ==================== -->
+<!-- ZAISEN / Why Trust page: INTERACTIONS. Paste this LAST (after all sections). -->
+
+</div>
 {% stylesheet %}
-.ztp {
-  --ztp-paper: var(--zaisen-ivory, #FFFFFF);
-  --ztp-ink: var(--zaisen-espresso, #28221D);
-  --ztp-walnut: var(--zaisen-walnut, #77523A);
-  --ztp-brass: var(--zaisen-brass, #B69A6A);
-  --ztp-linen: var(--zaisen-linen, #EBE6DE);
-  --ztp-rule: var(--zaisen-rule, #DCD6CD);
-  --ztp-muted: #514B44;
-  color: var(--ztp-ink);
-  background: var(--ztp-paper);
-  font-family: var(--font-body--family, Arial, sans-serif);
-  padding: 0 0 clamp(52px, 7vw, 96px);
-  overflow-wrap: anywhere;
+
+/* ---------- Tokens: walnut + ivory, one muted gold accent ---------- */
+.zt {
+  --zt-ink: var(--zaisen-espresso, #28221D);
+  --zt-paper: var(--zaisen-ivory, #FFFFFF);
+  --zt-white: #FFFFFF;
+  --zt-line: var(--zaisen-rule, #DCD6CD);
+  --zt-mute: #514B44;
+  --zt-accent: var(--zaisen-brass, #B69A6A);
+  --zt-serif: var(--font-heading--family, Georgia, "Times New Roman", serif);
+  --zt-sans: var(--font-body--family, Arial, "Helvetica Neue", sans-serif);
+  --zt-ease: cubic-bezier(.2, .7, .2, 1);
+
+  color: var(--zt-ink);
+  font-family: var(--zt-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-.ztp, .ztp *, .ztp *::before, .ztp *::after { box-sizing: border-box; }
-.ztp__wrap { width: min(100% - 48px, 1360px); margin-inline: auto; }
-.ztp h1, .ztp h2, .ztp h3, .ztp p, .ztp figure { margin: 0; }
-.ztp h1, .ztp h2, .ztp h3 { color: var(--ztp-ink); font-family: var(--font-heading--family, Georgia, serif); font-weight: 500; }
-.ztp p { color: var(--ztp-muted); }
-.ztp a { color: var(--ztp-walnut); }
-.ztp a:focus-visible { outline: 2px solid var(--ztp-walnut); outline-offset: 4px; }
-.ztp__breadcrumb { display: flex; align-items: center; gap: 11px; padding: 22px 2px; color: var(--ztp-muted); font-size: 12px; }
-.ztp__breadcrumb a { text-decoration: none; }
-.ztp__breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ztp__breadcrumb span:nth-child(2) { color: var(--ztp-brass); }
-.ztp__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, .95fr); align-items: center; gap: clamp(26px, 4vw, 64px); padding: clamp(40px, 6vw, 88px) clamp(28px, 5vw, 72px); background: var(--ztp-linen); border: 1px solid var(--ztp-rule); }
-.ztp__hero-copy { position: relative; z-index: 1; }
-.ztp__eyebrow { color: var(--ztp-walnut) !important; font-size: 11px; font-weight: 600; letter-spacing: .14em; line-height: 1.5; text-transform: uppercase; }
-.ztp__hero h1 { max-width: 720px; margin-top: 24px; font-size: clamp(42px, 5.3vw, 78px); line-height: .99; letter-spacing: -.035em; text-wrap: balance; }
-.ztp__hero h1 span { display: block; }
-.ztp__hero h1 span:first-child { color: var(--ztp-muted); }
-.ztp__hero h1 span:last-child { color: var(--ztp-ink); }
-.ztp__intro { max-width: 53ch; margin-top: 22px !important; font-size: 16px; line-height: 1.75; }
-.ztp__hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 26px; margin-top: 30px; }
-.ztp__button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 48px; padding: 14px 22px; border: 1px solid var(--ztp-walnut); border-radius: 2px; background: var(--ztp-walnut); color: var(--ztp-paper) !important; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-decoration: none; transition: background-color .2s, color .2s, transform .2s; }
-.ztp__button:hover { background: transparent; color: var(--ztp-walnut) !important; transform: translateY(-1px); }
-.ztp__button:active, .ztp__verify-row:active, .ztp__about-links a:active { transform: scale(.98); }
-.ztp__text-link { font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.ztp__text-link:hover { text-decoration-thickness: 2px; }
-.ztp__stage { position: relative; min-width: 0; width: 100%; aspect-ratio: 1 / 1.08; perspective: 1500px; perspective-origin: 50% 46%; transform-style: preserve-3d; }
-.ztp__plane { position: absolute; left: 50%; top: 50%; width: 88%; aspect-ratio: 5 / 2; overflow: hidden; border: 1px solid rgba(40, 34, 29, .22); background: var(--ztp-ink); box-shadow: 0 15px 28px rgba(40, 34, 29, .12); }
-.ztp__plane img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ztp__plane figcaption { position: absolute; left: 0; bottom: 0; padding: 8px 13px; background: var(--ztp-ink); color: var(--ztp-paper); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.ztp__plane:nth-child(1) { transform: translate(-50%, -50%) translateY(-72%) translateZ(-70px) rotate(-3deg); }
-.ztp__plane:nth-child(2) { transform: translate(-50%, -50%) translateZ(15px); }
-.ztp__plane:nth-child(3) { transform: translate(-50%, -50%) translateY(72%) translateZ(85px) rotate(3deg); }
-.ztp__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(46px, 6vw, 78px) 0 0; padding: 0; border-top: 1px solid var(--ztp-rule); border-bottom: 1px solid var(--ztp-rule); list-style: none; }
-.ztp__fact { min-width: 0; padding: 25px 22px 30px; border-left: 1px solid var(--ztp-rule); }
-.ztp__fact:first-child { padding-left: 0; border-left: 0; }
-.ztp__fact-value { display: block; color: var(--ztp-ink); font-family: var(--font-heading--family, Georgia, serif); font-size: clamp(27px, 3vw, 42px); line-height: 1.05; }
-.ztp__fact-label { display: block; max-width: 24ch; margin-top: 10px; color: var(--ztp-muted); font-size: 13px; line-height: 1.55; }
-.ztp__verify { display: grid; grid-template-columns: minmax(230px, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 88px); padding: clamp(76px, 10vw, 142px) 0; }
-.ztp__verify-head { align-self: start; }
-.ztp__verify-head h2 { max-width: 390px; margin-top: 18px; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.02; letter-spacing: -.025em; }
-.ztp__verify-head > p:last-child { max-width: 38ch; margin-top: 22px; font-size: 15px; line-height: 1.75; }
-.ztp__verify-list { border-bottom: 1px solid var(--ztp-rule); }
-.ztp__verify-row { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 30px 18px; border-top: 1px solid var(--ztp-rule); color: var(--ztp-ink) !important; text-decoration: none; transition: color .25s, background-color .25s, padding .25s; }
-.ztp__verify-row:hover { padding-inline: 25px; background: var(--ztp-ink); color: var(--ztp-paper) !important; }
-.ztp__verify-number { color: var(--ztp-walnut); font-family: var(--font-heading--family, Georgia, serif); font-size: 21px; }
-.ztp__verify-row:hover .ztp__verify-number { color: var(--ztp-brass); }
-.ztp__verify-copy { display: grid; gap: 8px; }
-.ztp__verify-copy strong { color: inherit; font-family: var(--font-heading--family, Georgia, serif); font-size: clamp(25px, 2.7vw, 37px); font-weight: 500; line-height: 1.1; }
-.ztp__verify-copy span { max-width: 46ch; color: var(--ztp-muted); font-size: 14px; line-height: 1.6; }
-.ztp__verify-row:hover .ztp__verify-copy span { color: rgba(255, 255, 255, .78); }
-.ztp__verify-cta { color: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; white-space: nowrap; }
-.ztp__team { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(310px, .8fr); align-items: center; gap: clamp(30px, 5vw, 78px); padding: clamp(38px, 6vw, 78px); background: var(--ztp-ink); color: var(--ztp-paper); }
-.ztp__team .ztp__eyebrow { color: var(--ztp-brass) !important; }
-.ztp__team h2 { max-width: 750px; margin-top: 20px; color: var(--ztp-paper); font-size: clamp(34px, 4.3vw, 62px); line-height: 1.05; letter-spacing: -.025em; }
-.ztp__team-intro > p:last-child { max-width: 56ch; margin-top: 20px; color: rgba(255, 255, 255, .78); font-size: 15px; line-height: 1.75; }
-.ztp__contact-card { padding: 28px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .045); }
-.ztp__contact-label, .ztp__email span { color: var(--ztp-brass) !important; font-size: 10px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
-.ztp__phone { display: block; margin-top: 13px; color: var(--ztp-paper); font-family: var(--font-heading--family, Georgia, serif); font-size: clamp(28px, 3vw, 38px); font-weight: 500; line-height: 1.1; white-space: nowrap; }
-.ztp__contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.ztp__contact-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, .45); color: var(--ztp-paper); font-size: 12px; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s; }
-.ztp__contact-actions a:hover { background: var(--ztp-paper); color: var(--ztp-ink); }
-.ztp__email { display: grid; gap: 8px; margin-top: 23px; padding-top: 19px; border-top: 1px solid rgba(255, 255, 255, .2); }
-.ztp__email a { color: var(--ztp-paper); font-size: 14px; overflow-wrap: anywhere; text-underline-offset: 4px; }
-.ztp__about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .75fr); gap: clamp(32px, 8vw, 120px); align-items: end; padding: clamp(76px, 10vw, 138px) 0; border-bottom: 1px solid var(--ztp-rule); }
-.ztp__about h2 { max-width: 620px; margin-top: 18px; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.03; letter-spacing: -.025em; }
-.ztp__about-copy > p:last-child { max-width: 58ch; margin-top: 22px; font-size: 15px; line-height: 1.8; }
-.ztp__about-links { border-top: 1px solid var(--ztp-rule); }
-.ztp__about-links a { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 19px 3px; border-bottom: 1px solid var(--ztp-rule); color: var(--ztp-walnut); font-family: var(--font-heading--family, Georgia, serif); font-size: clamp(24px, 2.5vw, 34px); line-height: 1.15; text-decoration: none; transition: padding .2s, color .2s; }
-.ztp__about-links a:hover { padding-inline: 12px; color: var(--ztp-ink); }
-.ztp__craft { padding: clamp(76px, 10vw, 140px) 0; }
-.ztp__craft-head { display: grid; grid-template-columns: 1fr 2fr; gap: 28px; align-items: end; margin-bottom: clamp(40px, 6vw, 82px); }
-.ztp__craft-head h2 { max-width: 720px; font-size: clamp(40px, 5vw, 70px); line-height: .99; letter-spacing: -.03em; }
-.ztp__craft-row { display: grid; grid-template-columns: 40px minmax(210px, 3fr) minmax(0, 8fr); gap: 22px; align-items: start; padding: 40px 0 48px; border-top: 1px solid var(--ztp-rule); }
-.ztp__craft-number { color: var(--ztp-walnut); font-family: var(--font-heading--family, Georgia, serif); font-size: 22px; }
-.ztp__craft-copy h3 { font-size: clamp(30px, 3.3vw, 48px); line-height: 1.04; }
-.ztp__craft-lede { margin-top: 14px !important; color: var(--ztp-ink) !important; font-size: 15px; font-weight: 600; line-height: 1.6; }
-.ztp__craft-detail { max-width: 35ch; margin-top: 10px !important; font-size: 14px; line-height: 1.75; }
-.ztp__craft-image { min-width: 0; overflow: hidden; background: var(--ztp-linen); }
-.ztp__craft-image img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-.ztp__craft-image:hover img { transform: scale(1.025); }
-.ztp__workshop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .7fr); gap: clamp(28px, 6vw, 86px); align-items: center; padding: clamp(38px, 5.5vw, 72px); background: var(--ztp-linen); border-top: 1px solid var(--ztp-rule); border-bottom: 1px solid var(--ztp-rule); }
-.ztp__workshop h2 { margin-top: 18px; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.02; }
-.ztp__workshop-copy > p:last-child { max-width: 54ch; margin-top: 18px; font-size: 15px; line-height: 1.75; }
-.ztp__workshop-location { padding: 25px 28px; border-left: 2px solid var(--ztp-brass); background: var(--ztp-paper); }
-.ztp__workshop-location span { display: block; color: var(--ztp-muted); font-size: 10px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
-.ztp__workshop-location strong { display: block; margin-top: 12px; color: var(--ztp-ink); font-family: var(--font-heading--family, Georgia, serif); font-size: clamp(26px, 3vw, 36px); font-weight: 500; line-height: 1.12; }
-.ztp__closing { padding-top: 26px !important; color: var(--ztp-muted); font-size: 12px; text-align: center; }
-@media (max-width: 960px) {
-  .ztp__hero { grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); gap: 26px; padding: 42px 34px; }
-  .ztp__verify { grid-template-columns: minmax(200px, 3fr) minmax(0, 7fr); gap: 34px; }
-  .ztp__team { grid-template-columns: 1fr; }
-  .ztp__contact-card { max-width: 600px; }
-  .ztp__craft-row { grid-template-columns: 32px minmax(190px, 3fr) minmax(0, 7fr); gap: 16px; }
+.zt, .zt *, .zt *::before, .zt *::after { box-sizing: border-box; }
+.zt :where(h1, h2, h3, p, ul, ol, figure) { margin: 0; padding: 0; }
+.zt :where(ul, ol) { list-style: none; }
+.zt :where(img) { display: block; max-width: 100%; height: auto; }
+.zt :where(a) { color: inherit; }
+.zt ::selection { background: var(--zt-accent); color: var(--zt-ink); }
+.zt a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* ---------- 12-column Swiss grid ---------- */
+.zt-wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
+.zt-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+
+/* ---------- Type ---------- */
+.zt-eyebrow {
+  font-family: var(--zt-sans);
+  font-size: 12px; font-weight: 500; line-height: 1.4;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--zaisen-walnut, #77523A);
 }
-@media (max-width: 760px) {
-  .ztp__wrap { width: min(100% - 36px, 1360px); }
-  .ztp__hero { grid-template-columns: 1fr; padding: 38px 28px 32px; }
-  .ztp__hero h1 { font-size: clamp(42px, 9vw, 64px); }
-  .ztp__stage { width: min(100%, 480px); margin: 16px auto 0; aspect-ratio: 1.3 / 1; }
-  .ztp__plane { width: 84%; }
-  .ztp__plane:nth-child(1) { transform: translate(-50%, -50%) translateY(-58%) translateZ(-40px) rotate(-2deg); }
-  .ztp__plane:nth-child(2) { transform: translate(-50%, -50%) translateZ(5px); }
-  .ztp__plane:nth-child(3) { transform: translate(-50%, -50%) translateY(58%) translateZ(50px) rotate(2deg); }
-  .ztp__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ztp__fact { padding: 22px 14px 24px; border-top: 1px solid var(--ztp-rule); }
-  .ztp__fact:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .ztp__fact:nth-child(-n+2) { border-top: 0; }
-  .ztp__verify { grid-template-columns: 1fr; gap: 30px; padding: 72px 0; }
-  .ztp__verify-head h2 { max-width: 540px; }
-  .ztp__verify-row { grid-template-columns: 34px minmax(0, 1fr); gap: 15px; padding: 24px 10px; }
-  .ztp__verify-row:hover { padding-inline: 15px; }
-  .ztp__verify-cta { grid-column: 2; }
-  .ztp__about { grid-template-columns: 1fr; gap: 34px; padding: 72px 0; }
-  .ztp__craft { padding: 72px 0; }
-  .ztp__craft-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 42px; }
-  .ztp__craft-row { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 30px 0 36px; }
-  .ztp__craft-copy { grid-column: 2; }
-  .ztp__craft-image { grid-column: 2; margin-top: 10px; }
-  .ztp__workshop { grid-template-columns: 1fr; padding: 32px 26px; }
+.zt-h2 {
+  font-family: var(--zt-serif);
+  font-weight: 500;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -.012em;
 }
-@media (max-width: 480px) {
-  .ztp__wrap { width: min(100% - 30px, 1360px); }
-  .ztp__breadcrumb { padding: 17px 1px; font-size: 11px; }
-  .ztp__hero { gap: 10px; padding: 30px 20px 24px; }
-  .ztp__hero h1 { margin-top: 18px; font-size: clamp(38px, 10.5vw, 52px); }
-  .ztp__intro { margin-top: 17px !important; font-size: 14px; }
-  .ztp__hero-actions { align-items: flex-start; gap: 16px 20px; margin-top: 23px; }
-  .ztp__button { width: 100%; }
-  .ztp__stage { margin-top: 15px; aspect-ratio: 1 / 1.03; }
-  .ztp__plane { width: 90%; aspect-ratio: 5 / 2.2; }
-  .ztp__plane figcaption { padding: 6px 9px; font-size: 9px; }
-  .ztp__fact-value { font-size: 29px; }
-  .ztp__fact-label { font-size: 12px; }
-  .ztp__verify-head h2, .ztp__team h2, .ztp__about h2, .ztp__craft-head h2, .ztp__workshop h2 { font-size: clamp(34px, 9vw, 44px); }
-  .ztp__team { padding: 30px 21px; }
-  .ztp__contact-card { padding: 23px 19px; }
-  .ztp__phone { font-size: clamp(27px, 8vw, 34px); }
-  .ztp__contact-actions { flex-direction: column; }
-  .ztp__contact-actions a { width: 100%; }
-  .ztp__craft-row { grid-template-columns: 25px minmax(0, 1fr); gap: 10px; }
-  .ztp__craft-copy h3 { font-size: 31px; }
-  .ztp__workshop { padding: 29px 20px; }
-  .ztp__workshop-location { padding: 21px 19px; }
+.zt-body { font-size: 17px; line-height: 1.7; color: var(--zt-mute); max-width: 48ch; }
+
+/* ---------- Buttons and links: sharp, flat, no icons ---------- */
+.zt-btn {
+  display: inline-block;
+  padding: 17px 30px;
+  border: 1px solid var(--zt-ink);
+  border-radius: 2px;
+  background: var(--zt-ink);
+  color: var(--zt-paper) !important;
+  font-family: var(--zt-sans);
+  font-size: 12px; font-weight: 500; line-height: 1;
+  letter-spacing: .14em; text-transform: uppercase;
+  text-decoration: none !important;
+  transition: background-color .25s var(--zt-ease), color .25s var(--zt-ease);
+}
+.zt-btn:hover { background: transparent; color: var(--zt-ink) !important; }
+.zt-btn--light { background: var(--zt-paper); border-color: var(--zt-paper); color: var(--zt-ink) !important; }
+.zt-btn--light:hover { background: transparent; color: var(--zt-paper) !important; }
+.zt-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: currentColor;
+  transition: text-underline-offset .25s var(--zt-ease);
+}
+.zt-link:hover { text-underline-offset: 9px; }
+
+/* ---------- 3D reveal (only active once the script runs) ---------- */
+.zt.zt-ready [data-zt-reveal] {
+  opacity: 0;
+  transform: perspective(1400px) translate3d(0, 40px, -80px) rotateX(16deg);
+  transform-origin: 50% 0;
+  transition: opacity .9s var(--zt-ease), transform 1.1s var(--zt-ease);
+  transition-delay: var(--d, 0ms);
+}
+.zt.zt-ready [data-zt-reveal].is-in { opacity: 1; transform: none; }
+.zt-tilt { transition: transform .45s var(--zt-ease); will-change: transform; transform-style: preserve-3d; }
+
+@media (max-width: 900px) {
+  .zt-wrap { padding: 0 24px; }
+  .zt-grid { column-gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ztp__button, .ztp__verify-row, .ztp__about-links a, .ztp__craft-image img { transition: none !important; }
-  .ztp__button:hover, .ztp__verify-row:hover, .ztp__about-links a:hover, .ztp__craft-image:hover img { transform: none !important; }
+  .zt.zt-ready [data-zt-reveal] { opacity: 1; transform: none; transition: none; }
 }
-{% endstylesheet %}
 
+
+
+.zt-hero { background: var(--zt-paper); padding: clamp(56px, 8vw, 112px) 0 0; overflow: hidden; }
+.zt-hero__grid { align-items: center; }
+.zt-hero__copy { grid-column: 1 / span 6; position: relative; z-index: 2; }
+.zt-hero__h1 {
+  font-family: var(--zt-serif);
+  font-weight: 500;
+  font-size: clamp(42px, 5.3vw, 84px);
+  line-height: 1;
+  letter-spacing: -.015em;
+  margin: 28px 0 36px;
+}
+.zt-hero__h1 span { display: block; }
+.zt-hero__h1 span:first-child { color: var(--zt-mute); margin-bottom: .12em; }
+.zt-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-top: 40px; }
+
+/* 3D stage: three flat planes separated on the Z axis */
+.zt-hero__stage {
+  grid-column: 7 / span 6;
+  position: relative;
+  aspect-ratio: 1 / 1.12;
+  perspective: 1700px;
+  perspective-origin: 50% 45%;
+}
+.zt-stage {
+  --rx: 10deg; --ry: -22deg; --s: 1;
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+.zt-plane {
+  --k: 0; --z: 0;
+  position: absolute; left: 6%; width: 88%; top: 50%;
+  aspect-ratio: 5 / 2;
+  border: 1px solid var(--zt-ink);
+  background: var(--zt-ink);
+  overflow: hidden;
+  transform: translate3d(0, calc(-50% + var(--k) * 100%), calc(var(--z) * var(--s) * 1px));
+  backface-visibility: hidden;
+}
+.zt-plane img { width: 100%; height: 100%; object-fit: cover; }
+.zt-plane figcaption {
+  position: absolute; left: 0; bottom: 0;
+  background: var(--zt-ink); color: var(--zt-paper);
+  padding: 9px 16px;
+  font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+}
+.zt-plane--1 { --k: -1.04; --z: -90; }
+.zt-plane--2 { --k: 0;     --z: 0; }
+.zt-plane--3 { --k: 1.04;  --z: 90; }
+
+/* Facts ledger: hairline columns on the same 12-col grid */
+.zt-ledger { margin-top: clamp(56px, 7vw, 96px); border-top: 1px solid var(--zt-line); }
+.zt-ledger__item { grid-column: span 3; padding: 28px 0 44px 24px; border-left: 1px solid var(--zt-line); }
+.zt-ledger__item:first-child { padding-left: 0; border-left: 0; }
+.zt-ledger__value { font-family: var(--zt-serif); font-size: clamp(30px, 3vw, 44px); font-weight: 500; line-height: 1.05; }
+.zt-ledger__label { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--zt-mute); max-width: 24ch; }
+
+@media (max-width: 900px) {
+  .zt-hero__copy, .zt-hero__stage { grid-column: 1 / -1; }
+  .zt-hero__stage { margin-top: 56px; }
+  .zt-ledger__item { grid-column: span 6; padding: 24px 0 32px 16px; }
+  .zt-ledger__item:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .zt-ledger__item:nth-child(n+3) { border-top: 1px solid var(--zt-line); }
+}
+
+
+
+.zt-verify { background: var(--zt-white); padding: clamp(72px, 10vw, 152px) 0; }
+.zt-verify__head { grid-column: 1 / span 4; align-self: start; position: sticky; top: 48px; }
+.zt-verify__head .zt-h2 { margin-top: 20px; }
+.zt-verify__head .zt-body { margin-top: 28px; }
+.zt-verify__list { grid-column: 6 / span 7; margin: 0 -20px; border-bottom: 1px solid var(--zt-line); }
+
+.zt-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: baseline;
+  padding: 40px 20px;
+  border-top: 1px solid var(--zt-line);
+  text-decoration: none;
+  color: var(--zt-ink);
+  transition: color .4s var(--zt-ease);
+}
+.zt-row::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--zt-ink);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform .5s var(--zt-ease);
+}
+.zt-row > * { position: relative; }
+.zt-row:hover { color: var(--zt-paper); }
+.zt-row:hover::before { transform: scaleY(1); }
+.zt-row__no { font-family: var(--zt-serif); font-size: 22px; font-weight: 500; opacity: .6; }
+.zt-row__title { font-family: var(--zt-serif); font-size: clamp(28px, 2.8vw, 40px); font-weight: 500; line-height: 1.1; transition: transform .5s var(--zt-ease); }
+.zt-row:hover .zt-row__title { transform: translateX(10px); }
+.zt-row__text { margin-top: 12px; max-width: 44ch; font-size: 15px; line-height: 1.65; opacity: .72; }
+.zt-row__cta { font-size: 13px; font-weight: 500; letter-spacing: .04em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .zt-verify__head { grid-column: 1 / -1; position: static; margin-bottom: 56px; }
+  .zt-verify__list { grid-column: 1 / -1; margin: 0 -16px; }
+  .zt-row { grid-template-columns: 40px minmax(0, 1fr); padding: 32px 16px; }
+  .zt-row__cta { grid-column: 2; margin-top: 18px; }
+}
+
+
+
+.zt-team { background: var(--zt-ink); color: var(--zt-paper); padding: clamp(80px, 11vw, 168px) 0; }
+.zt-team .zt-eyebrow { color: var(--zt-accent); }
+.zt-team__eyebrow { grid-column: 1 / -1; margin-bottom: clamp(32px, 4vw, 56px); }
+.zt-team__main { grid-column: 1 / span 7; }
+.zt-team__statement {
+  font-family: var(--zt-serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4.4vw, 68px);
+  line-height: 1.06;
+  letter-spacing: -.012em;
+}
+.zt-team__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-top: 48px; }
+.zt-team__side { grid-column: 9 / span 4; align-self: end; }
+.zt-team__side-title { padding-bottom: 16px; border-bottom: 1px solid var(--zt-accent); color: var(--zt-accent); }
+.zt-team__item { padding: 22px 0; border-bottom: 1px solid rgba(250, 249, 246, .2); display: grid; grid-template-columns: 1fr; gap: 6px; }
+.zt-team__item-k { font-size: 13px; color: rgba(250, 249, 246, .62); }
+.zt-team__item-v { font-family: var(--zt-serif); font-size: 30px; font-weight: 500; line-height: 1.1; }
+
+@media (max-width: 900px) {
+  .zt-team__main, .zt-team__side { grid-column: 1 / -1; }
+  .zt-team__side { margin-top: 64px; }
+}
+
+
+
+.zt-about { background: var(--zt-paper); padding: clamp(72px, 10vw, 152px) 0; }
+.zt-about__copy { grid-column: 1 / span 6; }
+.zt-about__copy .zt-h2 { margin: 20px 0 36px; }
+.zt-about__copy .zt-body { max-width: 50ch; }
+.zt-about__links { grid-column: 8 / span 5; align-self: end; }
+.zt-about__links-title { padding-bottom: 16px; }
+.zt-about__list { border-bottom: 1px solid var(--zt-ink); }
+.zt-about__link {
+  display: block;
+  padding: 24px 0;
+  border-top: 1px solid var(--zt-line);
+  font-family: var(--zt-serif);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: padding-left .45s var(--zt-ease), background-color .3s;
+}
+.zt-about__link:first-child { border-top-color: var(--zt-ink); }
+.zt-about__link span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; text-decoration-color: transparent; transition: text-decoration-color .3s; }
+.zt-about__link:hover { padding-left: 16px; }
+.zt-about__link:hover span { text-decoration-color: currentColor; }
+
+@media (max-width: 900px) {
+  .zt-about__copy, .zt-about__links { grid-column: 1 / -1; }
+  .zt-about__links { margin-top: 56px; }
+}
+
+
+
+.zt-craft { background: var(--zt-white); padding: clamp(72px, 10vw, 152px) 0; }
+.zt-craft__head { margin-bottom: clamp(48px, 6vw, 96px); }
+.zt-craft__head .zt-h2 { grid-column: 1 / span 8; margin-top: 20px; }
+.zt-craft__head .zt-eyebrow { grid-column: 1 / -1; }
+
+.zt-craft__row { padding: 48px 0 56px; border-top: 1px solid var(--zt-line); align-items: start; }
+.zt-craft__no { grid-column: 1 / span 1; font-family: var(--zt-serif); font-size: 22px; font-weight: 500; color: var(--zt-mute); }
+.zt-craft__text { grid-column: 2 / span 3; }
+.zt-craft__title { font-family: var(--zt-serif); font-size: clamp(34px, 3.4vw, 52px); font-weight: 500; line-height: 1.04; }
+.zt-craft__lede { margin-top: 16px; font-size: 16px; font-weight: 500; }
+.zt-craft__detail { margin-top: 12px; font-size: 15px; line-height: 1.7; color: var(--zt-mute); max-width: 36ch; }
+.zt-craft__fig { grid-column: 5 / span 8; perspective: 1200px; }
+.zt-craft__frame { border: 1px solid var(--zt-ink); background: var(--zt-ink); overflow: hidden; }
+.zt-craft__frame img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; transition: transform 1.2s var(--zt-ease); }
+.zt-craft__fig:hover img { transform: scale(1.04); }
+
+@media (max-width: 900px) {
+  .zt-craft__head .zt-h2 { grid-column: 1 / -1; }
+  .zt-craft__no { grid-column: 1 / -1; margin-bottom: 12px; }
+  .zt-craft__text, .zt-craft__fig { grid-column: 1 / -1; }
+  .zt-craft__fig { margin-top: 32px; }
+}
+
+
+
+.zt-loc { background: var(--zt-paper); padding: clamp(72px, 10vw, 152px) 0; border-top: 1px solid var(--zt-line); }
+.zt-loc__head { grid-column: 1 / span 4; }
+.zt-loc__head .zt-h2 { margin-top: 20px; }
+.zt-loc__item { padding-top: 24px; border-top: 1px solid var(--zt-ink); }
+.zt-loc__item--a { grid-column: 5 / span 4; }
+.zt-loc__item--b { grid-column: 9 / span 4; }
+.zt-loc__no { font-size: 12px; font-weight: 500; letter-spacing: .16em; color: var(--zt-mute); }
+.zt-loc__title { margin-top: 56px; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--zt-mute); }
+.zt-loc__place { margin-top: 10px; font-family: var(--zt-serif); font-size: clamp(30px, 3vw, 44px); font-weight: 500; line-height: 1.08; }
+.zt-loc__note { grid-column: 5 / span 8; margin-top: clamp(56px, 6vw, 88px); padding-top: 20px; border-top: 1px solid var(--zt-line); max-width: 64ch; font-size: 15px; color: var(--zt-mute); }
+
+@media (max-width: 900px) {
+  .zt-loc__head, .zt-loc__item--a, .zt-loc__item--b, .zt-loc__note { grid-column: 1 / -1; }
+  .zt-loc__head { margin-bottom: 56px; }
+  .zt-loc__item--b { margin-top: 40px; }
+  .zt-loc__title { margin-top: 32px; }
+}
+
+.zt-team__email{font-family:var(--zt-sans);font-size:15px;overflow-wrap:anywhere}.zt-team__item-v a{color:inherit;text-decoration:none}.zt-team__item-v a:hover{text-decoration:underline;text-underline-offset:4px}
+
+{% endstylesheet %}
+{% javascript %}
+(function () {
+  if (window.__ztInit) return;
+  window.__ztInit = true;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return; // content stays fully visible
+
+  var roots = document.querySelectorAll('.zt');
+  for (var r = 0; r < roots.length; r++) roots[r].classList.add('zt-ready');
+
+  /* 1. Scroll reveal: elements rotate out of depth into the plane */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('[data-zt-reveal]').forEach(function (el) { io.observe(el); });
+
+  /* 2. Pointer tilt on any [data-zt-tilt] element */
+  document.querySelectorAll('[data-zt-tilt]').forEach(function (el) {
+    var max = parseFloat(el.getAttribute('data-zt-tilt')) || 6;
+    el.addEventListener('pointermove', function (e) {
+      var b = el.getBoundingClientRect();
+      var x = (e.clientX - b.left) / b.width - 0.5;
+      var y = (e.clientY - b.top) / b.height - 0.5;
+      el.style.transform = 'perspective(1100px) rotateY(' + (x * max).toFixed(2) + 'deg) rotateX(' + (-y * max).toFixed(2) + 'deg)';
+    });
+    el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+  });
+
+  /* 3. Hero depth stage: pointer rotates, scroll pulls the layers apart */
+  var hero = document.querySelector('[data-zt-hero]');
+  var stage = hero && hero.querySelector('[data-zt-stage]');
+  if (stage) {
+    var base = { rx: 10, ry: -22 };
+    var cur = { rx: base.rx, ry: base.ry, s: 0 };
+    var tgt = { rx: base.rx, ry: base.ry, s: 1 };
+    var raf = null;
+
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function frame() {
+      cur.rx += (tgt.rx - cur.rx) * 0.08;
+      cur.ry += (tgt.ry - cur.ry) * 0.08;
+      cur.s += (tgt.s - cur.s) * 0.07;
+      stage.style.setProperty('--rx', cur.rx.toFixed(3) + 'deg');
+      stage.style.setProperty('--ry', cur.ry.toFixed(3) + 'deg');
+      stage.style.setProperty('--s', cur.s.toFixed(4));
+      var done = Math.abs(tgt.rx - cur.rx) < 0.01 && Math.abs(tgt.ry - cur.ry) < 0.01 && Math.abs(tgt.s - cur.s) < 0.001;
+      raf = done ? null : requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    function onScroll() {
+      var b = hero.getBoundingClientRect();
+      var p = clamp(-b.top / Math.max(b.height, 1), 0, 1);
+      tgt.s = 1 + p * 2.2;
+      tgt.ry = base.ry + p * 18;
+      kick();
+    }
+    hero.addEventListener('pointermove', function (e) {
+      var b = hero.getBoundingClientRect();
+      var x = (e.clientX - b.left) / b.width - 0.5;
+      var y = (e.clientY - b.top) / b.height - 0.5;
+      tgt.ry = base.ry + x * 18;
+      tgt.rx = base.rx - y * 14;
+      kick();
+    });
+    hero.addEventListener('pointerleave', function () { tgt.rx = base.rx; onScroll(); });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
+{% endjavascript %}
 {% schema %}
 {
-  "name": "ZAISEN Trust Page",
+  "name": "ZAISEN Why Trust",
   "tag": "section",
   "class": "section-zs-trust",
   "settings": [
-    { "type": "header", "content": "Page and hero" },
-    { "type": "text", "id": "page_label", "label": "Breadcrumb label", "default": "Why Trust ZAISEN?" },
-    { "type": "text", "id": "hero_eyebrow", "label": "Hero eyebrow", "default": "GET TO KNOW ZAISEN" },
-    { "type": "text", "id": "hero_line_one", "label": "Hero heading — first line", "default": "You're not buying a piece of wood." },
-    { "type": "text", "id": "hero_line_two", "label": "Hero heading — second line", "default": "You're buying a piece of art." },
-    { "type": "textarea", "id": "hero_intro", "label": "Hero introduction", "default": "See our Etsy feedback, explore our official shop and speak with our team before you place an order." },
-    { "type": "url", "id": "etsy_url", "label": "Etsy shop URL" },
-    { "type": "text", "id": "etsy_button", "label": "Etsy button label", "default": "Read Etsy feedback" },
-    { "type": "url", "id": "shop_url", "label": "Shop URL" },
-    { "type": "text", "id": "shop_button", "label": "Shop link label", "default": "Visit the official shop" },
-    { "type": "url", "id": "contact_url", "label": "Contact page URL" },
-    { "type": "text", "id": "contact_button", "label": "Contact link label", "default": "Speak with our team" },
-
-    { "type": "header", "content": "Trust checks" },
-    { "type": "text", "id": "verify_eyebrow", "label": "Trust section eyebrow", "default": "BEFORE YOU ORDER" },
-    { "type": "text", "id": "verify_heading", "label": "Trust section heading", "default": "Check us before you buy." },
-    { "type": "textarea", "id": "verify_intro", "label": "Trust section introduction", "default": "A few simple ways to get to know our work, explore the store and ask us anything before ordering." },
-
-    { "type": "header", "content": "Contact" },
-    { "type": "text", "id": "contact_eyebrow", "label": "Contact eyebrow", "default": "HERE WHEN YOU NEED US" },
-    { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Questions? Talk to us directly." },
-    { "type": "textarea", "id": "contact_intro", "label": "Contact introduction", "default": "Ask us about materials, dimensions, product details, shipping or an existing order. You can call, message us on WhatsApp or send us an email." },
-    { "type": "text", "id": "phone_number", "label": "One public phone number", "default": "+1 (303) 943-8555" },
-    { "type": "text", "id": "phone_label", "label": "Phone label", "default": "CALL OR WHATSAPP" },
-    { "type": "text", "id": "call_label", "label": "Call action label", "default": "Call ZAISEN" },
-    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp action label", "default": "Message on WhatsApp" },
-    { "type": "text", "id": "email_address", "label": "One public email address", "default": "contact@zaisenstore.com" },
-    { "type": "text", "id": "email_label", "label": "Email label", "default": "EMAIL US" },
-
-    { "type": "header", "content": "About ZAISEN" },
-    { "type": "text", "id": "about_eyebrow", "label": "About eyebrow", "default": "MORE ABOUT ZAISEN" },
-    { "type": "text", "id": "about_heading", "label": "About heading", "default": "Handcrafted wood, honest service." },
-    { "type": "textarea", "id": "about_text", "label": "About text", "default": "Our wooden home décor and gifts are made in our workshop in Saddar, Rawalpindi, Pakistan. Each piece has its own natural wood grain, and we aim to make shopping with ZAISEN clear and straightforward from the first question to delivery." },
-    { "type": "text", "id": "about_links_label", "label": "About links accessibility label", "default": "More about ZAISEN" },
-    { "type": "url", "id": "story_url", "label": "Our Story URL" },
-    { "type": "text", "id": "story_label", "label": "Our Story link label", "default": "Read our story" },
-    { "type": "url", "id": "shipping_url", "label": "Shipping policy URL" },
-    { "type": "text", "id": "shipping_label", "label": "Shipping link label", "default": "Shipping details" },
-    { "type": "url", "id": "returns_url", "label": "Returns policy URL" },
-    { "type": "text", "id": "returns_label", "label": "Returns link label", "default": "Returns & refunds" },
-
-    { "type": "header", "content": "Craftsmanship" },
-    { "type": "text", "id": "craft_eyebrow", "label": "Craft eyebrow", "default": "THE ZAISEN DIFFERENCE" },
-    { "type": "text", "id": "craft_heading", "label": "Craft heading", "default": "Material, hand and care." },
-
-    { "type": "header", "content": "Workshop" },
-    { "type": "text", "id": "workshop_eyebrow", "label": "Workshop eyebrow", "default": "WHERE OUR WORK BEGINS" },
-    { "type": "text", "id": "workshop_heading", "label": "Workshop heading", "default": "Made in our own workshop." },
-    { "type": "textarea", "id": "workshop_text", "label": "Workshop description", "default": "Our wooden pieces are shaped, refined and prepared by our team. This is where the work happens before your order begins its journey to the UK." },
-    { "type": "text", "id": "workshop_label", "label": "Workshop location label", "default": "PRODUCTION WORKSHOP" },
-    { "type": "text", "id": "workshop_location", "label": "Workshop location", "default": "Saddar, Rawalpindi, Pakistan" },
-    { "type": "text", "id": "closing_note", "label": "Closing line", "default": "From our hands to your home." }
+    { "type": "image_picker", "id": "image_wood", "label": "Hero / craft image — natural wood" },
+    { "type": "image_picker", "id": "image_craftsman", "label": "Hero / craft image — craftsman" },
+    { "type": "image_picker", "id": "image_artisan", "label": "Hero / craft image — artisan" }
   ],
-  "blocks": [
-    {
-      "type": "fact",
-      "name": "Delivery fact",
-      "settings": [
-        { "type": "text", "id": "value", "label": "Value" },
-        { "type": "text", "id": "label", "label": "Description" }
-      ]
-    },
-    {
-      "type": "proof_link",
-      "name": "Trust link",
-      "settings": [
-        { "type": "text", "id": "number", "label": "Number" },
-        { "type": "text", "id": "title", "label": "Title" },
-        { "type": "textarea", "id": "description", "label": "Description" },
-        { "type": "text", "id": "cta", "label": "Link label" },
-        { "type": "url", "id": "url", "label": "Link URL" },
-        { "type": "checkbox", "id": "external", "label": "Open in a new tab", "default": false }
-      ]
-    },
-    {
-      "type": "craft_step",
-      "name": "Craft step",
-      "settings": [
-        { "type": "text", "id": "number", "label": "Number" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "title", "label": "Title" },
-        { "type": "text", "id": "lede", "label": "Short description" },
-        { "type": "textarea", "id": "detail", "label": "Detail" }
-      ]
-    }
-  ],
-  "max_blocks": 10,
-  "presets": [
-    {
-      "name": "ZAISEN Trust
-[truncated 377 characters]
+  "presets": [{ "name": "ZAISEN Why Trust" }]
+}
+{% endschema %}
