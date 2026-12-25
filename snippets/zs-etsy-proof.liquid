@@ -35,11 +35,33 @@
       assign zs_ep_small = 'A 5-star customer review on Etsy'
       assign zs_ep_small_copy = 'Read it on our official Etsy shop'
   endcase
+  case request.locale.iso_code
+    when 'de'
+      assign zs_ep_story_label = 'AUF ETSY'
+      assign zs_ep_story_title = 'Kundenbewertungen'
+      assign zs_ep_story_copy = 'Lesen Sie Kundenfeedback in unserem Etsy-Shop.'
+      assign zs_ep_story_action = 'Bewertungen auf Etsy lesen'
+    when 'fr'
+      assign zs_ep_story_label = 'SUR ETSY'
+      assign zs_ep_story_title = 'Avis clients'
+      assign zs_ep_story_copy = 'Consultez les retours des clients sur notre boutique Etsy.'
+      assign zs_ep_story_action = 'Lire les avis sur Etsy'
+    when 'ar'
+      assign zs_ep_story_label = 'على إتسي'
+      assign zs_ep_story_title = 'آراء العملاء'
+      assign zs_ep_story_copy = 'اطّلع على آراء العملاء في متجرنا على إتسي.'
+      assign zs_ep_story_action = 'اقرأ الآراء على إتسي'
+    else
+      assign zs_ep_story_label = 'ON ETSY'
+      assign zs_ep_story_title = 'Customer reviews'
+      assign zs_ep_story_copy = 'Browse customer feedback on our Etsy shop.'
+      assign zs_ep_story_action = 'Read reviews on Etsy'
+  endcase
 -%}
 <a class="zs-etsy-proof zs-etsy-proof--{{ zs_ep_variant | escape }}"
   href="https://www.etsy.com/shop/ZAISEN"
   target="_blank" rel="noopener noreferrer"
-  aria-label="{{ zs_ep_action | escape }}"
+  aria-label="{% if zs_ep_variant == 'story' %}{{ zs_ep_story_action | escape }}{% else %}{{ zs_ep_action | escape }}{% endif %}"
   dir="{% if request.locale.iso_code == 'ar' %}rtl{% else %}ltr{% endif %}">
   {%- if zs_ep_variant == 'compact' -%}
     <span class="zs-etsy-proof__compact-icon" aria-hidden="true">Etsy</span>
@@ -50,17 +72,12 @@
     </span>
     <span class="zs-etsy-proof__compact-end" aria-hidden="true">↗</span>
   {%- elsif zs_ep_variant == 'story' -%}
-    <span class="zs-etsy-proof__story-main">
-      <span class="zs-etsy-proof__story-eyebrow">{{ zs_ep_eyebrow | escape }}</span>
-      <strong class="zs-etsy-proof__story-title">{{ zs_ep_title | escape }}</strong>
-      <span class="zs-etsy-proof__story-copy">{{ zs_ep_copy | escape }}</span>
-      <span class="zs-etsy-proof__story-action">{{ zs_ep_action | escape }} <span aria-hidden="true">↗</span></span>
+    <span class="zs-etsy-proof__story-text">
+      <span class="zs-etsy-proof__story-label">{{ zs_ep_story_label | escape }}</span>
+      <strong class="zs-etsy-proof__story-title">{{ zs_ep_story_title | escape }}</strong>
+      <span class="zs-etsy-proof__story-copy">{{ zs_ep_story_copy | escape }}</span>
     </span>
-    <span class="zs-etsy-proof__story-side" aria-hidden="true">
-      <span class="zs-etsy-proof__story-etsy">Etsy</span>
-      <span class="zs-etsy-proof__story-stars">★★★★★</span>
-      <span class="zs-etsy-proof__story-note">CUSTOMER REVIEW</span>
-    </span>
+    <span class="zs-etsy-proof__story-link">{{ zs_ep_story_action | escape }} <span aria-hidden="true">↗</span></span>
   {%- else -%}
     <span class="zs-etsy-proof__header">
       <span class="zs-etsy-proof__eyebrow">{{ zs_ep_eyebrow | escape }}</span>
