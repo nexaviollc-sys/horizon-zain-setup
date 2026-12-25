@@ -46,7 +46,7 @@
   endif
   assign zs_shipping_threshold_cents = zs_shipping_usd | times: 100
   assign zs_shipping_usd_qualified = false
-  if zs_shipping_usd > 0 and cart.currency.iso_code == 'USD' and cart.total_price >= zs_shipping_threshold_cents
+  if localization.country.iso_code == 'GB' and cart.currency.iso_code == 'GBP' and cart.total_price >= 3000
     assign zs_shipping_usd_qualified = true
   endif
   comment
