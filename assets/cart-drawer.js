@@ -192,7 +192,8 @@ class CartDrawerComponent extends Component {
     const localeTag = element.dataset.locale || 'en';
     const locale = localeTag.split('-')[0].toLowerCase();
     const country = element.dataset.countryName || 'your country';
-    const minimumDisplay = market?.convert(thresholdUsdCents, 'minimum') || (currency === 'USD' ? '$' + String(thresholdUsdCents / 100) : null);
+    const directUkGbp = currency === 'GBP' && thresholdUsdCents === 3000 && standardUsdCents === 499;
+    const minimumDisplay = directUkGbp ? '£30.00' : market?.convert(thresholdUsdCents, 'minimum') || (currency === 'USD' ? '$' + String(thresholdUsdCents / 100) : null);
     const translations = {
       en: {
         reached: 'Free shipping unlocked',
@@ -234,7 +235,7 @@ class CartDrawerComponent extends Component {
       ? (market?.convert(standardUsdCents, 'rate') ||
         (currency === 'USD' ? '$' + (standardUsdCents / 100).toFixed(2) : null))
       : null;
-    const standardStatus = standardPrice ? words.estimated + standardPrice : words.checkout;
+    const standardStatus = directUkGbp ? 'Standard Delivery £4.99' : standardPrice ? words.estimated + standardPrice : words.checkout;
     const changeNote = (copy) => {
       if (note instanceof HTMLElement && note.textContent.trim() !== copy) note.textContent = copy;
     };
@@ -244,7 +245,7 @@ class CartDrawerComponent extends Component {
       }
       shippingRow?.classList.toggle('is-free', free);
     };
-    const canConvert = (currency === 'USD' || baseCurrency === 'USD') &&
+    const canConvert = directUkGbp || (currency === 'USD' || baseCurrency === 'USD') &&
       Number.isFinite(rate) && rate > 0 &&
       Number.isFinite(thresholdUsdCents) && thresholdUsdCents > 0 &&
       Number.isFinite(subtotalCents) && subtotalCents >= 0;
@@ -258,7 +259,7 @@ class CartDrawerComponent extends Component {
       return;
     }
     // Approximate progress from Shopify's currency rate. Checkout stays authoritative.
-    const targetCents = Math.ceil(thresholdUsdCents * rate);
+    const targetCents = directUkGbp ? 3000 : Math.ceil(thresholdUsdCents * rate);
     const minimumMet = subtotalCents >= targetCents;
     const remainingCents = Math.max(0, targetCents - subtotalCents);
     const completion = Math.min(100, Math.round((subtotalCents / targetCents) * 100));
@@ -277,7 +278,7 @@ class CartDrawerComponent extends Component {
     track.setAttribute('aria-valuenow', String(completion));
     fill.style.width = String(completion) + '%';
     changeStatus(minimumMet, minimumMet ? words.estimated + words.free : standardStatus);
-    changeNote(minimumMet ? words.noteFree : standardPrice ? words.note(standardPrice) : words.checkout);
+    changeNote(minimumMet ? words.noteFree : directUkGbp ? 'Standard Delivery: £4.99' : standardPrice ? words.note(standardPrice) : words.checkout);
   };
 
   /**
