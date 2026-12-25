@@ -129,6 +129,14 @@
     <li><a href="{{ routes.collections_url }}">{{ zs_pfcollections | escape }}</a></li>
   {%- endif -%}
 {%- endcapture -%}
+{%- assign zs_pftrust_in_menu = false -%}
+{%- if s.care_menu != blank and s.care_menu.links.size > 0 -%}
+  {%- for care_link in s.care_menu.links -%}
+    {%- if care_link.url contains 'why-trust-zaisen' -%}
+      {%- assign zs_pftrust_in_menu = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
 {%- capture care_items -%}
   {%- if s.care_menu != blank and s.care_menu.links.size > 0 -%}
     {%- for link in s.care_menu.links -%}
@@ -142,7 +150,7 @@
     {%- if shop.privacy_policy != blank -%}<li><a href="{{ shop.privacy_policy.url }}">{{ zs_pfprivacy | escape }}</a></li>{%- endif -%}
     {%- if shop.terms_of_service != blank -%}<li><a href="{{ shop.terms_of_service.url }}">{{ zs_pfterms | escape }}</a></li>{%- endif -%}
   {%- endif -%}
-  {%- if pages['why-trust-zaisen'] != blank -%}
+  {%- if pages['why-trust-zaisen'] != blank and zs_pftrust_in_menu == false -%}
     <li><a href="{{ routes.root_url }}pages/why-trust-zaisen">{{ zs_pftrust | escape }}</a></li>
   {%- endif -%}
 {%- endcapture -%}
