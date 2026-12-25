@@ -3,7 +3,7 @@
   and Shopify's discounted cart total (not compare-at prices).
   Translated shipping controls: German, French, Arabic and default English.
   Canada now shares the US $60 / $9.99 base shipping tier; Australia stays at $100 / $14.99.
-  All thresholds are USD. Shopify shipping rates and discounts are finalized
+  UK threshold is GBP. Shopify shipping rates and discounts are finalized
   at checkout, which remains authoritative.
 {% endcomment %}
 {%- liquid
@@ -11,8 +11,8 @@
   assign zs_shipping_standard_cents = 0
   case localization.country.iso_code
     when 'GB'
-      assign zs_shipping_usd = 60
-      assign zs_shipping_standard_cents = 699
+      assign zs_shipping_usd = 30
+      assign zs_shipping_standard_cents = 499
     when 'US', 'DE', 'FR', 'CA'
       assign zs_shipping_usd = 60
       assign zs_shipping_standard_cents = 999
@@ -104,7 +104,7 @@
         <label class="visually-hidden" for="ZsCartCountrySelect">{{ zs_cs_destination | escape }}</label>
         <select id="ZsCartCountrySelect" name="country_code" class="zs-cart-shipping__country-select" data-current-country="{{ localization.country.iso_code | escape }}" aria-label="{{ zs_cs_country_aria | escape }}">
           {% for zs_country in localization.available_countries %}
-            {% if zs_country.iso_code == 'GB' or zs_country.iso_code == 'US' or zs_country.iso_code == 'DE' or zs_country.iso_code == 'FR' or zs_country.iso_code == 'AE' or zs_country.iso_code == 'CA' or zs_country.iso_code == 'AU' %}
+            {% if zs_country.iso_code == 'GB' %}
               <option value="{{ zs_country.iso_code }}" {% if zs_country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ zs_country.name | escape }}</option>
             {% endif %}
           {% endfor %}
