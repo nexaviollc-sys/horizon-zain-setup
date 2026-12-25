@@ -521,15 +521,6 @@
         <details><summary>{{ zs_sC006 | escape }}<span class="zs-about__faq-icon" aria-hidden="true"></span></summary><div>{{ zs_sC007 | escape }}</div></details>
         <details><summary>{{ zs_sC009 | escape }}<span class="zs-about__faq-icon" aria-hidden="true"></span></summary><div>{{ zs_sC010 | escape }}</div></details>
         <details><summary>{{ zs_sC011 | escape }}<span class="zs-about__faq-icon" aria-hidden="true"></span></summary><div>{{ zs_story_shipping_faq_answer | strip | escape }} <a href="{{ routes.root_url }}policies/shipping-policy">{{ zs_sC012 | escape }}</a>.</div></details>
-        {% if zs_story_free_min > 0 %}
-          {{ zs_story_faq_prefix | escape }} {{ zs_story_country | escape }} {{ zs_story_faq_mid | escape }} {{ zs_story_transit_display | downcase | escape }}. {{ zs_story_faq_free | escape }}
-          <span data-zs-usd-amount-cents="{{ zs_story_free_min | times: 100 }}" data-zs-currency-kind="minimum" data-zs-currency-suffix="+" data-zs-currency-fallback="{{ zs_story_minimum | escape }}">{% if localization.country.currency.iso_code == 'USD' %}&#36;{{ zs_story_free_min }}+{% else %}{{ zs_story_minimum | escape }}{% endif %}</span>
-          {{ zs_story_faq_suffix | escape }}
-        {% else %}
-          {{ zs_story_faq_no_start | escape }} {{ zs_story_country | escape }} {{ zs_story_faq_no_end | escape }}
-        {% endif %}
-        <a href="{{ routes.root_url }}policies/shipping-policy">{{ zs_sC012 | escape }}</a>.
-      </div></details>
         <details><summary>{{ zs_sC013 | escape }}<span class="zs-about__faq-icon" aria-hidden="true"></span></summary><div>{{ zs_sC014 | escape }}</div></details>
         <details><summary>{{ zs_sC015 | escape }}<span class="zs-about__faq-icon" aria-hidden="true"></span></summary><div>{{ zs_sC016 | escape }} <a href="{{ routes.root_url }}policies/refund-policy">{{ zs_sC017 | escape }}</a>{{ zs_sC018 | escape }}</div></details>
         <details><summary>{{ zs_sC019 | escape }}<span class="zs-about__faq-icon" aria-hidden="true"></span></summary><div>{{ zs_sC020 | escape }} <a href="{{ routes.root_url }}policies/refund-policy">{{ zs_sC017 | escape }}</a>{{ zs_sC021 | escape }}</div></details>
@@ -1090,6 +1081,267 @@
     #zs-about-{{ section.id }} .zs-about__closing h2{font-size:40px}
   }
 
+  /* ZAISEN design-system alignment: use the same ivory, espresso, walnut, green and brass as the rest of the storefront. */
+  #zs-about-{{ section.id }} {
+    --walnut: var(--zaisen-walnut, #77523A);
+    --ink: var(--zaisen-espresso, #28221D);
+    --muted: #6B6259;
+    --ivory: var(--zaisen-ivory, #FFFFFF);
+    --sand: var(--zaisen-linen, #EBE6DE);
+    --stroke: var(--zaisen-rule, #DCD6CD);
+    --gold: var(--zaisen-brass, #B69A6A);
+    --zs-about-soft: #F7F5F1;
+    --zs-about-green: var(--zaisen-green, #39463A);
+    background: var(--ivory);
+    color: var(--ink);
+  }
+
+  #zs-about-{{ section.id }} :is(h1,h2,h3,h4) { color: var(--ink); }
+  #zs-about-{{ section.id }} :is(h1,h2) { letter-spacing: -.035em; }
+  #zs-about-{{ section.id }} :is(h1 em,h2 em) { color: var(--walnut); }
+  #zs-about-{{ section.id }} .zs-about__eyebrow,
+  #zs-about-{{ section.id }} .zs-about__overline,
+  #zs-about-{{ section.id }} .zs-about__hero-crest { color: var(--walnut); }
+  #zs-about-{{ section.id }} a { text-decoration-color: color-mix(in srgb, var(--walnut) 35%, transparent); }
+  #zs-about-{{ section.id }} .zs-about__shell { max-width: 1380px; }
+  #zs-about-{{ section.id }} .zs-about__breadcrumb { border: 0; color: var(--muted); }
+  #zs-about-{{ section.id }} .zs-about__breadcrumb a { color: var(--walnut); }
+
+  /* Open, editorial hero — no nested card borders or dividing rule. */
+  #zs-about-{{ section.id }} .zs-about__hero {
+    background: var(--ivory) !important;
+    color: var(--ink);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding-top: clamp(30px, 4.5vw, 62px);
+  }
+  #zs-about-{{ section.id }} .zs-about__hero:before,
+  #zs-about-{{ section.id }} .zs-about__hero:after { display: none; }
+  #zs-about-{{ section.id }} .zs-about__hero-body {
+    border: 0;
+    padding-inline-start: 0;
+  }
+  #zs-about-{{ section.id }} .zs-about__hero h1 { color: var(--ink); }
+  #zs-about-{{ section.id }} .zs-about__hero h1 em { color: var(--walnut); }
+  #zs-about-{{ section.id }} .zs-about__hero-lead { color: var(--ink); }
+  #zs-about-{{ section.id }} .zs-about__hero-secondary { color: var(--muted); }
+  #zs-about-{{ section.id }} .zs-about__crest-rule { background: var(--gold); opacity: .75; }
+  #zs-about-{{ section.id }} .zs-about__hero .zs-about__button--primary,
+  #zs-about-{{ section.id }} .zs-about__closing .zs-about__button--light {
+    background: var(--walnut);
+    border-color: var(--walnut);
+    color: #FFFFFF !important;
+  }
+  #zs-about-{{ section.id }} .zs-about__hero .zs-about__button--outline,
+  #zs-about-{{ section.id }} .zs-about__closing .zs-about__button--ghost {
+    background: transparent;
+    border: 1px solid var(--stroke);
+    color: var(--ink) !important;
+  }
+  #zs-about-{{ section.id }} .zs-about__hero-strip {
+    background: var(--zs-about-soft);
+    border: 0;
+    border-radius: 0;
+    color: var(--muted);
+    margin-top: 22px;
+  }
+  #zs-about-{{ section.id }} .zs-about__hero-strip b { color: var(--walnut); }
+
+  /* Photography should sit quietly in the layout rather than inside outlined cards. */
+  #zs-about-{{ section.id }} .zs-about__product-gallery,
+  #zs-about-{{ section.id }} .zs-about__craft-gallery-images { gap: clamp(10px, 1.4vw, 18px); }
+  #zs-about-{{ section.id }} .zs-about__product-gallery-tile,
+  #zs-about-{{ section.id }} .zs-about__craft-gallery-figure,
+  #zs-about-{{ section.id }} .zs-about__closing-product {
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+    background: var(--sand);
+  }
+  #zs-about-{{ section.id }} .zs-about__product-gallery-note { color: var(--muted); }
+
+  /* Story sections: spacing and soft backgrounds replace repeated hairline borders. */
+  #zs-about-{{ section.id }} .zs-about__intro-grid,
+  #zs-about-{{ section.id }} .zs-about__chapter,
+  #zs-about-{{ section.id }} .zs-about__craft-gallery,
+  #zs-about-{{ section.id }} .zs-about__two-col,
+  #zs-about-{{ section.id }} .zs-about__shipping,
+  #zs-about-{{ section.id }} .zs-about__assurance,
+  #zs-about-{{ section.id }} .zs-about__faq {
+    margin-bottom: clamp(56px, 7vw, 92px);
+  }
+  #zs-about-{{ section.id }} .zs-about__location-card {
+    background: var(--zs-about-soft);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  #zs-about-{{ section.id }} .zs-about__location-icon { color: var(--walnut); }
+  #zs-about-{{ section.id }} .zs-about__location-divider { display: none; }
+  #zs-about-{{ section.id }} .zs-about__location-contact,
+  #zs-about-{{ section.id }} .zs-about__inline-link { color: var(--walnut); }
+
+  #zs-about-{{ section.id }} .zs-about__principle {
+    background: var(--zs-about-green) !important;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  #zs-about-{{ section.id }} .zs-about__principle-copy :is(h2,h2 em) { color: #FFFFFF; }
+  #zs-about-{{ section.id }} .zs-about__principle-copy h2 em { color: #E2C89E; }
+  #zs-about-{{ section.id }} .zs-about__principle-copy .zs-about__eyebrow { color: #E2C89E; }
+  #zs-about-{{ section.id }} .zs-about__principle-copy p:not(.zs-about__eyebrow) { color: #F1EEE8; }
+  #zs-about-{{ section.id }} .zs-about__brand-panel { background: transparent; border: 0; }
+
+  #zs-about-{{ section.id }} .zs-about__section-heading { gap: clamp(24px, 4vw, 56px); }
+  #zs-about-{{ section.id }} .zs-about__section-heading > p { color: var(--muted); }
+  #zs-about-{{ section.id }} .zs-about__process { gap: 14px; }
+  #zs-about-{{ section.id }} .zs-about__process-step {
+    background: var(--zs-about-soft);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+    padding: clamp(20px, 2.5vw, 30px);
+  }
+  #zs-about-{{ section.id }} .zs-about__step { color: var(--gold); }
+  #zs-about-{{ section.id }} .zs-about__process-step h3 { color: var(--ink); }
+  #zs-about-{{ section.id }} .zs-about__process-step p { color: var(--muted); }
+
+  #zs-about-{{ section.id }} .zs-about__craft-gallery {
+    background: var(--zs-about-soft);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  #zs-about-{{ section.id }} .zs-about__craft-gallery-copy h3 { color: var(--ink); }
+  #zs-about-{{ section.id }} .zs-about__craft-gallery-copy p:not(.zs-about__eyebrow) { color: var(--muted); }
+
+  #zs-about-{{ section.id }} .zs-about__copy-card {
+    background: var(--zs-about-soft);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  #zs-about-{{ section.id }} .zs-about__copy-card--alt { background: #FFFFFF; }
+  #zs-about-{{ section.id }} .zs-about__copy-card p:not(.zs-about__eyebrow) { color: var(--muted); }
+
+  #zs-about-{{ section.id }} .zs-about__shipping-steps {
+    border: 0;
+    padding-top: 0;
+    gap: 16px;
+  }
+  #zs-about-{{ section.id }} .zs-about__shipping-steps > div { border: 0 !important; }
+  #zs-about-{{ section.id }} .zs-about__shipping-steps b { color: var(--walnut); }
+  #zs-about-{{ section.id }} .zs-about__shipping-steps h3 { color: var(--ink); }
+  #zs-about-{{ section.id }} .zs-about__shipping-steps p { color: var(--muted); }
+  #zs-about-{{ section.id }} .zs-about__shipping-summary {
+    background: var(--zs-about-green);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  #zs-about-{{ section.id }} .zs-about__shipping-summary strong { color: #E2C89E; }
+  #zs-about-{{ section.id }} .zs-about__shipping-summary span { color: #F1EEE8; }
+  #zs-about-{{ section.id }} .zs-about__country-wrap {
+    background: var(--zs-about-soft);
+    border: 0;
+    border-radius: 3px;
+  }
+  #zs-about-{{ section.id }} .zs-about__countries > span {
+    background: #FFFFFF;
+    border: 0;
+    border-radius: 3px;
+  }
+
+  #zs-about-{{ section.id }} .zs-about__assurance {
+    background: var(--zs-about-soft);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  #zs-about-{{ section.id }} .zs-about__assurance-main h3 { color: var(--ink); }
+  #zs-about-{{ section.id }} .zs-about__assurance-main p { color: var(--muted); }
+  #zs-about-{{ section.id }} .zs-about__assurance-main .zs-about__small-note {
+    background: #FFFFFF;
+    border: 0;
+    border-radius: 3px;
+  }
+
+  /* Quiet, consistent accordions: no stacked rules or nested outlined boxes. */
+  #zs-about-{{ section.id }} .zs-about__faq-list {
+    display: grid;
+    gap: 9px;
+    border: 0;
+  }
+  #zs-about-{{ section.id }} .zs-about__faq-list details,
+  #zs-about-{{ section.id }} .zs-about__faq-list details[open] {
+    background: var(--zs-about-soft);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  #zs-about-{{ section.id }} .zs-about__faq-list summary {
+    color: var(--ink);
+    padding: 19px 22px !important;
+  }
+  #zs-about-{{ section.id }} .zs-about__faq-icon {
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+  }
+  #zs-about-{{ section.id }} .zs-about__faq-icon:before,
+  #zs-about-{{ section.id }} .zs-about__faq-icon:after { background: var(--walnut); }
+  #zs-about-{{ section.id }} .zs-about__faq-list details > div {
+    color: var(--muted);
+  }
+  #zs-about-{{ section.id }} .zs-about__faq-list a { color: var(--walnut); }
+  #zs-about-{{ section.id }} .zs-about__faq-help {
+    background: #FFFFFF;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+
+  /* A restrained green close gives the page one intentional point of contrast. */
+  #zs-about-{{ section.id }} .zs-about__closing {
+    background: var(--zs-about-green) !important;
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  #zs-about-{{ section.id }} .zs-about__closing :is(h2,h2 em) { color: #FFFFFF; }
+  #zs-about-{{ section.id }} .zs-about__closing h2 em { color: #E2C89E; }
+  #zs-about-{{ section.id }} .zs-about__closing-kicker { color: #E2C89E; }
+  #zs-about-{{ section.id }} .zs-about__closing-kicker span { background: #B69A6A; }
+  #zs-about-{{ section.id }} .zs-about__closing .zs-about__closing-lead { color: #FFFFFF; }
+  #zs-about-{{ section.id }} .zs-about__closing .zs-about__closing-note p,
+  #zs-about-{{ section.id }} .zs-about__closing-signature { color: #F1EEE8; }
+  #zs-about-{{ section.id }} .zs-about__closing-bottom {
+    border: 0;
+    color: #E2DED7;
+  }
+  #zs-about-{{ section.id }} .zs-about__closing .zs-about__button--ghost {
+    border-color: rgba(255,255,255,.35);
+    color: #FFFFFF !important;
+  }
+  #zs-about-{{ section.id }} .zs-about__closing-product { background: #FFFFFF; }
+
+  @media (max-width: 850px) {
+    #zs-about-{{ section.id }} .zs-about__process { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    #zs-about-{{ section.id }} .zs-about__section-heading { gap: 22px; }
+  }
+  @media (max-width: 700px) {
+    #zs-about-{{ section.id }} .zs-about__hero-body { border: 0; padding: 0; }
+    #zs-about-{{ section.id }} .zs-about__hero-strip { border: 0; }
+    #zs-about-{{ section.id }} .zs-about__process { grid-template-columns: 1fr; }
+    #zs-about-{{ section.id }} .zs-about__shipping-summary { grid-template-columns: 1fr; }
+    #zs-about-{{ section.id }} .zs-about__section-heading { grid-template-columns: 1fr; }
+    #zs-about-{{ section.id }} .zs-about__section-heading > p { justify-self: start; }
+    #zs-about-{{ section.id }} .zs-about__shipping-steps { grid-template-columns: 1fr 1fr; }
+    #zs-about-{{ section.id }} .zs-about__principle { border-radius: 3px; }
+  }
 </style>
 
 {% schema %}
