@@ -13,6 +13,7 @@
       assign zs_ep_action = 'Bewertung auf Etsy ansehen'
       assign zs_ep_small = 'Eine 5-Sterne-Bewertung auf Etsy'
       assign zs_ep_small_copy = 'Direkt in unserem Etsy-Shop lesen'
+      assign zs_ep_compact_action = 'Bewertung lesen'
     when 'fr'
       assign zs_ep_eyebrow = 'AVIS CLIENT SUR ETSY'
       assign zs_ep_title = 'Un avis client 5 étoiles'
@@ -20,6 +21,7 @@
       assign zs_ep_action = 'Voir l’avis sur Etsy'
       assign zs_ep_small = 'Un avis client 5 étoiles sur Etsy'
       assign zs_ep_small_copy = 'À consulter sur notre boutique Etsy'
+      assign zs_ep_compact_action = 'Lire l’avis'
     when 'ar'
       assign zs_ep_eyebrow = 'تجربة عميل على إتسي'
       assign zs_ep_title = 'تقييم عميل بخمس نجوم'
@@ -27,6 +29,7 @@
       assign zs_ep_action = 'عرض التقييم على إتسي'
       assign zs_ep_small = 'تقييم عميل بخمس نجوم على إتسي'
       assign zs_ep_small_copy = 'اقرأه مباشرةً في متجرنا على إتسي'
+      assign zs_ep_compact_action = 'اقرأ التقييم'
     else
       assign zs_ep_eyebrow = 'CUSTOMER FEEDBACK ON ETSY'
       assign zs_ep_title = 'A customer’s 5-star review'
@@ -34,6 +37,7 @@
       assign zs_ep_action = 'Read the review on Etsy'
       assign zs_ep_small = 'A 5-star customer review on Etsy'
       assign zs_ep_small_copy = 'Read it on our official Etsy shop'
+      assign zs_ep_compact_action = 'Read review'
   endcase
   case request.locale.iso_code
     when 'de'
@@ -70,7 +74,7 @@
       <strong>{{ zs_ep_small | escape }}</strong>
       <small>{{ zs_ep_small_copy | escape }}</small>
     </span>
-    <span class="zs-etsy-proof__compact-end" aria-hidden="true">↗</span>
+    <span class="zs-etsy-proof__compact-link">{{ zs_ep_compact_action | escape }}</span>
   {%- elsif zs_ep_variant == 'story' -%}
     <span class="zs-etsy-proof__story-text">
       <span class="zs-etsy-proof__story-label">{{ zs_ep_story_label | escape }}</span>
@@ -109,43 +113,108 @@ a.zs-etsy-proof:focus-visible{outline:2px solid #9e7744;outline-offset:4px}
 .zs-etsy-proof__bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:19px;padding-top:15px;border-top:1px solid #eae0d5}
 .zs-etsy-proof__action{font:650 12px/1.4 var(--font-body--family,Arial,sans-serif);color:#523824!important}
 .zs-etsy-proof__arrow{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border:1px solid #d8c7b2;border-radius:50%;font-size:15px;line-height:1;color:#795834}
+.zs-etsy-proof__compact-copy{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;gap:3px}
+@media(max-width:749px){a.zs-etsy-proof{padding:18px 18px 17px}.zs-etsy-proof__stars{margin-top:15px;font-size:15px}.zs-etsy-proof__title{font-size:21px}.zs-etsy-proof__bottom{margin-top:16px}.zs-etsy-proof__copy{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){a.zs-etsy-proof{transition:none}a.zs-etsy-proof:hover{transform:none}}
+
+/* Swiss-grid compact review card: flat, monochrome and precisely aligned. */
 a.zs-etsy-proof--compact {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: row;
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
-  gap: 12px;
-  padding: 13px 14px;
-  min-height: 73px;
-  border-radius: 12px;
-  border-color: #f0c7ad;
-  background: #fff6ee !important;
+  column-gap: 14px;
+  row-gap: 8px;
+  margin-top: 14px;
+  min-height: 84px;
+  padding: 16px 18px;
+  border: 1px solid #d8d4cc;
+  border-radius: 2px;
+  background: #f7f6f2 !important;
+  box-shadow: none;
+  transform: none;
+  text-align: start;
+  transition: border-color .18s ease;
 }
-a.zs-etsy-proof--compact::before { content: none; }
-a.zs-etsy-proof--compact:hover { border-color: #f1641e; }
-a.zs-etsy-proof--compact:focus-visible { outline-color: #b4440e; }
-.zs-etsy-proof__compact-icon {
+a.zs-etsy-proof--compact::before { display: none !important; }
+a.zs-etsy-proof--compact:hover { border-color: #383632; box-shadow: none; transform: none; }
+a.zs-etsy-proof--compact:focus-visible { outline: 2px solid #383632; outline-offset: 3px; }
+a.zs-etsy-proof--compact .zs-etsy-proof__compact-icon {
+  grid-column: span 2;
   display: grid;
   place-items: center;
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  background: #f1641e;
-  color: #2c160d;
-  font: 600 20px/1 Georgia, serif;
+  width: 100%;
+  height: 52px;
+  border: 1px solid #292825;
+  border-radius: 0;
+  background: #292825;
+  color: #fff;
+  font: 700 16px/1 var(--font-body--family, Arial, sans-serif);
+  letter-spacing: -.035em;
 }
-.zs-etsy-proof__compact-stars {
-  color: #a9400c;
-  font-size: 13px;
-  line-height: 1;
-  letter-spacing: .12em;
-  white-space: nowrap;
+a.zs-etsy-proof--compact .zs-etsy-proof__compact-copy {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+  text-align: start;
 }
-.zs-etsy-proof__compact-copy{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;gap:3px}
-.zs-etsy-proof__compact-copy strong{font:650 12.5px/1.35 var(--font-body--family,Arial,sans-serif);color:#33251c!important}
-.zs-etsy-proof__compact-copy small{font:400 11px/1.45 var(--font-body--family,Arial,sans-serif);color:#76685a!important}
-.zs-etsy-proof__compact-end{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border:1px solid #efc4a9;border-radius:50%;font-size:14px;color:#a9400c;background:#ffeadb}
-@media(max-width:749px){a.zs-etsy-proof{padding:18px 18px 17px}.zs-etsy-proof__stars{margin-top:15px;font-size:15px}.zs-etsy-proof__title{font-size:21px}.zs-etsy-proof__bottom{margin-top:16px}.zs-etsy-proof__copy{font-size:12.5px}a.zs-etsy-proof--compact{padding:12px 13px;gap:10px}.zs-etsy-proof__compact-copy strong{font-size:12px}}
-@media(prefers-reduced-motion:reduce){a.zs-etsy-proof{transition:none}a.zs-etsy-proof:hover{transform:none}}
+a.zs-etsy-proof--compact .zs-etsy-proof__compact-stars {
+  color: #292825;
+  font: 600 12px/1.1 var(--font-body--family, Arial, sans-serif);
+  letter-spacing: .1em;
+}
+a.zs-etsy-proof--compact .zs-etsy-proof__compact-copy strong {
+  color: #292825 !important;
+  font: 700 14px/1.35 var(--font-body--family, Arial, sans-serif);
+  letter-spacing: 0;
+  text-align: start;
+}
+a.zs-etsy-proof--compact .zs-etsy-proof__compact-copy small {
+  color: #615d56 !important;
+  font: 400 12px/1.45 var(--font-body--family, Arial, sans-serif);
+  text-align: start;
+}
+a.zs-etsy-proof--compact .zs-etsy-proof__compact-link {
+  grid-column: span 3;
+  justify-self: end;
+  align-self: center;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #77736b;
+  color: #292825;
+  font: 600 12px/1.4 var(--font-body--family, Arial, sans-serif);
+  text-align: end;
+}
+@media (max-width: 749px) {
+  a.zs-etsy-proof--compact {
+    grid-template-columns: 40px repeat(11, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 5px;
+    min-height: 74px;
+    padding: 14px 13px;
+  }
+  a.zs-etsy-proof--compact .zs-etsy-proof__compact-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+  a.zs-etsy-proof--compact .zs-etsy-proof__compact-copy {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    align-self: end;
+  }
+  a.zs-etsy-proof--compact .zs-etsy-proof__compact-stars { font-size: 11px; }
+  a.zs-etsy-proof--compact .zs-etsy-proof__compact-copy strong { font-size: 13px; }
+  a.zs-etsy-proof--compact .zs-etsy-proof__compact-copy small { font-size: 11.5px; }
+  a.zs-etsy-proof--compact .zs-etsy-proof__compact-link {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    justify-self: start;
+    align-self: start;
+    font-size: 11px;
+    text-align: start;
+  }
+}
 </style>
