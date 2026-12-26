@@ -183,8 +183,8 @@ class CartDrawerComponent extends Component {
     const baseCurrency = (element.dataset.shopCurrency || '').toUpperCase();
     const market = window.ZaisenShippingCurrency;
     const currency = (element.dataset.currency || market?.currency || baseCurrency).toUpperCase();
-    const thresholdUsdCents = Number(element.dataset.thresholdUsdCents);
-    const standardUsdCents = Number(element.dataset.standardShippingUsdCents);
+    const thresholdCents = Number(element.dataset.thresholdCents);
+    const standardShippingCents = Number(element.dataset.standardShippingCents);
     const subtotalCents = Number(element.dataset.cartTotalCents);
     const shopifyRate = Number(window.Shopify?.currency?.rate);
     const rate = market?.available && market.currency === currency
@@ -192,8 +192,8 @@ class CartDrawerComponent extends Component {
     const localeTag = element.dataset.locale || 'en';
     const locale = localeTag.split('-')[0].toLowerCase();
     const country = element.dataset.countryName || 'your country';
-    const directUkGbp = currency === 'GBP' && thresholdUsdCents === 3000 && standardUsdCents === 499;
-    const minimumDisplay = directUkGbp ? '£30.00' : market?.convert(thresholdUsdCents, 'minimum') || (currency === 'USD' ? '$' + String(thresholdUsdCents / 100) : null);
+    const directUkGbp = currency === 'GBP' && thresholdCents === 3000 && standardShippingCents === 499;
+    const minimumDisplay = thresholdCents > 0 ? (directUkGbp ? '£30.00' : market?.convert(thresholdCents, 'minimum') || (currency === 'USD' ? '$' + String(thresholdCents / 100) : null)) : null;
     const translations = {
       en: {
         reached: 'Free shipping unlocked',
@@ -229,11 +229,11 @@ class CartDrawerComponent extends Component {
       },
     };
     const words = translations[locale] || translations.en;
-    // Shopify configures these standard shipping prices in USD. They remain estimates
+    // The active UK Market supplies shipping prices in GBP. Checkout remains authoritative.
     // because promotions and local-currency rounding are settled at checkout.
-    const standardPrice = Number.isFinite(standardUsdCents) && standardUsdCents > 0
-      ? (market?.convert(standardUsdCents, 'rate') ||
-        (currency === 'USD' ? '$' + (standardUsdCents / 100).toFixed(2) : null))
+    const standardPrice = Number.isFinite(standardShippingCents) && standardShippingCents > 0
+      ? (market?.convert(standardShippingCents, 'rate') ||
+        (currency === 'USD' ? '$' + (standardShippingCents / 100).toFixed(2) : null))
       : null;
     const standardStatus = directUkGbp ? 'Standard Delivery £4.99' : standardPrice ? words.estimated + standardPrice : words.checkout;
     const changeNote = (copy) => {
@@ -247,7 +247,7 @@ class CartDrawerComponent extends Component {
     };
     const canConvert = directUkGbp || (currency === 'USD' || baseCurrency === 'USD') &&
       Number.isFinite(rate) && rate > 0 &&
-      Number.isFinite(thresholdUsdCents) && thresholdUsdCents > 0 &&
+      Number.isFinite(thresholdCents) && thresholdCents > 0 &&
       Number.isFinite(subtotalCents) && subtotalCents >= 0;
     if (!canConvert) {
       track.hidden = true;
@@ -259,7 +259,7 @@ class CartDrawerComponent extends Component {
       return;
     }
     // Approximate progress from Shopify's currency rate. Checkout stays authoritative.
-    const targetCents = directUkGbp ? 3000 : Math.ceil(thresholdUsdCents * rate);
+    const targetCents = directUkGbp ? 3000 : Math.ceil(thresholdCents * rate);
     const minimumMet = subtotalCents >= targetCents;
     const remainingCents = Math.max(0, targetCents - subtotalCents);
     const completion = Math.min(100, Math.round((subtotalCents / targetCents) * 100));

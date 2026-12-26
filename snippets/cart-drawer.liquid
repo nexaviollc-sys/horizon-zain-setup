@@ -121,31 +121,21 @@
               <div class="cart-drawer__summary">
                 {% liquid
                   assign zs_cart_savings = cart.original_total_price | minus: cart.total_price
-                  assign zs_shipping_usd = 0
+                  assign zs_shipping_threshold = 0
                   assign zs_shipping_standard_label = ''
-                  case localization.country.iso_code
-                    when 'GB'
-                      assign zs_shipping_usd = 30
-                      assign zs_shipping_standard_label = '£4.99'
-                    when 'US', 'DE', 'FR', 'CA'
-                      assign zs_shipping_usd = 60
-                      assign zs_shipping_standard_label = '$9.99'
-                    when 'AE'
-                      assign zs_shipping_usd = 60
-                      assign zs_shipping_standard_label = '$5.99'
-                    when 'AU'
-                      assign zs_shipping_usd = 100
-                      assign zs_shipping_standard_label = '$14.99'
-                  endcase
+                  if localization.country.iso_code == 'GB'
+                    assign zs_shipping_threshold = 30
+                    assign zs_shipping_standard_label = '£4.99'
+                  endif
                   comment
-                    Non-USD destinations use the shared client-side Shopify market
-                    currency formatter. Avoid flashing a misleading USD shipping rate.
+                    The active UK Market uses GBP. Checkout remains authoritative
+                    for the final delivery option and charge.
                   endcomment
                   unless localization.country.iso_code == 'GB' and cart.currency.iso_code == 'GBP'
                     assign zs_shipping_standard_label = ''
                   endunless
                   assign zs_free_shipping = false
-                  assign zs_shipping_usd_cents = zs_shipping_usd | times: 100
+                  assign zs_shipping_threshold_cents = zs_shipping_threshold | times: 100
                   comment
                     Preserve all cart/bundle discount applications. A product
                     discount does not prove a free shipping rate; checkout
@@ -190,10 +180,10 @@
                         {% endcase %}
                       {% else %}
                         {% case request.locale.iso_code %}
-                          {% when 'de' %}An der Kasse
-                          {% when 'fr' %}À la caisse
-                          {% when 'ar' %}عند الدفع
-                          {% else %}At checkout
+                          {% when 'de' %}Nur Lieferung ins Vereinigte Königreich
+                          {% when 'fr' %}Livraison au Royaume-Uni uniquement
+                          {% when 'ar' %}التوصيل إلى المملكة المتحدة فقط
+                          {% else %}UK delivery only
                         {% endcase %}
                       {% endif %}
                     </strong>

@@ -10,33 +10,14 @@
 {%- liquid
   assign zs_marquee_minimum = 0
   assign zs_marquee_country = ''
-  case localization.country.iso_code
-    when 'GB'
-      assign zs_marquee_minimum = 30
-      assign zs_marquee_country = 'UK'
-    when 'US'
-      assign zs_marquee_minimum = 60
-      assign zs_marquee_country = 'USA'
-    when 'DE'
-      assign zs_marquee_minimum = 60
-      assign zs_marquee_country = 'GERMANY'
-    when 'FR'
-      assign zs_marquee_minimum = 60
-      assign zs_marquee_country = 'FRANCE'
-    when 'AE'
-      assign zs_marquee_minimum = 60
-      assign zs_marquee_country = 'UAE'
-    when 'CA'
-      assign zs_marquee_minimum = 60
-      assign zs_marquee_country = 'CANADA'
-    when 'AU'
-      assign zs_marquee_minimum = 100
-      assign zs_marquee_country = 'AUSTRALIA'
-  endcase
+  if localization.country.iso_code == 'GB'
+    assign zs_marquee_minimum = 30
+    assign zs_marquee_country = 'UK'
+  endif
   if zs_marquee_minimum > 0
     assign zs_marquee_shipping_message = blank
   else
-    assign zs_marquee_shipping_message = s.message_1 | default: 'SHIPPING DETAILS AT CHECKOUT'
+    assign zs_marquee_shipping_message = s.message_1 | default: 'UK DELIVERY ONLY'
   endif
 -%}
 <section id="zsm-{{ section.id }}" class="zsm" aria-label="ZAISEN shopping benefits and support"
@@ -47,7 +28,7 @@
         <div class="zsm__group"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
           {% if zs_marquee_minimum > 0 %}
             <span class="zsm__message">FREE SHIPPING TO {{ zs_marquee_country | escape }} ON ORDERS
-              <span>{% if localization.country.iso_code == 'GB' and localization.country.currency.iso_code == 'GBP' %}£30+{% elsif localization.country.currency.iso_code == 'USD' %}&#36;{{ zs_marquee_minimum }}+{% else %}See shipping details at checkout{% endif %}</span>
+              <span>{% if localization.country.iso_code == 'GB' and localization.country.currency.iso_code == 'GBP' %}£30+{% elsif localization.country.currency.iso_code == 'USD' %}&#36;{{ zs_marquee_minimum }}+{% else %}£30+{% endif %}</span>
             </span><span class="zsm__separator" aria-hidden="true">✦</span>
           {% elsif zs_marquee_shipping_message != blank %}
             <span class="zsm__message">{{ zs_marquee_shipping_message | strip | escape }}</span><span class="zsm__separator" aria-hidden="true">✦</span>
@@ -85,7 +66,7 @@
   "class":"section-zs-delivery-marquee",
   "settings":[
     {"type":"header","content":"Shipping and service messages"},
-    {"type":"text","id":"message_1","label":"Message 1","default":"SHIPPING DETAILS AT CHECKOUT"},
+    {"type":"text","id":"message_1","label":"Message 1","default":"UK DELIVERY ONLY"},
     {"type":"text","id":"message_2","label":"Message 2","default":"24/7 SUPPORT"},
     {"type":"text","id":"message_3","label":"Message 3","default":"14-DAY REFUNDS"},
     {"type":"text","id":"message_4","label":"Message 4","default":"SECURE PAYMENT"},

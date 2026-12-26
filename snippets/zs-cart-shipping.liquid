@@ -2,27 +2,16 @@
   ZAISEN shipping qualification is based on the active shopper's country
   and Shopify's discounted cart total (not compare-at prices).
   Translated shipping controls: German, French, Arabic and default English.
-  Canada now shares the US $60 / $9.99 base shipping tier; Australia stays at $100 / $14.99.
   UK threshold is GBP. Shopify shipping rates and discounts are finalized
   at checkout, which remains authoritative.
 {% endcomment %}
 {%- liquid
-  assign zs_shipping_usd = 0
+  assign zs_shipping_threshold = 0
   assign zs_shipping_standard_cents = 0
-  case localization.country.iso_code
-    when 'GB'
-      assign zs_shipping_usd = 30
-      assign zs_shipping_standard_cents = 499
-    when 'US', 'DE', 'FR', 'CA'
-      assign zs_shipping_usd = 60
-      assign zs_shipping_standard_cents = 999
-    when 'AE'
-      assign zs_shipping_usd = 60
-      assign zs_shipping_standard_cents = 599
-    when 'AU'
-      assign zs_shipping_usd = 100
-      assign zs_shipping_standard_cents = 1499
-  endcase
+  if localization.country.iso_code == 'GB'
+    assign zs_shipping_threshold = 30
+    assign zs_shipping_standard_cents = 499
+  endif
 
   assign zs_shipping_bundle_code = false
   for zs_discount in cart.discount_applications
@@ -31,7 +20,7 @@
       break
     endif
   endfor
-  if zs_shipping_bundle_code == false and zs_shipping_usd > 0 and cart.item_count >= 2
+  if zs_shipping_bundle_code == false and zs_shipping_threshold > 0 and cart.item_count >= 2
     for zs_cart_line in cart.items
       for zs_allocation in zs_cart_line.line_level_discount_allocations
         if zs_allocation.discount_application.title contains 'ZS-BUNDLE15-2026' or zs_allocation.discount_application.title contains 'ZS-BUNDLE25-2026'
@@ -44,16 +33,16 @@
       endif
     endfor
   endif
-  assign zs_shipping_threshold_cents = zs_shipping_usd | times: 100
-  assign zs_shipping_usd_qualified = false
+  assign zs_shipping_threshold_cents = zs_shipping_threshold | times: 100
+  assign zs_shipping_threshold_qualified = false
   if localization.country.iso_code == 'GB' and cart.currency.iso_code == 'GBP' and cart.total_price >= 3000
-    assign zs_shipping_usd_qualified = true
+    assign zs_shipping_threshold_qualified = true
   endif
   comment
     Bundle product discounts remain in place; they do not independently
     prove a free-shipping rate. Final rates are decided at checkout.
   endcomment
-  assign zs_shipping_qualified = zs_shipping_usd_qualified
+  assign zs_shipping_qualified = zs_shipping_threshold_qualified
   case request.locale.iso_code
     when 'de'
       assign zs_cs_destination = 'Lieferziel'
@@ -77,12 +66,12 @@
       assign zs_cs_progress = 'Progress toward free-shipping minimum'
   endcase
 -%}
-{% if zs_shipping_usd > 0 %}
+{% if zs_shipping_threshold > 0 %}
   <div
     class="zs-cart-shipping{% if zs_shipping_qualified %} is-qualified{% endif %}"
     data-zs-shipping-progress
-    data-threshold-usd-cents="{{ zs_shipping_threshold_cents }}"
-    data-standard-shipping-usd-cents="{{ zs_shipping_standard_cents }}"
+    data-threshold-cents="{{ zs_shipping_threshold_cents }}"
+    data-standard-shipping-cents="{{ zs_shipping_standard_cents }}"
     data-cart-total-cents="{{ cart.total_price }}"
     data-currency="{{ cart.currency.iso_code | default: localization.country.currency.iso_code | escape }}"
     data-shop-currency="{{ shop.currency | escape }}"

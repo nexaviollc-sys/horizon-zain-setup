@@ -8,29 +8,10 @@
   assign zs_threshold = 0
   assign zs_country_label = ''
 
-  case zs_country
-    when 'US'
-      assign zs_country_label = 'USA'
-      assign zs_threshold = 60
-    when 'GB'
-      assign zs_country_label = 'UK'
-      assign zs_threshold = 30
-    when 'DE'
-      assign zs_country_label = 'GERMANY'
-      assign zs_threshold = 60
-    when 'FR'
-      assign zs_country_label = 'FRANCE'
-      assign zs_threshold = 60
-    when 'AE'
-      assign zs_country_label = 'UAE'
-      assign zs_threshold = 60
-    when 'CA'
-      assign zs_country_label = 'CANADA'
-      assign zs_threshold = 60
-    when 'AU'
-      assign zs_country_label = 'AUSTRALIA'
-      assign zs_threshold = 100
-  endcase
+  if zs_country == 'GB'
+    assign zs_country_label = 'UK'
+    assign zs_threshold = 30
+  endif
 
   if zs_threshold > 0
     capture zs_shipping_message
@@ -39,15 +20,13 @@
       echo ' ON ORDERS'
     endcapture
   else
-    assign zs_shipping_message = 'SHIPPING DETAILS AT CHECKOUT'
+    assign zs_shipping_message = 'UK DELIVERY ONLY'
   endif
 
   assign zs_display_currency = localization.country.currency.iso_code
-  assign zs_threshold_fallback = 'SHIPPING DETAILS AT CHECKOUT'
+  assign zs_threshold_fallback = 'UK DELIVERY ONLY'
   if zs_country == 'GB' and zs_display_currency == 'GBP'
     assign zs_threshold_fallback = '£30+'
-  elsif zs_display_currency == 'USD'
-    assign zs_threshold_fallback = zs_threshold | prepend: '$' | append: '+'
   endif
 
   assign zs_craft_message = section.settings.craft_message | default: 'HANDCRAFTED WOODEN PRODUCTS'

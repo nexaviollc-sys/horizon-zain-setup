@@ -292,7 +292,7 @@
       "type": "zs-delivery-marquee-ca",
       "name": "ZAISEN Delivery Marquee",
       "settings": {
-        "message_1": "SHIPPING DETAILS AT CHECKOUT",
+        "message_1": "UK DELIVERY ONLY",
         "message_2": "24/7 SUPPORT",
         "message_3": "14-DAY REFUNDS",
         "message_4": "SECURE PAYMENT",
@@ -556,59 +556,11 @@
             "delivery_time": "6–7 days"
           }
         },
-        "shf_country_us": {
-          "type": "country",
-          "settings": {
-            "flag": "🇺🇸",
-            "country_name": "United States",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_de": {
-          "type": "country",
-          "settings": {
-            "flag": "🇩🇪",
-            "country_name": "Germany",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_ca": {
-          "type": "country",
-          "settings": {
-            "flag": "🇨🇦",
-            "country_name": "Canada",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_au": {
-          "type": "country",
-          "settings": {
-            "flag": "🇦🇺",
-            "country_name": "Australia",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_ae": {
-          "type": "country",
-          "settings": {
-            "flag": "🇦🇪",
-            "country_name": "United Arab Emirates",
-            "delivery_time": "8–9 business days"
-          }
-        },
-        "shf_country_fr": {
-          "type": "country",
-          "settings": {
-            "flag": "🇫🇷",
-            "country_name": "France",
-            "delivery_time": "8–9 business days"
-          }
-        },
         "shf_faq_shipping": {
           "type": "faq",
           "settings": {
-            "question": "What are the shipping costs and delivery times for my country?",
-            "answer": "For UK orders, Standard Delivery is £4.99 below £30.00 and FREE from £30.00. Expected delivery is within 6–7 days. Order preparation usually takes 1–2 business days. The final delivery option and charge are shown at checkout.",
+            "question": "What are the UK shipping rates and delivery times?",
+            "answer": "For UK orders, Standard Delivery is £4.99 for orders below £30.00 and FREE from £30.00. Expected delivery is within 6–7 days. Order preparation takes 1–2 business days. VAT is collected at checkout. The final delivery option and charge are shown at checkout. Delivery estimates are not guaranteed.",
             "show_refund_link": false
           }
         },
@@ -647,12 +599,6 @@
       },
       "block_order": [
         "shf_country_uk",
-        "shf_country_us",
-        "shf_country_de",
-        "shf_country_ca",
-        "shf_country_au",
-        "shf_country_ae",
-        "shf_country_fr",
         "shf_faq_shipping",
         "shf_faq_handcrafted",
         "shf_faq_wood",
@@ -664,7 +610,7 @@
         "eyebrow": "ZAISEN CUSTOMER CARE",
         "heading_light": "Shipping & Delivery,",
         "heading_bold": "Made Simple.",
-        "intro": "Handcrafted wooden pieces, carefully packed and shipped to the places you call home.",
+        "intro": "Handcrafted wooden pieces, carefully packed and delivered across the United Kingdom.",
         "country_heading": "UK delivery estimates",
         "country_intro": "Delivery rates and estimated times for the United Kingdom",
         "free_label": "FREE",

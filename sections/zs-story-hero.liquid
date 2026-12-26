@@ -3,60 +3,66 @@
 {%- assign img = section.settings.image -%}
 
 <section
-  class="zs-s zs-hero"
+  class="zs-s zs-hero zs-hero--banner"
   id="zs-hero-{{ section.id }}"
-  style="--zs-pt: {{ section.settings.padding_top }}px; --zs-pb: {{ section.settings.padding_bottom }}px;"
+  style="--zs-hero-height: {{ section.settings.desktop_height }}px; --zs-hero-mobile-height: {{ section.settings.mobile_height }}px;"
 >
-  <div class="zs-wrap zs-wrap--first">
-
-    <div class="zs-grid">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="zs-label zs-a">{{ section.settings.eyebrow }}</p>
-      {%- endif -%}
-      <h1 class="zs-h1 zs-b">
-        {{- section.settings.heading -}}
-        {%- if section.settings.heading_muted != blank -%}
-          <span>{{ section.settings.heading_muted }}</span>
-        {%- endif -%}
-      </h1>
-    </div>
-
-    {%- if img -%}
-      <figure class="zs-media zs-hero__media zs-r-{{ section.settings.ratio }}">
-        <img
-          src="{{ img | image_url: width: 1800 }}"
-          srcset="{{ img | image_url: width: 800 }} 800w, {{ img | image_url: width: 1200 }} 1200w, {{ img | image_url: width: 1800 }} 1800w, {{ img | image_url: width: 2400 }} 2400w"
-          sizes="(min-width: 1440px) 1328px, calc(100vw - 40px)"
-          alt="{{ section.settings.image_alt | escape }}"
-          loading="eager"
-          fetchpriority="high"
-        >
-      </figure>
+  {%- if img -%}
+    <figure class="zs-media zs-hero__banner">
+      <img
+        src="{{ img | image_url: width: 2400 }}"
+        srcset="{{ img | image_url: width: 800 }} 800w, {{ img | image_url: width: 1200 }} 1200w, {{ img | image_url: width: 1800 }} 1800w, {{ img | image_url: width: 2400 }} 2400w"
+        sizes="100vw"
+        width="{{ img.width }}"
+        height="{{ img.height }}"
+        alt="{{ section.settings.image_alt | escape }}"
+        loading="eager"
+        fetchpriority="high"
+      >
+    </figure>
+    {%- if section.settings.caption != blank -%}
+      <p class="zs-cap zs-hero__caption">{{ section.settings.caption | escape }}</p>
     {%- endif -%}
+  {%- endif -%}
 
-    <div class="zs-grid zs-hero__foot" style="margin-top: 24px;">
-      <div class="zs-a">
-        {%- if section.settings.caption != blank -%}
-          <p class="zs-cap" style="margin-top: 0;">{{ section.settings.caption }}</p>
+  <div class="zs-wrap zs-wrap--first">
+    <div class="zs-grid zs-hero__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="zs-label zs-a">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <div class="zs-b zs-hero__copy">
+        <h1 class="zs-h1">
+          {{- section.settings.heading | escape -}}
+          {%- if section.settings.heading_muted != blank -%}
+            <span>{{ section.settings.heading_muted | escape }}</span>
+          {%- endif -%}
+        </h1>
+
+        {%- if section.settings.text != blank -%}
+          <div class="zs-prose zs-lead zs-hero__text">
+            {{ section.settings.text }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank and section.settings.button_url != blank -%}
+          <a class="zs-btn zs-hero__cta" href="{{ section.settings.button_url }}">
+            {{ section.settings.button_label | escape }}
+          </a>
         {%- endif -%}
       </div>
-
-      <div class="zs-prose zs-lead zs-b-n" style="margin-top: 0;">
-        {{ section.settings.text }}
-      </div>
-
-      {%- if section.blocks.size > 0 -%}
-        <ul class="zs-facts zs-c-r">
-          {%- for block in section.blocks -%}
-            <li {{ block.shopify_attributes }}>
-              <span class="zs-num">{{ forloop.index | prepend: '0' }}</span>
-              <span>{{ block.settings.text }}</span>
-            </li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
     </div>
 
+    {%- if section.blocks.size > 0 -%}
+      <ul class="zs-facts zs-hero__facts" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <span class="zs-num">{{ forloop.index | prepend: '0' }}</span>
+            <span>{{ block.settings.text | escape }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
   </div>
 </section>
 
@@ -66,32 +72,25 @@
   "tag": "section",
   "class": "zs-story-section",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The people behind ZAISEN" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Not just sold." },
-    { "type": "text", "id": "heading_muted", "label": "Heading, second line (muted)", "default": "Made by our hands." },
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "text", "id": "image_alt", "label": "Image alt text" },
-    {
-      "type": "select",
-      "id": "ratio",
-      "label": "Image ratio (desktop)",
-      "options": [
-        { "value": "21x9", "label": "21:9" },
-        { "value": "16x9", "label": "16:9" },
-        { "value": "3x2", "label": "3:2" }
-      ],
-      "default": "21x9"
-    },
-    { "type": "textarea", "id": "caption", "label": "Image caption" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "OUR STORY" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Art of Wood." },
+    { "type": "text", "id": "heading_muted", "label": "Heading, second line", "default": "The Beauty of Craftsmanship." },
+    { "type": "image_picker", "id": "image", "label": "Workshop banner image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Warmly lit woodworking workshop displaying a carved wooden clock, tea set, horse sculptures and woodworking tools." },
+    { "type": "textarea", "id": "caption", "label": "Optional image caption" },
     {
       "type": "richtext",
       "id": "text",
       "label": "Introduction",
-      "default": "<p>We are ZAISEN, a small team creating handcrafted wooden pieces in our workshop in Saddar, Rawalpindi, Pakistan.</p>"
+      "default": "<p>At ZAISEN, we believe every piece of wood has a story. Through traditional craftsmanship, natural materials, and attention to detail, we create timeless pieces that bring warmth and character into your home.</p>"
     },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Discover Our Craft" },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "range", "id": "desktop_height", "min": 320, "max": 640, "step": 20, "unit": "px", "label": "Desktop banner height", "default": 500 },
+    { "type": "range", "id": "mobile_height", "min": 220, "max": 420, "step": 10, "unit": "px", "label": "Mobile banner height", "default": 270 },
     { "type": "header", "content": "Spacing" },
-    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Top", "default": 72 },
-    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Bottom", "default": 96 }
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Content top spacing", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Content bottom spacing", "default": 72 }
   ],
   "blocks": [
     {

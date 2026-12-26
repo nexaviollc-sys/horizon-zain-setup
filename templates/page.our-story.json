@@ -37,16 +37,19 @@
         "fact_3"
       ],
       "settings": {
-        "eyebrow": "The people behind ZAISEN",
-        "heading": "Not just sold.",
-        "heading_muted": "Made by our hands.",
-        "image": "shopify://shop_images/zs-home-zaisen-wooden-wall-art-clocks-collection.webp",
-        "image_alt": "Handcrafted ZAISEN wooden wall clocks and wall art",
-        "ratio": "21x9",
-        "caption": "Featured pieces from the ZAISEN collection. Some product photography may have digitally styled backgrounds.",
-        "text": "<p>We are ZAISEN, a small team creating handcrafted wooden pieces in our workshop in Saddar, Rawalpindi, Pakistan. Everything is made to order, and each piece is prepared with care.</p><p>Our work begins with real material, time, tools and human hands. We want you to know the people and process behind your purchase.</p>",
-        "padding_top": 72,
-        "padding_bottom": 96
+        "eyebrow": "OUR STORY",
+        "heading": "The Art of Wood.",
+        "heading_muted": "The Beauty of Craftsmanship.",
+        "image": "shopify://shop_images/cda128bc0a62_image_20261225-192646.webp",
+        "image_alt": "Warmly lit woodworking workshop displaying a carved wooden clock, tea set, horse sculptures and woodworking tools.",
+        "caption": "",
+        "text": "<p>At ZAISEN, we believe every piece of wood has a story. Through traditional craftsmanship, natural materials, and attention to detail, we create timeless pieces that bring warmth and character into your home.</p>",
+        "padding_top": 56,
+        "padding_bottom": 72,
+        "button_label": "Discover Our Craft",
+        "button_url": "#zs-story-process",
+        "desktop_height": 500,
+        "mobile_height": 270
       }
     },
     "workshop": {
@@ -225,14 +228,14 @@
           "type": "step",
           "settings": {
             "title": "We arrange dispatch",
-            "text": "We dispatch your international order by air cargo."
+            "text": "We transport your order from Pakistan to the United Kingdom by air cargo, then hand it to DPD for final delivery."
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
             "title": "You follow its journey",
-            "text": "Once your parcel enters your destination country, we provide a tracking number so you can follow its delivery."
+            "text": "Once your parcel reaches the UK and is handed over to DPD, we provide the available tracking details."
           }
         },
         "stat_1": {
@@ -269,13 +272,13 @@
       "settings": {
         "label": "05 / From our hands to your home",
         "heading": "Made here.",
-        "heading_muted": "Delivered internationally.",
-        "text": "<p>We may be a small workshop, but our customers live around the world. We ship international orders by air cargo and provide a tracking number once your parcel enters your destination country.</p>",
+        "heading_muted": "Delivered to the United Kingdom.",
+        "text": "<p>We currently deliver to the United Kingdom only. We transport orders from Pakistan to the United Kingdom by air cargo and hand them to DPD for final delivery.</p>",
         "uk_title": "UK delivery",
         "uk_text": "<p>We currently ship to the United Kingdom only. Delivery times are estimates, not guaranteed arrival dates.</p>",
         "country_name": "United Kingdom",
         "country_time": "within 6–7 days",
-        "fine_print": "<p>Customs checks, carrier conditions, weather and holidays can affect UK delivery. Any applicable charges not collected at checkout may be payable by the customer. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> for full details.</p>",
+        "fine_print": "<p>Customs checks, carrier conditions, weather and holidays can affect UK delivery. VAT is collected at checkout. If a carrier requests an additional tax or customs payment, contact ZAISEN before paying so we can investigate. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> for full details.</p>",
         "padding_top": 96,
         "padding_bottom": 96
       }
@@ -357,7 +360,7 @@
           "type": "question",
           "settings": {
             "question": "Which shipping company delivers ZAISEN orders?",
-            "answer": "<p>We ship international orders by air cargo. We provide a tracking number once your parcel enters your destination country so you can follow its delivery.</p>"
+            "answer": "<p>We transport orders from Pakistan to the United Kingdom by air cargo and hand them to DPD for final delivery. We provide available DPD tracking details once your parcel reaches the UK so you can follow its delivery.</p>"
           }
         },
         "q_6": {
