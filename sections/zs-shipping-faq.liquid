@@ -1,7 +1,7 @@
 
 {% comment %}ZAISEN UK shipping: Standard Delivery £4.99; free from £30.00; estimated delivery 6–7 days.{% endcomment %}
 {%- comment -%}
-  ZAISEN Shipping & FAQ — UK-only delivery rates and estimates the published shipping policy (October 2026).
+  ZAISEN Shipping & FAQ — UK-only delivery rates and total 6–7-day order-to-delivery estimate.
   Native details accordions: keyboard accessible, no extra JavaScript.
   Free delivery applies to eligible UK orders of £30.00 or more.
 {%- endcomment -%}
@@ -9,7 +9,7 @@
   assign s = section.settings
   comment
     Task 2: display delivery cards only for the Shopify-selected country.
-    The UK free-delivery minimum is £30.00; preparation takes 1–2 business days before the 6–7-day delivery estimate.
+    The UK free-delivery minimum is £30.00. Preparation takes 1–2 business days and is included in the 6–7-day total delivery estimate.
   endcomment
   assign zs_ship_country = localization.country.name
   assign zs_ship_flag = '🌍'
@@ -35,17 +35,17 @@
       assign zs_shf_dest = 'Ausgewähltes Lieferland'
       assign zs_shf_preparation = 'Bestellvorbereitung'
       assign zs_shf_preptime = '1–2 Werktage'
-      assign zs_shf_transit = 'Versand nach Übergabe'
+      assign zs_shf_transit = 'Gesamte Lieferzeit ab Bestellung'
       assign zs_shf_free = 'Kostenloser Versand ab'
       assign zs_shf_details = 'Versandinformationen für'
       assign zs_shf_minimum = '£30+'
       assign zs_shf_estimate = 'Kostenlose Lieferung im Vereinigten Königreich ab £30'
       assign zs_shf_unavailable = 'ZAISEN liefert derzeit nur in das Vereinigte Königreich. Wählen Sie Vereinigtes Königreich, um Lieferoptionen zu sehen.'
       assign zs_shf_faq1 = 'Bestellungen nach'
-      assign zs_shf_faq2 = 'werden vor dem Versand in 1–2 Werktagen vorbereitet. Die geschätzte Lieferzeit nach Versand beträgt'
+      assign zs_shf_faq2 = 'werden innerhalb von 1–2 Werktagen vorbereitet. Die geschätzte Gesamtlieferzeit ab Bestellung, einschließlich Vorbereitung, beträgt'
       assign zs_shf_faq3 = 'Kostenloser Versand ab'
-      assign zs_shf_faq4 = 'Standardversand kostet £4.99 bei Bestellungen unter £30.00. Kostenloser Versand gilt ab £30.00. Die geschätzte Lieferzeit nach Versand beträgt 6–7 Tage; Zoll, Feiertage und Transportunternehmen können die Zustellung verzögern.'
-      assign zs_shf_faqother = 'ZAISEN nimmt derzeit nur Bestellungen mit Lieferung in das Vereinigte Königreich an. Standardversand kostet £4.99 unter £30.00 und ist ab £30.00 kostenlos. Die Vorbereitung dauert 1–2 Werktage; die geschätzte Lieferung erfolgt innerhalb von 6–7 Tagen.'
+      assign zs_shf_faq4 = '. Die Vorbereitung ist in der Gesamtzeit enthalten und wird nicht zusätzlich berechnet. Nach Versand dauert der verbleibende Transportweg normalerweise etwa fünf Tage. Standardversand kostet £4.99 unter £30.00 und ist ab £30.00 kostenlos. Zoll, Feiertage oder Verzögerungen des Versanddienstleisters können die Zustellung beeinflussen.'
+      assign zs_shf_faqother = 'ZAISEN liefert derzeit nur in das Vereinigte Königreich. Die Gesamtlieferzeit ab Bestellung beträgt schätzungsweise 6–7 Tage und umfasst 1–2 Werktage für die Vorbereitung. Nach Versand dauert der verbleibende Transportweg normalerweise etwa fünf Tage. Standardversand kostet £4.99 unter £30.00 und ist ab £30.00 kostenlos.'
     when 'fr'
       if localization.country.iso_code == 'GB'
         assign zs_ship_country = 'Royaume-Uni'
@@ -58,17 +58,17 @@
       assign zs_shf_dest = 'Destination sélectionnée'
       assign zs_shf_preparation = 'Préparation de commande'
       assign zs_shf_preptime = '1 à 2 jours ouvrés'
-      assign zs_shf_transit = 'Livraison après expédition'
+      assign zs_shf_transit = 'Délai total depuis la commande'
       assign zs_shf_free = 'Livraison gratuite dès'
       assign zs_shf_details = 'Informations de livraison vers'
       assign zs_shf_minimum = '£30+'
       assign zs_shf_estimate = 'Livraison gratuite au Royaume-Uni dès £30'
       assign zs_shf_unavailable = 'ZAISEN livre actuellement uniquement au Royaume-Uni. Sélectionnez Royaume-Uni pour voir les options de livraison.'
       assign zs_shf_faq1 = 'Les commandes expédiées vers'
-      assign zs_shf_faq2 = 'sont préparées en 1 à 2 jours ouvrés avant le départ. Le délai de livraison estimé après expédition est de'
+      assign zs_shf_faq2 = 'sont préparées en 1 à 2 jours ouvrés. Le délai total estimé à compter de la commande, préparation comprise, est de'
       assign zs_shf_faq3 = 'La livraison gratuite commence à'
-      assign zs_shf_faq4 = 'La livraison standard coûte £4.99 pour les commandes inférieures à £30.00. La livraison est gratuite à partir de £30.00. Le délai estimé après expédition est de 6–7 jours; les douanes, jours fériés et transporteurs peuvent retarder la livraison.'
-      assign zs_shf_faqother = 'ZAISEN accepte actuellement uniquement les commandes à destination du Royaume-Uni. La livraison standard coûte £4.99 sous £30.00 et est gratuite dès £30.00. La préparation prend 1 à 2 jours ouvrés et la livraison est estimée sous 6 à 7 jours.'
+      assign zs_shf_faq4 = '. La préparation est comprise dans ce délai total et ne s’y ajoute pas. Après expédition, le trajet restant prend généralement environ cinq jours. La livraison standard coûte £4.99 sous £30.00 et est gratuite dès £30.00. Les douanes, jours fériés et retards du transporteur peuvent affecter l’arrivée.'
+      assign zs_shf_faqother = 'ZAISEN livre actuellement uniquement au Royaume-Uni. Le délai total estimé à compter de la commande est de 6 à 7 jours, préparation de 1 à 2 jours ouvrés comprise. Après expédition, le trajet restant prend généralement environ cinq jours. La livraison standard coûte £4.99 sous £30.00 et est gratuite dès £30.00.'
     when 'ar'
       if localization.country.iso_code == 'GB'
         assign zs_ship_country = 'المملكة المتحدة'
@@ -81,32 +81,32 @@
       assign zs_shf_dest = 'الوجهة المحددة'
       assign zs_shf_preparation = 'تحضير الطلب'
       assign zs_shf_preptime = '1–2 يوم عمل'
-      assign zs_shf_transit = 'التوصيل بعد الإرسال'
+      assign zs_shf_transit = 'إجمالي المدة من تاريخ الطلب'
       assign zs_shf_free = 'شحن مجاني للطلبات من'
       assign zs_shf_details = 'تفاصيل الشحن إلى'
       assign zs_shf_minimum = '£30+'
       assign zs_shf_estimate = 'توصيل مجاني إلى المملكة المتحدة ابتداءً من £30'
       assign zs_shf_unavailable = 'تقوم ZAISEN حاليًا بالتوصيل إلى المملكة المتحدة فقط. اختر المملكة المتحدة لعرض خيارات التوصيل.'
       assign zs_shf_faq1 = 'الطلبات المشحونة إلى'
-      assign zs_shf_faq2 = 'تُحضَّر خلال يوم إلى يومي عمل قبل الإرسال. مدة التوصيل التقديرية بعد الإرسال هي'
+      assign zs_shf_faq2 = 'تُحضَّر خلال يوم إلى يومي عمل. إجمالي المدة التقديرية من تاريخ الطلب، بما في ذلك التحضير، هو'
       assign zs_shf_faq3 = 'يبدأ الشحن المجاني من'
-      assign zs_shf_faq4 = 'تكلفة الشحن القياسي £4.99 للطلبات الأقل من £30.00. يصبح الشحن مجانيًا للطلبات من £30.00. مدة التوصيل التقديرية بعد الإرسال 6–7 أيام، وقد تتأثر بالجمارك والعطلات وتأخير شركات النقل.'
-      assign zs_shf_faqother = 'تقبل ZAISEN حاليًا الطلبات الموجهة إلى المملكة المتحدة فقط. تبلغ تكلفة التوصيل القياسي £4.99 للطلبات الأقل من £30.00، ويكون مجانيًا ابتداءً من £30.00. يستغرق التحضير يومًا إلى يومي عمل، ومدة التوصيل المتوقعة من 6 إلى 7 أيام.'
+      assign zs_shf_faq4 = '. مدة التحضير مشمولة في الإجمالي وليست مدة إضافية. بعد الإرسال، تستغرق بقية رحلة التوصيل عادةً نحو خمسة أيام. تبلغ تكلفة الشحن القياسي £4.99 للطلبات الأقل من £30.00، ويكون مجانيًا من £30.00. قد تؤثر الجمارك والعطلات وتأخيرات شركة النقل في موعد الوصول.'
+      assign zs_shf_faqother = 'تقوم ZAISEN حاليًا بالتوصيل إلى المملكة المتحدة فقط. إجمالي المدة التقديرية من تاريخ الطلب هو 6–7 أيام، وتشمل التحضير خلال يوم إلى يومي عمل. بعد الإرسال، تستغرق بقية رحلة التوصيل عادةً نحو خمسة أيام. تبلغ تكلفة التوصيل القياسي £4.99 للطلبات الأقل من £30.00، ويكون مجانيًا من £30.00.'
     else
       assign zs_shf_dest = 'Selected destination'
       assign zs_shf_preparation = 'Order preparation'
       assign zs_shf_preptime = '1–2 business days'
-      assign zs_shf_transit = 'Expected delivery'
+      assign zs_shf_transit = 'Total estimated delivery from order'
       assign zs_shf_free = 'Free shipping on orders'
       assign zs_shf_details = 'Shipping details for'
       assign zs_shf_minimum = '£30+'
       assign zs_shf_estimate = 'Free UK delivery on eligible orders of £30.00 or more'
       assign zs_shf_unavailable = 'ZAISEN currently delivers to the United Kingdom only. Select United Kingdom to view delivery options.'
       assign zs_shf_faq1 = 'Orders shipped to'
-      assign zs_shf_faq2 = 'are prepared in 1–2 business days before dispatch. Expected delivery is within'
+      assign zs_shf_faq2 = 'are prepared within 1–2 business days. Total estimated delivery from placing the order, including preparation, is'
       assign zs_shf_faq3 = 'Free shipping starts from'
-      assign zs_shf_faq4 = 'Standard Delivery is £4.99 for orders below £30.00. Free shipping starts at £30.00. Expected delivery is within 6–7 days; customs, holidays and carrier delays may affect arrival.'
-      assign zs_shf_faqother = 'ZAISEN currently accepts orders for UK delivery only. Standard Delivery is £4.99 below £30.00 and FREE from £30.00. Order preparation takes 1–2 business days and expected delivery is within 6–7 days.'
+      assign zs_shf_faq4 = '. Preparation is included in this total and is not an extra period. After dispatch, the remaining journey usually takes around five days. Standard Delivery is £4.99 below £30.00 and FREE from £30.00. Customs, holidays and carrier delays may affect arrival.'
+      assign zs_shf_faqother = 'ZAISEN currently accepts orders for UK delivery only. Total estimated delivery is 6–7 days from placing your order, including 1–2 business days for preparation. After dispatch, the remaining journey usually takes around five days. Standard Delivery is £4.99 below £30.00 and FREE from £30.00.'
   endcase
   assign contact_href = s.contact_link
   if contact_href == blank
@@ -435,7 +435,7 @@
       "type": "textarea",
       "id": "shipping_note",
       "label": "Shipping disclaimer",
-      "default": "ZAISEN currently delivers to the United Kingdom only. Standard Delivery is £4.99 below £30.00 and FREE from £30.00. Order preparation takes 1–2 business days; expected delivery is within 6–7 days."
+      "default": "ZAISEN currently delivers to the United Kingdom only. Standard Delivery is £4.99 below £30.00 and FREE from £30.00. Total estimated delivery is 6–7 days from placing your order, including 1–2 business days for preparation. After dispatch, the remaining journey usually takes around five days."
     },
     {
       "type": "text",
@@ -637,7 +637,7 @@
           "type": "faq",
           "settings": {
             "question": "What are the UK shipping rates and delivery times?",
-            "answer": "For UK orders, Standard Delivery is £4.99 for orders below £30.00 and FREE from £30.00. Order preparation takes 1–2 business days. Expected delivery is within 6–7 days. VAT is collected at checkout. The final delivery option and charge are shown at checkout. Delivery estimates are not guaranteed.",
+            "answer": "For UK orders, Standard Delivery is £4.99 for orders below £30.00 and FREE from £30.00. Total estimated delivery is 6–7 days from placing your order, including the 1–2 business days needed for preparation. After dispatch, the remaining journey usually takes around five days. VAT is collected at checkout. Delivery estimates are not guaranteed and may be affected by customs, holidays or carrier delays.",
             "show_refund_link": false
           }
         },
@@ -678,5 +678,6 @@
   ]
 }
 {% endschema %}
+
 
 

@@ -11,7 +11,7 @@
   assign contact_href = contact_page.url | default: '/pages/contact'
   assign story_href = story_page.url | default: '/pages/our-story'
   assign signup_id = 'ZsFooterSignup-' | append: section.id
-  assign zs_pf_instagram = s.instagram_url | default: 'https://www.instagram.com/'
+  assign zs_pf_instagram = s.instagram_url
   assign zs_pf_facebook = s.facebook_url | default: 'https://www.facebook.com/profile.php?id=61596764302010'
   assign zs_pf_pinterest = s.pinterest_url | default: 'https://www.pinterest.com/zaisenstore/'
   assign zs_pf_etsy = s.etsy_url | default: 'https://www.etsy.com/shop/ZAISEN'
@@ -450,3 +450,4 @@ footer .zs-pf a:focus-visible,footer .zs-pf button:focus-visible,footer .zs-pf s
   "presets": [{"name":"ZAISEN Premium Footer"}]
 }
 {% endschema %}
+

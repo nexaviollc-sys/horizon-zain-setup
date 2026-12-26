@@ -5,7 +5,7 @@
   Native Shopify discount codes:
   ZS-BUNDLE15-2026 (min 2, 15% of eligible live prices);
   ZS-BUNDLE25-2026 (min 3, 25% of eligible live prices);
-  ZS-BUNDLESHIP-2026 (min 2, supported shipping countries).
+  ZS-BUNDLESHIP-2026 (min 2, eligible UK orders).
 {% endcomment %}
 {%- liquid
   assign zs_recommendation_one = blank
@@ -95,19 +95,11 @@
   assign zs_country = localization.country.iso_code | upcase
   assign zs_bundle_shipping_supported = false
   assign zs_shipping_threshold_amount = 0
-  assign zs_shipping_threshold_currency = 'USD'
-  case zs_country
-    when 'GB'
-      assign zs_bundle_shipping_supported = true
-      assign zs_shipping_threshold_amount = 30
-      assign zs_shipping_threshold_currency = 'GBP'
-    when 'US', 'DE', 'FR', 'AE', 'CA'
-      assign zs_bundle_shipping_supported = true
-      assign zs_shipping_threshold_amount = 60
-    when 'AU'
-      assign zs_bundle_shipping_supported = true
-      assign zs_shipping_threshold_amount = 100
-  endcase
+  assign zs_shipping_threshold_currency = 'GBP'
+  if zs_country == 'GB'
+    assign zs_bundle_shipping_supported = true
+    assign zs_shipping_threshold_amount = 30
+  endif
   case localization.language.iso_code
     when 'de'
       assign zs_b_progress = 'Fortschritt zum kostenlosen Versand'
@@ -366,3 +358,5 @@
     <p class="zs-bundle__error" data-zs-error role="status" hidden></p>
   </zs-bundle-builder>
 {% endif %}
+
+

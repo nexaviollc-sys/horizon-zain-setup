@@ -29,8 +29,8 @@
         "button_text_color": "#ffffff",
         "show_assurances": false,
         "a1_icon": "headset",
-        "a1_title": "24/7 Customer Care",
-        "a1_text": "Real help, whenever you need it",
+        "a1_title": "Personal Customer Support",
+        "a1_text": "Friendly help with product and order questions",
         "a2_icon": "shield",
         "a2_title": "Crafted with Care",
         "a2_text": "Made to order, built to last",
@@ -293,7 +293,7 @@
       "name": "ZAISEN Delivery Marquee",
       "settings": {
         "message_1": "UK DELIVERY ONLY",
-        "message_2": "24/7 SUPPORT",
+        "message_2": "PERSONAL SUPPORT",
         "message_3": "14-DAY REFUNDS",
         "message_4": "SECURE PAYMENT",
         "background": "#2b1d17",
@@ -560,7 +560,7 @@
           "type": "faq",
           "settings": {
             "question": "What are the UK shipping rates and delivery times?",
-            "answer": "For UK orders, Standard Delivery is £4.99 for orders below £30.00 and FREE from £30.00. Expected delivery is within 6–7 days. Order preparation takes 1–2 business days. VAT is collected at checkout. The final delivery option and charge are shown at checkout. Delivery estimates are not guaranteed.",
+            "answer": "For UK orders, Standard Delivery is £4.99 for orders below £30.00 and FREE from £30.00. Total estimated delivery is 6–7 days from placing your order, including the 1–2 business days needed for preparation. After dispatch, the remaining journey usually takes around five days. VAT is collected at checkout. Delivery estimates are not guaranteed and may be affected by customs, holidays or carrier delays.",
             "show_refund_link": false
           }
         },
@@ -614,7 +614,7 @@
         "country_heading": "UK delivery estimates",
         "country_intro": "Delivery rates and estimated times for the United Kingdom",
         "free_label": "FREE",
-        "shipping_note": "UK Standard Delivery is £4.99 below £30.00, or FREE from £30.00. Expected delivery: within 6–7 days. Preparation: 1–2 business days.",
+        "shipping_note": "UK Standard Delivery is £4.99 below £30.00, or FREE from £30.00. Total estimated delivery is 6–7 days from placing your order, including 1–2 business days for preparation. After dispatch, the remaining journey usually takes around five days.",
         "shipping_policy_label": "Shipping Policy",
         "contact_eyebrow": "PERSONAL SUPPORT",
         "contact_heading": "Need a hand?",
@@ -651,3 +651,5 @@
     "zs_shipping_faq_2026"
   ]
 }
+
+

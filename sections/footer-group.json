@@ -25,7 +25,7 @@
         "newsletter_success": "Thank you for subscribing to ZAISEN.",
         "payment_heading": "Secure Payments",
         "payment_text": "Checkout securely with the available payment options.",
-        "instagram_url": "https://www.instagram.com/",
+        "instagram_url": "",
         "facebook_url": "https://www.facebook.com/profile.php?id=61596764302010",
         "pinterest_url": "https://www.pinterest.com/zaisenstore/",
         "etsy_url": "https://www.etsy.com/shop/ZAISEN",
@@ -41,3 +41,4 @@
     "zs_premium_footer_2026"
   ]
 }
+

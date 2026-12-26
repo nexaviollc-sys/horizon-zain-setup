@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign s = section.settings -%}
 {%- comment -%}
-  Homepage delivery marquee: country-specific free-shipping thresholds (USD).
+  Legacy marquee section; ZAISEN currently serves the UK market only.
   Shopify checkout remains authoritative for rate eligibility.
 {%- endcomment -%}
 {%- liquid
@@ -61,7 +61,7 @@
   "settings":[
     {"type":"header","content":"Shipping and service messages"},
     {"type":"text","id":"message_1","label":"Message 1","default":"UK DELIVERY ONLY"},
-    {"type":"text","id":"message_2","label":"Message 2","default":"24/7 SUPPORT"},
+    {"type":"text","id":"message_2","label":"Message 2","default":"PERSONAL SUPPORT"},
     {"type":"text","id":"message_3","label":"Message 3","default":"14-DAY REFUNDS"},
     {"type":"text","id":"message_4","label":"Message 4","default":"SECURE PAYMENT"},
     {"type":"header","content":"Design"},
@@ -74,3 +74,5 @@
   "presets":[{"name":"ZAISEN Delivery Marquee"}]
 }
 {% endschema %}
+
+

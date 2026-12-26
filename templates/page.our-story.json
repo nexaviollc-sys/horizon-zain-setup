@@ -113,7 +113,7 @@
           "type": "step",
           "settings": {
             "title": "Checking and packing",
-            "text": "Before dispatch, we check the finished product against its order and prepare it for the journey. Handmade wood deserves careful protection, especially when it travels internationally."
+            "text": "Before dispatch, we check the finished product against its order and prepare it for the journey. Handmade wood deserves careful protection throughout its journey to your home."
           }
         }
       },
@@ -214,7 +214,7 @@
           "type": "step",
           "settings": {
             "title": "Your order reaches us",
-            "text": "We review the items and delivery details. Order preparation usually takes 1–2 business days."
+            "text": "We review the items and delivery details. Preparation normally takes 1–2 business days and is included in the total 6–7-day delivery estimate."
           }
         },
         "step_2": {
@@ -249,14 +249,14 @@
           "type": "stat",
           "settings": {
             "value": "1–2 business days",
-            "text": "Order preparation before dispatch."
+            "text": "Preparation (included in the total 6–7-day estimate)."
           }
         },
         "stat_3": {
           "type": "stat",
           "settings": {
             "value": "6–7 days",
-            "text": "Expected UK delivery."
+            "text": "Total estimated delivery from order placement, including preparation."
           }
         }
       },
@@ -277,7 +277,7 @@
         "uk_title": "UK delivery",
         "uk_text": "<p>We currently ship to the United Kingdom only. Delivery times are estimates, not guaranteed arrival dates.</p>",
         "country_name": "United Kingdom",
-        "country_time": "within 6–7 days",
+        "country_time": "6–7 days total from order placement, including preparation",
         "fine_print": "<p>Customs checks, carrier conditions, weather and holidays can affect UK delivery. VAT is collected at checkout. If a carrier requests an additional tax or customs payment, contact ZAISEN before paying so we can investigate. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> for full details.</p>",
         "padding_top": 96,
         "padding_bottom": 96
@@ -353,7 +353,7 @@
           "type": "question",
           "settings": {
             "question": "What are the UK delivery rates and estimated times?",
-            "answer": "<p>Standard Delivery is £4.99 for orders below £30.00 and is free from £30.00. Order preparation usually takes 1–2 business days. Expected delivery is within 6–7 days. <a href=\"/policies/shipping-policy\">Read our Shipping Policy</a>.</p>"
+            "answer": "<p>Standard Delivery is £4.99 for orders below £30.00 and is free from £30.00. Total estimated delivery is 6–7 days from placing your order, including 1–2 business days for preparation. After dispatch, the remaining journey usually takes around five days. <a href=\"/policies/shipping-policy\">Read our Shipping Policy</a>.</p>"
           }
         },
         "q_5": {
@@ -432,3 +432,4 @@
     "contact"
   ]
 }
+
