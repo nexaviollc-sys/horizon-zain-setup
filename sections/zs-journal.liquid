@@ -10,7 +10,7 @@
       assign zsj_heroEnd = 'Journal.'
       assign zsj_intro = 'Entdecken Sie Ideen für Wohnaccessoires aus Holz, natürliche Einrichtung, echte Handwerkskunst und Details, die jeden Raum persönlicher machen.'
       assign zsj_explore = 'JOURNAL ENTDECKEN'
-      assign zsj_stories = 'Geschichten über natürliches Wohnen.'
+      assign zsj_stories = 'Neueste Artikel'
       assign zsj_topics = 'Journal-Themen durchsuchen'
       assign zsj_all = 'Alle Beiträge'
       assign zsj_by = 'Von'
@@ -25,7 +25,7 @@
       assign zsj_bring = 'Naturholz für Ihr Zuhause.'
       assign zsj_discover = 'Entdecken Sie die Holzstücke hinter unseren Geschichten: von handgefertigten Leuchten und Dekorationen bis zu praktischen Accessoires für jeden Tag.'
       assign zsj_shop = 'ZAISEN entdecken'
-      assign zsj_tag_labels = 'Wohnideen|Holzpflege|Handwerkskunst|Geschenkideen|Küche & Tisch' | split: '|'
+      assign zsj_tag_labels = 'Wohnideen|Küche & Tisch|Geschenkideen|Holzpflege|Islamische Dekoration' | split: '|'
     when 'fr'
       assign zsj_home = 'Accueil'
       assign zsj_crumb = 'Le Journal ZAISEN'
@@ -36,7 +36,7 @@
       assign zsj_heroEnd = 'ZAISEN.'
       assign zsj_intro = 'Découvrez des idées déco en bois, des inspirations pour un intérieur naturel, des histoires d’artisanat et les petits détails qui font d’une maison un lieu de vie.'
       assign zsj_explore = 'DÉCOUVRIR LE JOURNAL'
-      assign zsj_stories = 'Des histoires pour un intérieur naturel.'
+      assign zsj_stories = 'Derniers articles'
       assign zsj_topics = 'Parcourir les rubriques du Journal'
       assign zsj_all = 'Tous les articles'
       assign zsj_by = 'Par'
@@ -51,7 +51,7 @@
       assign zsj_bring = 'Invitez le bois naturel chez vous.'
       assign zsj_discover = 'Découvrez les créations en bois qui inspirent nos histoires : luminaires artisanaux, décoration et accessoires du quotidien.'
       assign zsj_shop = 'Découvrir ZAISEN'
-      assign zsj_tag_labels = 'Aménagement intérieur|Entretien du bois|Artisanat|Idées cadeaux|Cuisine et table' | split: '|'
+      assign zsj_tag_labels = 'Décoration intérieure|Cuisine et table|Guides cadeaux|Entretien du bois|Décoration islamique' | split: '|'
     when 'ar'
       assign zsj_home = 'الرئيسية'
       assign zsj_crumb = 'مدونة زايسن'
@@ -62,7 +62,7 @@
       assign zsj_heroEnd = 'زايسن'
       assign zsj_intro = 'اكتشف أفكار الديكور الخشبي وتنسيق المنزل بالخامات الطبيعية وقصص الحِرف اليدوية والتفاصيل الصغيرة التي تمنح كل مساحة طابعًا منزليًا دافئًا.'
       assign zsj_explore = 'استكشف المدونة'
-      assign zsj_stories = 'قصص وأفكار لحياة طبيعية.'
+      assign zsj_stories = 'أحدث المقالات'
       assign zsj_topics = 'تصفح مواضيع المدونة'
       assign zsj_all = 'جميع المقالات'
       assign zsj_by = 'بقلم'
@@ -77,7 +77,7 @@
       assign zsj_bring = 'أدخل جمال الخشب الطبيعي إلى منزلك.'
       assign zsj_discover = 'اكتشف القطع الخشبية وراء قصصنا، من المصابيح والديكورات المصنوعة يدويًا إلى مستلزمات المنزل اليومية.'
       assign zsj_shop = 'اكتشف زايسن'
-      assign zsj_tag_labels = 'تنسيق المنزل|العناية بالخشب|الحِرفة اليدوية|أفكار للهدايا|المطبخ والمائدة' | split: '|'
+      assign zsj_tag_labels = 'تنسيق المنزل|المطبخ والطعام|أدلة الهدايا|العناية بالخشب|الديكور الإسلامي' | split: '|'
     else
       assign zsj_home = 'Home'
       assign zsj_crumb = 'The ZAISEN Journal'
@@ -88,7 +88,7 @@
       assign zsj_heroEnd = 'Journal.'
       assign zsj_intro = 'Discover wooden home decor ideas, natural interior styling, thoughtful craftsmanship, and the small details that make everyday spaces feel like home.'
       assign zsj_explore = 'EXPLORE THE JOURNAL'
-      assign zsj_stories = 'Stories for natural living.'
+      assign zsj_stories = 'Latest Articles'
       assign zsj_topics = 'Browse journal topics'
       assign zsj_all = 'All stories'
       assign zsj_by = 'By'
@@ -103,7 +103,7 @@
       assign zsj_bring = 'Bring natural wood home.'
       assign zsj_discover = 'Discover the wooden pieces behind our stories, from handcrafted lighting and decor to everyday home essentials.'
       assign zsj_shop = 'Explore ZAISEN'
-      assign zsj_tag_labels = 'Home Styling|Wood Care|Craftsmanship|Gift Guides|Kitchen & Dining' | split: '|'
+      assign zsj_tag_labels = 'Home Styling|Kitchen & Dining|Gift Guides|Wood Care|Islamic Décor' | split: '|'
   endcase
 %}
 {%- capture zs_page_markup -%}
@@ -115,11 +115,11 @@
       <h1 id="zsj-h1-{{ section.id }}">{{ zsj_heroStart | escape }} <strong>{{ zsj_heroEnd | escape }}</strong></h1>
       <p>{{ zsj_intro | escape }}</p>
     </header>
-    {% paginate blog.articles by 9 %}
+    {% paginate blog.articles by 12 %}
       <div class="zsj__browse" id="zsj-stories"><div><p class="zsj__eyebrow">{{ zsj_explore | escape }}</p><h2>{{ zsj_stories | escape }}</h2></div></div>
       <nav class="zsj__topics" aria-label="{{ zsj_topics | escape }}">
         <a class="{% unless current_tags %}is-active{% endunless %}" href="{{ blog.url }}">{{ zsj_all | escape }}</a>
-        {% assign journal_tags = 'Home Styling,Wood Care,Craftsmanship,Gift Guides,Kitchen & Dining' | split: ',' %}
+        {% assign journal_tags = 'Home Styling,Kitchen & Dining,Gift Guides,Wood Care,Islamic Decor' | split: ',' %}
         {% for tag in journal_tags %}
           <a class="{% if current_tags contains tag %}is-active{% endif %}" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ zsj_tag_labels[forloop.index0] | escape }}</a>
         {% endfor %}

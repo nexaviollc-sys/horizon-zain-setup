@@ -1,0 +1,76 @@
+{% doc %}
+  Shows related ZAISEN Journal articles and relevant product collections at the end of an article.
+  @param {article} article - The current Journal article.
+  @param {blog} blog - The current Journal blog.
+{% enddoc %}
+{% liquid
+  assign zsj_topic = ''
+  assign zsj_topic_order = 'Islamic Decor|Gift Guides|Kitchen & Dining|Wood Care|Home Styling' | split: '|'
+  for zsj_possible_topic in zsj_topic_order
+    if article.tags contains zsj_possible_topic
+      assign zsj_topic = zsj_possible_topic
+      break
+    endif
+  endfor
+  assign zsj_related_count = 0
+%}
+{% if zsj_topic != blank %}
+  <section class="zs-ja-related" aria-labelledby="zs-ja-related-title">
+    <div class="zs-ja-related__heading">
+      <p class="zs-ja-related__eyebrow">RELATED READING</p>
+      <h2 id="zs-ja-related-title">More from the Journal</h2>
+    </div>
+    <div class="zs-ja-related__articles">
+      {% for zsj_related in blog.articles %}
+        {% if zsj_related.id != article.id and zsj_related.tags contains zsj_topic %}
+          <a class="zs-ja-related__article" href="{{ zsj_related.url }}">
+            <span>{{ zsj_related.title | escape }}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          {% assign zsj_related_count = zsj_related_count | plus: 1 %}
+          {% if zsj_related_count >= 3 %}
+            {% break %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% if zsj_related_count == 0 %}
+        <a class="zs-ja-related__article" href="{{ blog.url }}">Browse all Journal articles <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    </div>
+    <div class="zs-ja-related__collections">
+      <p class="zs-ja-related__eyebrow">EXPLORE RELATED COLLECTIONS</p>
+      {% case zsj_topic %}
+        {% when 'Home Styling' %}
+          {% assign zsj_collection_handles = 'home-decor|lighting|wooden-wall-art-clocks' | split: '|' %}
+        {% when 'Kitchen & Dining' %}
+          {% assign zsj_collection_handles = 'kitchen-dining|wooden-drinkware' | split: '|' %}
+        {% when 'Gift Guides' %}
+          {% assign zsj_collection_handles = 'gifts|best-sellers' | split: '|' %}
+        {% when 'Wood Care' %}
+          {% assign zsj_collection_handles = 'kitchen-dining|home-decor' | split: '|' %}
+        {% when 'Islamic Decor' %}
+          {% assign zsj_collection_handles = 'wooden-wall-art-clocks|gifts' | split: '|' %}
+      {% endcase %}
+      {% for zsj_handle in zsj_collection_handles %}
+        {% assign zsj_collection = collections[zsj_handle] %}
+        {% if zsj_collection != blank %}
+          <a href="{{ zsj_collection.url }}">{{ zsj_collection.title | escape }} <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% stylesheet %}
+.zs-ja-related{width:100%;max-width:1040px;margin:26px auto 18px;padding:30px 0 5px;border-top:1px solid #e2d7ca;color:#2b1d17}
+.zs-ja-related__eyebrow{margin:0 0 8px;color:#96704d;font-size:10px;font-weight:700;letter-spacing:.16em;line-height:1.5}
+.zs-ja-related__heading h2{margin:0 0 20px;font-family:var(--font-heading--family,Georgia,serif);font-size:clamp(25px,3vw,34px);font-weight:500;letter-spacing:-.03em}
+.zs-ja-related__articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.zs-ja-related__article{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:80px;padding:17px;background:#fff;border:1px solid #e9ded2;border-radius:12px;color:#4f3726;text-decoration:none;font-size:13px;line-height:1.55;font-weight:650}
+.zs-ja-related__article:hover{border-color:#b8916b}
+.zs-ja-related__collections{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.zs-ja-related__collections .zs-ja-related__eyebrow{flex-basis:100%}
+.zs-ja-related__collections a{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #d9c9b8;border-radius:40px;color:#68472f;text-decoration:none;font-size:12px}
+.zs-ja-related a:focus-visible{outline:2px solid #d8b56a;outline-offset:3px}
+@media(max-width:749px){.zs-ja-related__articles{grid-template-columns:1fr}.zs-ja-related__article{min-height:0}.zs-ja-related__collections{gap:8px}}
+{% endstylesheet %}

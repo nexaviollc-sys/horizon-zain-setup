@@ -29,6 +29,7 @@
       <span>{{ article.title | escape | truncate: 57 }}</span>
     </nav>
     {% content_for 'blocks' %}
+    {% render 'zs-journal-related', article: article, blog: blog %}
     <div class="zs-ja__footer">
       <a class="zs-ja__back" href="{{ blog.url }}">← Back to The ZAISEN Journal</a>
       <a class="zs-ja__browse" href="{{ routes.all_products_collection_url }}">Explore handcrafted wooden decor ↗</a>
